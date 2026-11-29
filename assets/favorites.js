@@ -579,7 +579,8 @@ var EVC=['#FF5A1F','#2F66F0','#12985B','#8B5CF6','#E5485E','#E08600'];
 function calGo(y,m){ calY=y; calM=m; while(calM<0){calM+=12;calY--;} while(calM>11){calM-=12;calY++;} calSel=null; calEdit=null; calPick=false; calAnchor=null; drawSidebar(); }
 function calStep(dir){ if(!calPref.week) return calGo(calY,calM+dir); var a=(calAnchor!=null?calAnchor:dnum(calSel||todayIso()))+7*dir, k=nIso(a).split('-').map(Number); calAnchor=a; calSel=null; calEdit=null; calPick=false; calY=k[0]; calM=k[1]-1; drawSidebar(); }
 /* 내 나이: 생년월일은 이 기기에만 저장 (계정에 올리지 않음). 계산은 만 나이 계산기와 같은 기준 (2월 29일생은 평년에 3월 1일) */
-var AGEK='sonandogu-birth', ageEdit=false;
+var AGEK='sonandogu-birth', AGEH='sonandogu-birth-hide', ageEdit=false;
+var EYE_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', EYE_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5C5.2 6.8 8.1 5.5 12 5.5c6.4 0 10 6.5 10 6.5s-1 1.8-3 3.6M14.1 18.2c-.7.2-1.4.3-2.1.3C5.6 18.5 2 12 2 12s.8-1.4 2.3-3"/><path d="M3 3l18 18"/></svg>';
 function ageCalc(bs,ts){
   var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(bs||''); if(!m) return null; var by=+m[1], bm=+m[2], bd=+m[3];
   var leap=function(y){ return (y%4===0&&y%100!==0)||y%400===0; };
@@ -602,6 +603,9 @@ function drawAge(){
     f.appendChild(row); f.appendChild(el('p','agen','생년월일을 넣으면 만 나이와 생일까지 남은 날이 늘 보여요. 이 기기에만 저장돼요.'));
     w.appendChild(f); return w;
   }
+  var hid=ls(AGEH)==='1', eye=el('button','agev'); eye.type='button'; eye.innerHTML=hid?EYE_OFF:EYE_ON; eye.setAttribute('aria-label',hid?'나이 보이기':'나이 숨기기'); eye.setAttribute('aria-pressed',hid); eye.title=hid?'나이 보이기':'나이 숨기기';
+  eye.onclick=function(){ ls(AGEH,hid?null:'1'); drawSidebar(); };
+  if(hid){ var hrow=el('div','aget agehid'); hrow.appendChild(el('span','ageht','내 나이 숨김')); hrow.appendChild(eye); w.appendChild(hrow); return w; }
   var top=el('div','aget'), big=el('a','agem'); big.href='/age/';
   big.appendChild(el('small',null,'만')); big.appendChild(el('b',null,String(r.man))); big.appendChild(el('small',null,'세')); top.appendChild(big);
   var sub=el('div','ages');
@@ -610,8 +614,8 @@ function drawAge(){
   sub.appendChild(el('span',null,r.alive.toLocaleString('ko-KR')+'일째'));
   top.appendChild(sub);
   var ed=el('button','agee','✎'); ed.type='button'; ed.setAttribute('aria-label','생년월일 고치기'); ed.onclick=function(){ ageEdit=true; drawSidebar(); };
-  var dl=el('button','aged','×'); dl.type='button'; dl.setAttribute('aria-label','생년월일 지우기'); dl.onclick=function(){ ls(AGEK,null); ageEdit=false; drawSidebar(); note('생년월일을 지웠어요'); };
-  top.appendChild(ed); top.appendChild(dl); w.appendChild(top);
+  var dl=el('button','aged','×'); dl.type='button'; dl.setAttribute('aria-label','생년월일 지우기'); dl.onclick=function(){ ls(AGEK,null); ls(AGEH,null); ageEdit=false; drawSidebar(); note('생년월일을 지웠어요'); };
+  top.appendChild(ed); top.appendChild(eye); top.appendChild(dl); w.appendChild(top);
   return w;
 }
 function drawCal(){
@@ -722,7 +726,7 @@ window.addEventListener('storage',function(e){
   if(e.key===MKEY||e.key===null){ memos=loadMemos(); if(sb.isConnected) drawSidebar(); calSubs.forEach(function(f){ try{f();}catch(x){} }); }
   if(e.key===KEY||e.key===null){ favs=loadLocal(); emit(); }
   if(e.key===DKEY||e.key===null) datesChanged();
-  if(e.key===AGEK&&sb.isConnected) drawSidebar();
+  if((e.key===AGEK||e.key===AGEH)&&sb.isConnected) drawSidebar();
   if(e.key===CPK){ try{ var o=JSON.parse(e.newValue||'{}'); calPref={lunar:!!o.lunar,mon:!!o.mon,week:!!o.week}; }catch(x){} if(sb.isConnected) drawSidebar(); }
 });
 
