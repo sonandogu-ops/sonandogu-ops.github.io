@@ -50,7 +50,7 @@ jobs:
           npm i --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
 
-      - name: 브라우저 검사 (계산 검산, 화면, 버튼, 결과 링크)
+      - name: 브라우저 검사 (계산 검산, 화면, 버튼, 결과 링크, 판 배치)
         id: ui
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
@@ -61,7 +61,7 @@ jobs:
           CODE=0
           {
             echo "## 브라우저 검사"
-            for T in calc tools ui; do
+            for T in calc tools ui layout; do
               echo
               echo "### $T"
               echo '```'
