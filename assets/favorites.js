@@ -578,6 +578,42 @@ var SHCM2=['#E5A800','#FF7A1A','#4F46E5','#9AA0A6','#12985B','#E5485E','#2F66F0'
 var EVC=['#FF5A1F','#2F66F0','#12985B','#8B5CF6','#E5485E','#E08600'];
 function calGo(y,m){ calY=y; calM=m; while(calM<0){calM+=12;calY--;} while(calM>11){calM-=12;calY++;} calSel=null; calEdit=null; calPick=false; calAnchor=null; drawSidebar(); }
 function calStep(dir){ if(!calPref.week) return calGo(calY,calM+dir); var a=(calAnchor!=null?calAnchor:dnum(calSel||todayIso()))+7*dir, k=nIso(a).split('-').map(Number); calAnchor=a; calSel=null; calEdit=null; calPick=false; calY=k[0]; calM=k[1]-1; drawSidebar(); }
+/* 내 나이: 생년월일은 이 기기에만 저장 (계정에 올리지 않음). 계산은 만 나이 계산기와 같은 기준 (2월 29일생은 평년에 3월 1일) */
+var AGEK='sonandogu-birth', ageEdit=false;
+function ageCalc(bs,ts){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(bs||''); if(!m) return null; var by=+m[1], bm=+m[2], bd=+m[3];
+  var leap=function(y){ return (y%4===0&&y%100!==0)||y%400===0; };
+  var bday=function(y){ return (bm===2&&bd===29&&!leap(y))? dnum(y+'-03-01') : dnum(y+'-'+m[2]+'-'+m[3]); };
+  var t=dnum(ts), b=dnum(bs), ty=+ts.slice(0,4); if(isNaN(b)||t<b) return null;
+  var man=ty-by; if(t<bday(ty)) man--;
+  var nb=bday(ty); if(nb<t) nb=bday(ty+1);
+  return {man:man,yn:ty-by,left:nb-t,alive:t-b+1,next:man+1};
+}
+window.__ageCalc=ageCalc;
+function drawAge(){
+  var w=el('div','sbage'), bs=ls(AGEK), T=todayIso(), r=ageCalc(bs,T);
+  if(!r||ageEdit){
+    var f=el('div','agef'); f.appendChild(el('b',null,'내 나이 보기'));
+    var row=el('div','ager'), inp=el('input'); inp.type='date'; inp.max=T; inp.min='1900-01-01'; inp.value=bs||''; inp.setAttribute('aria-label','생년월일');
+    var sv=el('button','sv','저장'); sv.type='button';
+    sv.onclick=function(){ if(!ageCalc(inp.value,T)){ note('생년월일을 다시 골라 주세요'); inp.focus(); return; } ls(AGEK,inp.value); ageEdit=false; drawSidebar(); note('생년월일을 이 기기에 저장했어요'); };
+    row.appendChild(inp); row.appendChild(sv);
+    if(r){ var cc=el('button','cc','취소'); cc.type='button'; cc.onclick=function(){ ageEdit=false; drawSidebar(); }; row.appendChild(cc); }
+    f.appendChild(row); f.appendChild(el('p','agen','생년월일을 넣으면 만 나이와 생일까지 남은 날이 늘 보여요. 이 기기에만 저장돼요.'));
+    w.appendChild(f); return w;
+  }
+  var top=el('div','aget'), big=el('a','agem'); big.href='/age/';
+  big.appendChild(el('small',null,'만')); big.appendChild(el('b',null,String(r.man))); big.appendChild(el('small',null,'세')); top.appendChild(big);
+  var sub=el('div','ages');
+  sub.appendChild(el('span',null,'연 나이 '+r.yn+'세'));
+  sub.appendChild(el('span',r.left===0?'bd':null, r.left===0?'오늘 생일이에요 🎂':'생일 D-'+r.left));
+  sub.appendChild(el('span',null,r.alive.toLocaleString('ko-KR')+'일째'));
+  top.appendChild(sub);
+  var ed=el('button','agee','✎'); ed.type='button'; ed.setAttribute('aria-label','생년월일 고치기'); ed.onclick=function(){ ageEdit=true; drawSidebar(); };
+  var dl=el('button','aged','×'); dl.type='button'; dl.setAttribute('aria-label','생년월일 지우기'); dl.onclick=function(){ ls(AGEK,null); ageEdit=false; drawSidebar(); note('생년월일을 지웠어요'); };
+  top.appendChild(ed); top.appendChild(dl); w.appendChild(top);
+  return w;
+}
 function drawCal(){
   var wrap=el('div','sbcal'), saved=loadDates(), T=todayIso(), now=new Date();
   var dset={}; saved.forEach(function(x){ if(x.t==='dday') dset[x.d]=x.n||'D-day'; });
@@ -686,6 +722,7 @@ window.addEventListener('storage',function(e){
   if(e.key===MKEY||e.key===null){ memos=loadMemos(); if(sb.isConnected) drawSidebar(); calSubs.forEach(function(f){ try{f();}catch(x){} }); }
   if(e.key===KEY||e.key===null){ favs=loadLocal(); emit(); }
   if(e.key===DKEY||e.key===null) datesChanged();
+  if(e.key===AGEK&&sb.isConnected) drawSidebar();
   if(e.key===CPK){ try{ var o=JSON.parse(e.newValue||'{}'); calPref={lunar:!!o.lunar,mon:!!o.mon,week:!!o.week}; }catch(x){} if(sb.isConnected) drawSidebar(); }
 });
 
@@ -703,6 +740,7 @@ function drawSidebar(){
   var close=el('button','sbx'); close.type='button'; close.setAttribute('aria-label','서랍 닫기'); close.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
   close.onclick=function(){ if(wide()){ ls(SBKEY,'1'); document.documentElement.classList.add('sb-off'); } else closeDrawer(); };
   hd.appendChild(who); hd.appendChild(close); sb.appendChild(hd);
+  sb.appendChild(drawAge());
   sb.appendChild(drawCal());
   /* 내 것: 즐겨찾기 | 좋아요 탭 */
   var mine=el('div','sbmine'), tabs=el('div','sbtabs'), pane=el('div','sbpane');
