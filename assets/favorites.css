@@ -526,3 +526,20 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 .sbage .agee,.sbage .aged{flex:none; width:26px; height:26px; font:inherit; font-size:13px; color:var(--faint); background:none; border:0; border-radius:8px; cursor:pointer; align-self:flex-start}
 .sbage .agee:hover,.sbage .aged:hover{background:var(--field); color:var(--ink)}
 @media (pointer:coarse){ .sbage .agee,.sbage .aged{width:34px; height:34px} .sbage .ager button{padding:9px 12px} }
+/* 내 나이 칸: 줄바꿈 없이 작게 */
+.sbage{padding:8px 10px}
+.sbage .aget{gap:8px}
+.sbage .agem b{font-size:22px}
+.sbage .agem small{font-size:11px}
+.sbage .ages{font-size:10.5px; line-height:1.45; gap:0}
+.sbage .ages span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sbage .agee,.sbage .aged{width:22px; height:22px; font-size:12px}
+@media (pointer:coarse){ .sbage .agee,.sbage .aged{width:28px; height:28px} }
+.sbage .agev{flex:none; width:22px; height:22px; display:grid; place-items:center; color:var(--faint); background:none; border:0; border-radius:8px; cursor:pointer; padding:0; align-self:flex-start}
+.sbage .agev svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.sbage .agev:hover{background:var(--field); color:var(--ink)}
+.sbage .agehid{align-items:center}
+.sbage .agehid .agev{align-self:center; margin-left:auto}
+.sbage .ageht{font-size:12px; font-weight:800; color:var(--muted)}
+.sbage:has(.agehid){padding:5px 10px}
+@media (pointer:coarse){ .sbage .agev{width:28px; height:28px} }
