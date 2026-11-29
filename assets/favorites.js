@@ -609,13 +609,13 @@ function drawAge(){
   var top=el('div','aget'), big=el('a','agem'); big.href='/age/';
   big.appendChild(el('small',null,'만')); big.appendChild(el('b',null,String(r.man))); big.appendChild(el('small',null,'세')); top.appendChild(big);
   var sub=el('div','ages');
-  sub.appendChild(el('span',null,'연 나이 '+r.yn+'세'));
+  sub.appendChild(el('span',null,'연 '+r.yn+'세'));
   sub.appendChild(el('span',r.left===0?'bd':null, r.left===0?'오늘 생일이에요 🎂':'생일 D-'+r.left));
   sub.appendChild(el('span',null,r.alive.toLocaleString('ko-KR')+'일째'));
   top.appendChild(sub);
   var ed=el('button','agee','✎'); ed.type='button'; ed.setAttribute('aria-label','생년월일 고치기'); ed.onclick=function(){ ageEdit=true; drawSidebar(); };
   var dl=el('button','aged','×'); dl.type='button'; dl.setAttribute('aria-label','생년월일 지우기'); dl.onclick=function(){ ls(AGEK,null); ls(AGEH,null); ageEdit=false; drawSidebar(); note('생년월일을 지웠어요'); };
-  top.appendChild(ed); top.appendChild(eye); top.appendChild(dl); w.appendChild(top);
+  var bt=el('div','agebt'); bt.appendChild(ed); bt.appendChild(eye); bt.appendChild(dl); top.appendChild(bt); w.appendChild(top);
   return w;
 }
 function drawCal(){

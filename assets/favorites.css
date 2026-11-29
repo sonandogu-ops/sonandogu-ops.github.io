@@ -543,3 +543,10 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 .sbage .ageht{font-size:12px; font-weight:800; color:var(--muted)}
 .sbage:has(.agehid){padding:5px 10px}
 @media (pointer:coarse){ .sbage .agev{width:28px; height:28px} }
+/* 내 나이: 좁은 서랍에서도 글이 다 보이게 버튼은 세로로 */
+.sbage .ages span{overflow:visible; text-overflow:clip}
+.sbage .agebt{flex:none; display:flex; flex-direction:column; gap:0; margin-left:auto}
+.sbage .agebt button{width:22px; height:18px; align-self:auto}
+.sbage .agebt .agev svg{width:13px; height:13px}
+.sbage .agehid .agev{width:24px; height:24px}
+@media (pointer:coarse){ .sbage .agebt button{width:28px; height:22px} }
