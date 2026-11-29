@@ -91,6 +91,10 @@ const live=p=>p.evaluate(()=>[...document.querySelectorAll('[aria-live]')].map(e
   }
   note(`결과 링크 ${shared}개 도구`);
 
+  /* 3-1) 판 모양: 사다리·윷놀이 판이 홈 공지 칸 스타일에 덮이지 않는지 (2026-11-29 사다리가 가로로 깨졌던 문제) */
+  { const p=await b.newPage({viewport:{width:1366,height:900}});
+    for(const u of ['/party/ladder/','/traditional/yut/']){ await p.goto(B+u); await p.waitForTimeout(300); const d=await p.evaluate(()=>{const x=document.querySelector('.board'); return x?getComputedStyle(x).display:'-';}); if(d==='grid') fail(`판이 격자로 깨짐: ${u}`); }
+    await p.close(); }
   /* 4) 평수 계산 */
   { const p=await b.newPage(); await p.goto(B+'/pyeong/'); await p.waitForTimeout(300);
     const v=await p.evaluate(()=>{const c=window.__py.conv; return [c('m2p',84).p,c('p2m',1).m,c('p2m',25).m];});
