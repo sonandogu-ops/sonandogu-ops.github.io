@@ -34,3 +34,11 @@ python3 .github/scripts/update_seo.py
 - 새 페이지 주소는 구글 서치콘솔과 네이버 서치어드바이저에 수집 요청
 - 네이버 서치어드바이저 → 요청 → RSS 제출에 `https://sonandogu.com/blog/rss.xml` (한 번만)
 - 2~3주마다 서치콘솔의 검색어·노출 수를 보고 제목과 설명을 다듬기
+
+## 판 배치 검사
+
+`.github/tests/layout.test.js`가 모든 도구와 홈·블로그의 큰 틀(입력 카드, 결과 칸, 게임 판, 공지 칸, 서랍) 위치와 폭을
+컴퓨터·휴대폰 화면에서 재서 `layout-baseline.json`과 비교해요. 16px 넘게 바뀌면 점검이 실패해요.
+
+- 디자인을 일부러 바꿨다면: `node .github/tests/layout.test.js --update` 로 기준을 새로 저장하고 함께 올리기
+- 새 도구를 만들었다면: 같은 명령으로 새 페이지 기준을 저장하기 (기준이 없는 페이지는 실패 대신 안내만 해요)
