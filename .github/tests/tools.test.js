@@ -73,6 +73,15 @@ const out=[]; const ok=(n,g,e)=>{const p=JSON.stringify(g)===JSON.stringify(e); 
    C.setShifts([['2026-11-05',null]]); return [cnt.D,cnt.E,cnt.N,cnt.O,h,C.shift('2026-11-05'),C.shift('2026-11-06').c]; });
  ok('3교대 근무표 패턴·개수·나이트 시간·지우기',r,[8,8,8,6,192,null,'N']);
  await p.context().close();
+ // BMI (손계산: 65 ÷ 1.7² = 22.49)
+ p=await page('/bmi/');
+ r=await p.evaluate(()=>{const C=window.__bmi.bmiCalc; const a=C(170,65,'kr','m',0), b=C(175,80,'kr','m',92), w=C(175,80,'who','m',0), u=C(165,45,'kr','f',0), f=C(158,60,'kr','f',86);
+   return {a:[a.bmi,a.label,a.lo,a.hi,a.stdW,a.gap],b:[b.bmi,b.label,b.gap,b.ab],w:[w.label,w.hi],u:[u.bmi,u.label,u.gap],f:[f.label,f.ab,f.stdW],bad:C(0,65,'kr','m',0)};});
+ ok('BMI 170·65 남 (BMI, 판정, 적정 아래·위, 표준, 차이)',r.a,[22.5,'정상',53.5,66.1,63.6,0]);
+ ok('BMI 175·80 허리 92',r.b,[26.1,'1단계 비만',-9.9,true]); ok('WHO 기준 175·80',r.w,['과체중',76.2]);
+ ok('저체중 165·45 여',r.u,[16.5,'저체중',5.4]); ok('비만 전단계·복부비만 158·60·86 여',r.f,['비만 전단계',true,52.4]); ok('키 0이면 계산 안 함',r.bad,null);
+ ok('BMI 화면 기본값',(await p.textContent('#big')).trim(),'22.5');
+ await p.context().close();
  // 3.3%
  p=await page('/freelance-tax/');
  r=await p.evaluate(()=>{const F=window.__ft; const g=[1000000,500000,123456,333].map(x=>{const y=F.fromGross(x);return [y.it,y.lt,y.net];}); const n=F.fromNet(1000000), n2=F.fromNet(967000);
