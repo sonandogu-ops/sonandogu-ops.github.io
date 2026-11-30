@@ -540,13 +540,13 @@ function run(){
   ms.innerHTML='';
   ms.append(row('적정 체중',`BMI ${r.std.normal[0]}~${r.std.normal[1]}`,`${f1(r.lo)}~${f1(r.hi)}kg`,'next'));
   ms.append(row('표준 체중',`키² × ${S.sex==='f'?21:22}`,`${f1(r.stdW)}kg`));
-  ms.append(row('정상까지', r.gap===0?'지금 정상 범위':'적정 체중 끝까지', r.gap===0?'0kg':(r.gap>0?'+':'−')+f1(Math.abs(r.gap))+'kg'));
+  ms.append(row('적정 체중까지', r.gap===0?'정상 범위 안':r.gap>0?`${f1(r.lo)}kg까지 늘리기`:`${f1(r.hi)}kg까지 빼기`, r.gap===0?'0kg':(r.gap>0?'+':'−')+f1(Math.abs(r.gap))+'kg'));
   if(r.ab!==null) ms.append(row('허리둘레',`${f1(w)}cm · 기준 ${S.sex==='f'?85:90}cm`, r.ab?'복부비만':'정상'));
   ms.hidden=false; $('share').disabled=false;
   if(r.ab) endo('point','허리둘레가 복부비만 기준을 넘었어요. BMI가 정상이어도 뱃살은 따로 챙겨 보세요');
   else if(r.gap===0) endo('thumbs','정상 범위예요. 지금처럼 꾸준히 지내면 돼요!');
-  else if(r.gap>0) endo('idea',`정상 범위까지 약 ${f1(r.gap)}kg이에요. 끼니를 거르기보다 단백질과 근력 운동부터 챙겨 보세요`);
-  else endo('run',`정상 범위 끝까지 약 ${f1(-r.gap)}kg이에요. 한 달에 1~2kg씩 천천히가 오래가요`);
+  else if(r.gap>0) endo('idea',`적정 체중까지 약 ${f1(r.gap)}kg 남았어요. 끼니를 거르지 말고 단백질과 근력 운동부터 챙겨 보세요`);
+  else endo('run',`적정 체중까지 약 ${f1(-r.gap)}kg 남았어요. 한 달에 1~2kg씩 천천히 빼야 요요 없이 오래가요`);
 }
 ['cm','kg','waist'].forEach(k=>$(k).addEventListener('input',()=>{ S[k]=decIn($(k).value,3); $(k).value=S[k]; saveS(); run(); }));
 document.querySelectorAll('#sex button').forEach(b=>b.onclick=()=>{ S.sex=b.dataset.s; saveS(); ui(); run(); });
