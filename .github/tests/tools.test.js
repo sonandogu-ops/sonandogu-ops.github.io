@@ -82,6 +82,15 @@ const out=[]; const ok=(n,g,e)=>{const p=JSON.stringify(g)===JSON.stringify(e); 
  ok('저체중 165·45 여',r.u,[16.5,'저체중',5.4]); ok('비만 전단계·복부비만 158·60·86 여',r.f,['비만 전단계',true,52.4]); ok('키 0이면 계산 안 함',r.bad,null);
  ok('BMI 화면 기본값',(await p.textContent('#big')).trim(),'22.5');
  await p.context().close();
+ // 학점 (손계산: 3×4.5+3×3.5+2×4.0+3×0 = 32 ÷ 11 = 2.909)
+ p=await page('/gpa/');
+ r=await p.evaluate(()=>{const C=window.__gpa.gpaCalc; const L=[{cr:3,g:'A+',major:1},{cr:3,g:'B+',major:1},{cr:2,g:'A0'},{cr:1,g:'P'},{cr:3,g:'F'}];
+   const a=C(L,'4.5'), b=C(L,'4.5',{cr:60,gpa:3.5},{gpa:3.8,cr:36}), re=C([{cr:3,g:'A+',re:1,old:'C0'}],'4.5',{cr:30,gpa:3.0}), m=C([{cr:3,g:'A-'},{cr:3,g:'B-'}],'4.3'), pf=C([{cr:2,g:'P'},{cr:1,g:'NP'}],'4.5');
+   return {a:[a.gpa,a.cr,a.earned,a.major,a.other,a.pct],b:[b.cum,b.cumCr,b.need,b.needOk],re:[re.cum,re.cumCr],m:[m.gpa,m.other],pf:[pf.gpa,pf.earned,pf.pf],none:C([{cr:3,g:''}],'4.5')};});
+ ok('학점 4.5 평점·평점 학점·취득·전공·4.3 환산·100점',r.a,[2.91,11,9,4,2.78,64.65]);
+ ok('학점 누적 60학점 3.5 + 목표 3.8',r.b,[3.41,71,4.57,false]); ok('학점 재수강 C0→A+ 누적',r.re,[3.25,30]);
+ ok('학점 4.3 만점 A-·B-',r.m,[3.2,3.35]); ok('학점 P/NP만',r.pf,[null,2,3]); ok('학점 성적 없으면 계산 안 함',r.none,null);
+ await p.context().close();
  // 3.3%
  p=await page('/freelance-tax/');
  r=await p.evaluate(()=>{const F=window.__ft; const g=[1000000,500000,123456,333].map(x=>{const y=F.fromGross(x);return [y.it,y.lt,y.net];}); const n=F.fromNet(1000000), n2=F.fromNet(967000);

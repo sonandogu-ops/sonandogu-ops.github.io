@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;});</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="손안의도구">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F6F7F9">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sonandogu.com/blog/gpa-conversion/">
+<meta property="og:image" content="https://sonandogu.com/assets/og-gpa-conversion-post.jpg?v=20261207">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="학점 4.3과 4.5 환산법, 편입·취업에서 적는 법">
+<meta name="twitter:card" content="summary_large_image">
+<title>학점 4.3 4.5 환산법: 환산표와 100점 환산, 편입·취업 지원서에 적는 법 | 손안의도구</title>
+<meta name="description" content="4.5 만점과 4.3 만점은 등급을 나누는 방식이 달라요. 평점 계산법과 비례 환산식, 4.5·4.3 환산표와 100점 환산, 편입·취업 지원서에 학점을 적을 때 확인할 점을 정리했어요.">
+<meta property="og:site_name" content="손안의도구">
+<meta property="og:title" content="학점 4.3과 4.5 환산법, 편입·취업에서 적는 법">
+<meta property="og:description" content="4.3·4.5 환산표와 100점 환산, 지원서에 적는 법.">
+<link rel="canonical" href="https://sonandogu.com/blog/gpa-conversion/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "학점 4.3과 4.5 환산법, 편입·취업에서 적는 법", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@type": "Organization", "name": "손안의도구"}, "publisher": {"@type": "Organization", "name": "손안의도구"}, "mainEntityOfPage": "https://sonandogu.com/blog/gpa-conversion/", "image": "https://sonandogu.com/assets/og-gpa-conversion-post.jpg?v=20261207"}</script>
+<style>:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#141518; --muted:#6B6D73; --faint:#A3A5AA;
+  --line:rgba(20,21,24,.08); --field:#EFF1F4; --orange:#FF5A1F; --orange2:#FF8A3D;
+  --shadow:0 1px 2px rgba(20,21,24,.04), 0 18px 40px -18px rgba(20,21,24,.22);
+  --head:rgba(246,247,249,.8); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0E0F11; --surface:#17181B; --ink:#F2F2EF; --muted:#8E9097; --faint:#5E6066;
+    --line:rgba(255,255,255,.08); --field:#1F2024;
+    --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 24px 48px -20px rgba(0,0,0,.6);
+    --head:rgba(14,15,17,.72); color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
+}
+.top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
+.top .in{max-width:1040px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between}
+.brand{display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink); font-weight:800; font-size:16px; letter-spacing:-.03em}
+.brand svg{display:block}
+.top nav a{color:var(--muted); text-decoration:none; font-size:14px; font-weight:600}
+.top nav a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--orange); outline-offset:3px; border-radius:8px}
+.container{max-width:1040px; margin:0 auto; padding:0 20px}
+footer{max-width:1040px; margin:72px auto 0; padding:28px 20px 48px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--muted)}
+footer b{color:var(--ink); font-weight:800; letter-spacing:-.03em}
+footer .fl{display:flex; gap:16px}
+footer .fl a{color:var(--muted); text-decoration:none; font-weight:600}
+footer .fl a:hover{color:var(--ink)}
+
+.post{max-width:700px; padding:36px 0 0}
+@media (min-width:920px){.post{padding-top:60px}}
+.crumb{font-size:14px; font-weight:600; color:var(--muted); margin-bottom:14px}
+.crumb a{color:var(--muted); text-decoration:none}
+.post h1{font-size:clamp(30px,6vw,46px); font-weight:800; letter-spacing:-.05em; line-height:1.15; margin:0 0 14px}
+.meta{font-size:14px; color:var(--muted); margin:0 0 30px}
+.post h2{font-size:clamp(21px,3.6vw,26px); font-weight:800; letter-spacing:-.04em; line-height:1.3; margin:52px 0 14px}
+.post p{font-size:16.5px; line-height:1.85; margin:0 0 16px}
+.post strong{font-weight:750}
+.formula{background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--orange); border-radius:14px; padding:16px 18px; font-size:17px; font-weight:750; margin:0 0 16px; font-variant-numeric:tabular-nums}
+.ex{background:rgba(255,90,31,.07); border-radius:14px; padding:14px 18px; font-size:15.5px; line-height:1.8; margin:0 0 16px; font-variant-numeric:tabular-nums}
+.ex b{color:var(--orange)}
+.tbl{overflow-x:auto; margin:0 0 16px}
+table{width:100%; border-collapse:collapse; font-size:15px; font-variant-numeric:tabular-nums}
+th,td{padding:11px 10px; border-bottom:1px solid var(--line); text-align:left}
+th{color:var(--muted); font-weight:700; font-size:13.5px}
+td:last-child,th:last-child{text-align:right}
+.mini{position:relative; overflow:hidden; border-radius:26px; padding:20px; color:#F4F4F1; margin:6px 0 34px;
+  background:radial-gradient(110% 140% at 100% 0%, rgba(255,106,51,.26) 0%, rgba(255,106,51,0) 50%), linear-gradient(160deg,#202126 0%,#121316 100%); box-shadow:var(--shadow)}
+.mini h3{margin:0 0 12px; font-size:15px; font-weight:800}
+.mini .row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.mini label{display:block; font-size:12px; font-weight:700; color:rgba(244,244,241,.55); margin:0 0 5px 2px}
+.mini input{width:100%; font:inherit; font-size:22px; font-weight:750; color:#F4F4F1; background:rgba(255,255,255,.07); border:1.5px solid rgba(255,255,255,.1); border-radius:14px; padding:10px 12px; outline:none; font-variant-numeric:tabular-nums}
+.mini input:focus{border-color:#FF6A33}
+.mini input::placeholder{color:rgba(244,244,241,.3)}
+.mini .out{margin-top:14px; font-size:15px; color:rgba(244,244,241,.6); min-height:1.5em}
+.mini .out b{font-size:30px; color:#fff; letter-spacing:-.04em; margin:0 4px}
+.mini .out em{font-style:normal; color:#FF8A3D; font-weight:700}
+.mini a{display:inline-block; margin-top:12px; color:#FF8A3D; font-weight:700; font-size:14px; text-decoration:none}
+.next{margin-top:56px; display:grid; gap:10px}
+.next a{display:flex; justify-content:space-between; align-items:center; gap:12px; text-decoration:none; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:18px 20px; box-shadow:var(--shadow)}
+.next a:hover{border-color:var(--ink)}
+.next strong{display:block; font-size:17px; font-weight:800; letter-spacing:-.03em}
+.next span{font-size:14px; color:var(--muted)}
+.next i{font-style:normal; font-size:20px; color:var(--muted)}
+
+.ill{margin:6px 0 26px; background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:16px 12px 12px; box-shadow:var(--shadow)}
+.ill svg{display:block; width:100%; height:auto}
+.ill figcaption{text-align:center; font-size:13.5px; color:var(--muted); margin-top:6px}
+.ill .tag{fill:var(--field); stroke:var(--line); stroke-width:2}
+.ill .hole{fill:var(--surface); stroke:var(--line); stroke-width:2}
+.ill .tp{font-size:20px; font-weight:700; fill:var(--muted)}
+.ill .tbig{font-size:46px; font-weight:800; fill:var(--ink); letter-spacing:-2px}
+.ill .strike{stroke:#FF5A1F; stroke-width:5; stroke-linecap:round}
+.ill .st{font-size:30px; font-weight:800; fill:#fff}
+.ill .st2{font-size:26px; font-weight:800; fill:#FF8A3D}
+.ill .q{font-size:80px; font-weight:800; fill:var(--faint)}
+.ill .lbl text{font-size:17px; font-weight:700; fill:var(--muted)}
+.ill .val text{font-size:20px; font-weight:800; fill:var(--ink)}
+.ill .bar0{fill:var(--field); stroke:var(--line); stroke-width:2}
+.ill .bar1{fill:#FFB48A}
+.ill .bar2{fill:#FF5A1F}
+.ill .ghost{stroke:var(--ink); stroke-width:2; stroke-dasharray:6 6; opacity:.5}
+.ill .arr{fill:none; stroke:var(--faint); stroke-width:3; stroke-linecap:round}
+.ill .arr2{fill:none; stroke:var(--ink); stroke-width:2; opacity:.5}
+.ill .note{font-size:15px; font-weight:700; fill:var(--muted)}
+.ill .btl{fill:var(--field); stroke:var(--line); stroke-width:2}
+.ill .cap{fill:var(--line)}
+.ill .btlf{fill:#FF5A1F}
+.ill .capf{fill:#FF8A3D}
+.ill .bp{font-size:30px; font-weight:800; fill:var(--muted)}
+.ill .free{font-size:22px; font-weight:800; fill:#fff}
+.ill .cap2{font-size:18px; font-weight:800; fill:var(--ink)}
+.quiz{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:20px 22px; margin:26px 0 8px; box-shadow:var(--shadow)}
+.quiz .qh{font-size:13px; font-weight:800; color:var(--orange); margin:0 0 6px}
+.quiz .qq{font-size:17px; font-weight:750; margin:0 0 12px; line-height:1.6}
+.quiz summary{display:inline-block; cursor:pointer; list-style:none; font-size:14.5px; font-weight:800; color:#141518; background:linear-gradient(180deg,#FF8A3D,#FF5A1F); padding:9px 16px; border-radius:12px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz details[open] summary{display:none}
+.quiz details p{margin:0; font-size:16px; line-height:1.75}
+.quiz details b{color:var(--orange)}
+.keys{display:grid; gap:10px; margin:0 0 18px}
+@media (min-width:640px){.keys{grid-template-columns:repeat(3,1fr)}}
+.keys div{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px}
+.keys b{display:block; font-size:16px; font-weight:800; color:var(--orange); margin-bottom:4px}
+.keys span{font-size:14.5px; color:var(--muted); line-height:1.6}
+
+.ill .ok{fill:#1FA968}.ill .okt{fill:#1FA968; font-size:16px; font-weight:800}
+.ill .warn{fill:#FF5A1F}.ill .warnt{fill:#FF5A1F; font-size:16px; font-weight:800}
+.ill .axis{stroke:var(--line); stroke-width:3}
+.ill .tick{font-size:15px; font-weight:700; fill:var(--muted)}
+.ill .paper{fill:var(--surface); stroke:var(--line); stroke-width:2}
+.ill .ln2{stroke:var(--line); stroke-width:3; stroke-linecap:round}
+.ill .red{fill:#B4232F; font-weight:800}
+.ill .node{fill:var(--field); stroke:var(--faint); stroke-width:2}
+.ill .nodeb{fill:var(--surface); stroke:var(--ink); stroke-width:3}
+.ill .path{stroke:var(--line); stroke-width:4; fill:none}
+.ill .hot{stroke:#FF5A1F; stroke-width:6; fill:none; stroke-linecap:round; stroke-dasharray:2 12}
+.ill .dot{fill:#FF5A1F}
+.ill .p3{stroke:var(--faint); stroke-width:4; fill:none; stroke-linecap:round}
+.ill .p5{stroke:#FF5A1F; stroke-width:5; fill:none; stroke-linecap:round}
+.ill .grid{stroke:var(--line); stroke-width:1.5}
+.tbl th,.tbl td{text-align:left!important}
+.tbl td:nth-child(n+2),.tbl th:nth-child(n+2){white-space:nowrap}
+.tbl td:first-child{white-space:nowrap}
+</style>
+<link rel="stylesheet" href="/assets/comments.css?v=5">
+<meta name="google-adsense-account" content="ca-pub-1007904420767851">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/favorites.css?v=30">
+<link rel="alternate" type="application/rss+xml" title="손안의도구 블로그" href="/blog/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://sonandogu.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "학점 4.3과 4.5 환산법, 편입·취업에서 적는 법", "item": "https://sonandogu.com/blog/gpa-conversion/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF4A12"/></linearGradient><radialGradient id="lw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient><clipPath id="lc"><rect width="26" height="26" rx="8"/></clipPath></defs> <rect width="26" height="26" rx="8" fill="url(#lg)"/> <g clip-path="url(#lc)"> <circle cx="13.6" cy="9.4" r="6.4" fill="url(#lw)"/> <g stroke="#FFF1B8" stroke-width=".9" stroke-linecap="round" opacity=".9"><path d="M7.4 4.2l1 1.1M19.8 4.2l-1 1.1M5.6 9.6h1.5M20.1 9.6h1.5"/></g> <path transform="translate(13.6 9.3) scale(1.22) translate(-13.6 -9.3)" d="M13.6 4.6l1.45 3 3.3.45-2.4 2.3.6 3.25-2.95-1.6-2.95 1.6.6-3.25-2.4-2.3 3.3-.45z" fill="#FFE07A" stroke="#FFFFFF" stroke-width=".75" stroke-linejoin="round"/> <path d="M1.6 27C3.4 22.4 5.8 19.7 9.4 18.9l6.8-1.5c1.6-.35 3.1-1.4 4.3-2.8.9-1 2.5-.2 1.9 1.1-1.3 2.9-3.8 5.6-6.9 6.6l-4.4 1.2c-1.7.45-2.9 1.9-3.6 3.5z" fill="#FFFFFF"/> <path d="M10.6 20.6l5.2-1.1" stroke="#FFB48A" stroke-width=".7" stroke-linecap="round"/> </g></svg>손안의도구</a><nav style="display:flex;gap:18px"><a href="/blog/">블로그</a><a href="/"><span class="nw">전체 </span>도구</a></nav></div></header>
+<div class="container"><article class="post">
+  <div class="crumb"><a href="/blog/">블로그</a> / 생활 계산</div>
+  <h1>학점 4.3과 4.5 환산법,<br>편입·취업에서 적는 법</h1>
+  <p class="meta pub"><time datetime="2026-12-07">2026년 12월 7일</time><span class="rt"> · 5분 읽기</span></p>
+
+  <figure class="ill" aria-label="같은 B0라도 4.5 만점 학교는 3.00이고, 4.3 만점 학교의 B0 3.0을 4.5 만점으로 비례 환산하면 3.14가 된다">
+    <svg viewBox="0 0 640 290">
+      <text x="96" y="60" text-anchor="end" class="lbl" style="font-size:24px;font-weight:800">B0</text><rect x="110" y="30" width="307" height="24" rx="6" fill="#E5485E"/><text x="425" y="49" class="val" style="font-size:20px">3.00</text><rect x="110" y="59" width="321" height="24" rx="6" fill="#5E9BFF"/><text x="439" y="78" class="val" style="font-size:20px">3.14</text><text x="96" y="134" text-anchor="end" class="lbl" style="font-size:24px;font-weight:800">B+</text><rect x="110" y="104" width="358" height="24" rx="6" fill="#E5485E"/><text x="476" y="123" class="val" style="font-size:20px">3.50</text><rect x="110" y="133" width="353" height="24" rx="6" fill="#5E9BFF"/><text x="471" y="152" class="val" style="font-size:20px">3.45</text><text x="96" y="208" text-anchor="end" class="lbl" style="font-size:24px;font-weight:800">A0</text><rect x="110" y="178" width="409" height="24" rx="6" fill="#E5485E"/><text x="527" y="197" class="val" style="font-size:20px">4.00</text><rect x="110" y="207" width="428" height="24" rx="6" fill="#5E9BFF"/><text x="546" y="226" class="val" style="font-size:20px">4.19</text>
+      <rect x="40" y="252" width="18" height="18" rx="4" fill="#E5485E"/><text x="66" y="267" class="note" style="font-size:19px">4.5 만점 학교 점수</text>
+      <rect x="300" y="252" width="18" height="18" rx="4" fill="#5E9BFF"/><text x="326" y="267" class="note" style="font-size:19px">4.3 만점 → 4.5 환산</text>
+    </svg>
+    <figcaption>같은 등급도 비례 환산하면 숫자가 달라져요</figcaption>
+  </figure>
+
+  <div class="quiz">
+    <p class="qh">잠깐, 먼저 맞혀볼까요?</p>
+    <p class="qq">4.3 만점 학교에서 평점 3.6을 받았어요. 4.5 만점으로 비례 환산하면 몇 점일까요? ① 3.44 ② 3.60 ③ 3.77</p>
+    <details><summary>정답 보기</summary><p><b>③ 3.77</b>이에요. 3.6 ÷ 4.3 × 4.5 = 3.767이라 반올림하면 3.77이에요. 만점이 더 큰 쪽으로 옮기니 숫자도 커져요. 반대로 4.5 만점 3.6을 4.3 만점으로 바꾸면 3.44가 돼요.</p></details>
+  </div>
+
+  <p>입사 지원서에 학점을 적으려는데 칸이 '평점 / 만점'으로 나뉘어 있거나, 친구 학교는 4.3 만점이라 서로 숫자를 비교하기 애매할 때가 있어요. 4.5 만점과 4.3 만점이 어떻게 다른지, 서로 바꿀 때는 어떤 식을 쓰는지, 편입이나 취업에서 학점을 적을 때 무엇을 확인해야 하는지 차례로 정리했어요. 내 평점부터 계산하고 싶다면 <a href="/gpa/">학점 계산기</a>에 과목별 성적을 골라 보세요.</p>
+  <nav class="toc" aria-label="이 글의 차례"><b>이 글의 차례</b><ol><li><a href="#s1">4.5 만점과 4.3 만점의 차이</a></li><li><a href="#s2">평점은 이렇게 계산해요</a></li><li><a href="#s3">4.5 ↔ 4.3 환산하는 법</a></li><li><a href="#s4">100점 만점 환산과 백분위</a></li><li><a href="#s5">편입·취업에서 학점 적을 때</a></li><li><a href="#s6">자주 묻는 질문</a></li></ol></nav>
+
+  <h2 id="s1">4.5 만점과 4.3 만점의 차이</h2>
+  <p>두 방식은 A+를 몇 점으로 치느냐보다 <strong>등급을 얼마나 잘게 나누느냐</strong>가 달라요. 4.5 만점은 A+, A0, B+, B0처럼 한 글자당 두 칸이고, 4.3 만점은 A+, A0, A-처럼 세 칸으로 나눠요.</p>
+  <div class="tbl"><table class="w3">
+    <thead><tr><th>등급</th><th>4.5 만점</th><th>4.3 만점</th></tr></thead>
+    <tbody>
+      <tr><td>A+</td><td><b>4.5</b></td><td><b>4.3</b></td></tr>
+      <tr><td>A0</td><td>4.0</td><td>4.0</td></tr>
+      <tr><td>A-</td><td>-</td><td>3.7</td></tr>
+      <tr><td>B+</td><td>3.5</td><td>3.3</td></tr>
+      <tr><td>B0</td><td>3.0</td><td>3.0</td></tr>
+      <tr><td>B-</td><td>-</td><td>2.7</td></tr>
+      <tr><td>C+</td><td>2.5</td><td>2.3</td></tr>
+      <tr><td>C0</td><td>2.0</td><td>2.0</td></tr>
+      <tr><td>F</td><td>0</td><td>0</td></tr>
+    </tbody>
+  </table></div>
+  <p>A0, B0, C0처럼 영(0)이 붙은 등급은 두 방식 모두 점수가 같아요. 차이는 플러스 등급에서 나요. 4.5 만점의 B+는 3.5지만 4.3 만점의 B+는 3.3이에요. 우리 학교가 어느 쪽인지는 성적증명서 아래쪽이나 학사 규정에서 확인할 수 있어요.</p>
+
+  <h2 id="s2">평점은 이렇게 계산해요</h2>
+  <p>평점은 과목 성적을 단순히 평균 낸 값이 아니라 <strong>학점 수를 무게로 곱한 평균</strong>이에요. 과목마다 '학점 × 등급 점수'를 모두 더한 뒤, 평점에 들어가는 학점 수로 나눠요.</p>
+  <div class="keys">
+    <div><b>전공 3학점 A+</b><span>3 × 4.5 = 13.5</span></div>
+    <div><b>교양 2학점 B0</b><span>2 × 3.0 = 6.0</span></div>
+    <div><b>평점</b><span>19.5 ÷ 5 = 3.90</span></div>
+  </div>
+  <p>P/NP로 매기는 과목은 학점은 채워도 평점 계산에서는 빠져요. F는 0점으로 들어가서 평균을 끌어내리고, 취득 학점에서는 빠져요. 재수강을 하면 학교마다 차이는 있지만 대부분 예전 성적을 지우고 새 성적으로 다시 계산해요.</p>
+
+  <h2 id="s3">4.5 ↔ 4.3 환산하는 법</h2>
+  <p>가장 흔히 쓰는 방법은 <strong>비례 환산</strong>이에요. 내 평점을 내 학교 만점으로 나누고, 바꾸려는 만점을 곱하면 돼요.</p>
+  <div class="keys">
+    <div><b>4.5 → 4.3</b><span>평점 ÷ 4.5 × 4.3</span></div>
+    <div><b>4.3 → 4.5</b><span>평점 ÷ 4.3 × 4.5</span></div>
+  </div>
+  <p>4.5 만점 평점을 바꾼 표예요.</p>
+  <div class="tbl"><table class="w3">
+    <thead><tr><th>4.5 만점</th><th>4.3 만점 환산</th><th>100점 환산</th></tr></thead>
+    <tbody><tr><td><b>4.5</b></td><td>4.30</td><td>100.00점</td></tr><tr><td><b>4.3</b></td><td>4.11</td><td>95.56점</td></tr><tr><td><b>4.0</b></td><td>3.82</td><td>88.89점</td></tr><tr><td><b>3.8</b></td><td>3.63</td><td>84.44점</td></tr><tr><td><b>3.5</b></td><td>3.34</td><td>77.78점</td></tr><tr><td><b>3.3</b></td><td>3.15</td><td>73.33점</td></tr><tr><td><b>3.0</b></td><td>2.87</td><td>66.67점</td></tr><tr><td><b>2.8</b></td><td>2.68</td><td>62.22점</td></tr><tr><td><b>2.5</b></td><td>2.39</td><td>55.56점</td></tr></tbody>
+  </table></div>
+  <p>4.3 만점 평점을 바꾼 표예요.</p>
+  <div class="tbl"><table class="w3">
+    <thead><tr><th>4.3 만점</th><th>4.5 만점 환산</th><th>100점 환산</th></tr></thead>
+    <tbody><tr><td><b>4.3</b></td><td>4.50</td><td>100.00점</td></tr><tr><td><b>4.0</b></td><td>4.19</td><td>93.02점</td></tr><tr><td><b>3.8</b></td><td>3.98</td><td>88.37점</td></tr><tr><td><b>3.6</b></td><td>3.77</td><td>83.72점</td></tr><tr><td><b>3.4</b></td><td>3.56</td><td>79.07점</td></tr><tr><td><b>3.2</b></td><td>3.35</td><td>74.42점</td></tr><tr><td><b>3.0</b></td><td>3.14</td><td>69.77점</td></tr><tr><td><b>2.7</b></td><td>2.83</td><td>62.79점</td></tr></tbody>
+  </table></div>
+  <p>비례 환산은 간단하지만 완벽하지 않아요. 위 그림처럼 4.3 만점 학교의 B0(3.0)를 4.5 만점으로 바꾸면 3.14가 돼서, 4.5 만점 학교의 B0(3.0)보다 조금 높게 나와요. 등급표가 서로 비례하지 않아서 생기는 차이예요. 그래서 기업이나 대학원 중에는 비례식 대신 자체 환산표를 쓰는 곳도 있어요.</p>
+
+  <h2 id="s4">100점 만점 환산과 백분위</h2>
+  <p>지원서에 '100점 만점 환산 점수'를 적으라고 할 때도 있어요. 따로 기준이 없다면 <strong>평점 ÷ 만점 × 100</strong>으로 계산하는 게 일반적이에요. 4.5 만점 3.8이라면 84.44점이에요.</p>
+  <p>다만 많은 학교가 성적증명서에 <strong>자체 백분위 환산 점수</strong>를 함께 찍어 줘요. 학교마다 쓰는 식이 달라서 위의 비례 값과 몇 점씩 차이 나는 경우가 흔해요. 성적증명서에 백분위가 적혀 있다면 그 숫자를 그대로 쓰는 게 가장 안전해요.</p>
+
+  <h2 id="s5">편입·취업에서 학점 적을 때</h2>
+  <p><strong>모집요강의 기준을 먼저 보세요.</strong> 지원서에 '4.5 만점 기준으로 환산해서 적으라'는 안내가 있으면 그 식을 따르고, 환산식이 따로 없으면 내 학교 만점 그대로 '3.62 / 4.3'처럼 적는 게 원칙이에요. 임의로 바꿔 적으면 나중에 성적증명서와 숫자가 맞지 않아 곤란해질 수 있어요.</p>
+  <p><strong>누적 평점과 전공 평점을 구분하세요.</strong> 대부분은 전체 학기 누적 평점을 묻지만, 대학원이나 일부 전형은 전공 평점을 따로 적게 해요. 과목마다 전공을 표시해 두면 <a href="/gpa/">학점 계산기</a>에서 두 숫자를 한 번에 볼 수 있어요.</p>
+  <p><strong>편입은 학교마다 반영 방식이 크게 달라요.</strong> 같은 일반편입이라도 전적대 성적을 많이 보는 곳이 있고, 필기시험이나 면접 비중이 큰 곳이 있어요. 학점 기준을 넘겨야 지원할 수 있는 학교도 있으니 지원하려는 대학의 모집요강을 꼭 확인하세요.</p>
+  <p><strong>소수점 처리도 확인하세요.</strong> 대부분 소수점 셋째 자리에서 반올림하지만, 버림을 하는 곳도 있어요. 3.495처럼 경계에 걸리면 3.49와 3.50 사이에서 지원 자격이 갈릴 수 있어요.</p>
+
+  <h2 id="s6">자주 묻는 질문</h2>
+  <p><strong>Q. 4.3 만점이 4.5 만점보다 불리한가요?</strong><br>숫자만 보면 작아 보이지만, 지원서에 만점을 함께 적기 때문에 그 자체로 불리하진 않아요. 비례 환산하면 오히려 중간 등급이 조금 높게 나오기도 해요.</p>
+  <p><strong>Q. 졸업 전에 목표 평점을 맞출 수 있을까요?</strong><br>지금까지 들은 학점과 누적 평점, 앞으로 들을 학점을 알면 남은 학기에 평균 몇 점이 필요한지 거꾸로 계산할 수 있어요. 학점 계산기의 '목표 평점' 칸에 넣으면 바로 나와요.</p>
+  <p><strong>Q. P/NP로 들은 과목은 지원서에서 어떻게 보이나요?</strong><br>평점에는 들어가지 않고 이수 학점에만 잡혀요. 성적증명서에는 P로 표시되니, 평점을 적을 때는 P/NP 과목을 빼고 계산한 값을 쓰면 돼요.</p>
+  <p class="meta" style="margin-top:20px">이 글은 널리 쓰이는 4.5·4.3 만점 등급표와 비례 환산식을 바탕으로 2026년 12월에 정리했어요. 등급 점수와 환산 방식은 학교와 기관마다 다를 수 있어요.</p>
+
+  <!-- more:start -->
+  <nav class="more" aria-label="이 주제의 다른 글"><b>이 주제의 다른 글</b><a href="/blog/bmi-healthy-weight/"><span>생활 계산</span>BMI 23이면 비만일까, 내 키 적정 체중</a><a href="/blog/age-table-2027/"><span>생활 계산</span>2027년 나이표, 몇 년생이 몇 살일까</a><a href="/blog/discount-rate/"><span>생활 계산</span>20% 할인에 10% 더, 왜 30%가 아닐까?</a></nav>
+  <!-- more:end -->
+  <nav class="next" aria-label="관련 글과 도구"><a href="/gpa/"><span><strong>학점 계산기</strong><span>평점·누적·전공 평점, 4.3·4.5 환산</span></span><i>→</i></a><a href="/blog/resume-char-count/"><span><strong>자소서 줄바꿈도 글자수에 들어갈까</strong><span>엔터·공백·바이트 기준</span></span><i>→</i></a></nav>
+  <div data-comments data-kind="comment" data-page="/blog/gpa-conversion/"></div>
+</article>
+<section class="cmts" data-page="/blog/gpa-conversion/" data-kind="post"></section></div>
+
+<footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
+
+<script src="/assets/firebase-config.js?v=4"></script>
+<script src="/assets/favorites.js?v=27"></script>
+<script type="module" src="/assets/comments.js?v=5"></script>
+<script src="/assets/analytics.js?v=3" defer></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+</body>
+</html>
