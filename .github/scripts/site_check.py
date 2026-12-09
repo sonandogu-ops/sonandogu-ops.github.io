@@ -12,7 +12,7 @@ SITE = "https://sonandogu.com"
 PUB = "ca-pub-1007904420767851"
 # 검색 노출 대상이 아닌 파일
 SKIP = re.compile(r"^(google[0-9a-f]+|naver[0-9a-f]+)\.html$")
-NOINDEX_OK = {"404.html", "admin/index.html"}
+NOINDEX_OK = {"404.html", "admin/index.html", "my/index.html"}  # my: 내 기기 데이터만 보여 주는 화면이라 검색·광고에서 뺀다
 
 
 def html_files(root):

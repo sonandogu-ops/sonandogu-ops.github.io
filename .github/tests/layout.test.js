@@ -11,10 +11,10 @@ const ROOT=path.join(__dirname,'..','..'), FILE=path.join(__dirname,'layout-base
 const UPDATE=process.argv.includes('--update'), TOL=16;
 const favjs=fs.readFileSync(path.join(ROOT,'assets/favorites.js'),'utf8');
 const TOOLS=JSON.parse(favjs.match(/var TOOLS=(\[[^\]]*\])/)[1].replace(/'/g,'"'));
-const PAGES=['/','/tools/','/blog/','/blog/shift-schedule/','/about/',...TOOLS];
+const PAGES=['/','/tools/','/blog/','/blog/shift-schedule/','/about/','/my/',...TOOLS];
 const VIEWS={pc:{width:1366,height:900},phone:{width:390,height:844}};
 /* 늘 있는 큰 틀만 잰다 (결과처럼 값에 따라 나타났다 사라지는 것은 빼고) */
-const SEL=['header.top','.container','.hero','.work','.work > main','.work > aside','main > .card','.card','.disp','.board','.board > *','aside.board','aside.board > .bx','.cat','.ntg','.guide','.bc','.bcv','.bcd','article.post','main.list','.sb','.sbcal','.sbage'];
+const SEL=['header.top','.container','.hero','.work','.work > main','.work > aside','main > .card','.card','.disp','.board','.board > *','aside.board','aside.board > .bx','.cat','.ntg','.guide','.bc','.bcv','.bcd','article.post','main.list','.sb','.sbcal','.sbage','.kpis','.bento','.calgrid'];
 const MAXN=8;
 (async()=>{
   const b=await chromium.launch(), now={}, fails=[], notes=[];
