@@ -195,6 +195,24 @@ def build_all(d, cats):
     return s
 
 
+def build_my(d, cats):
+    """MY 대시보드(my/index.html)의 도구 명부를 assets/tools.json 과 맞춰요."""
+    s = rd("my/index.html")
+    tools = []
+    for t in d["tools"]:
+        it = {"path": t["path"], "name": t["name"], "desc": t["desc"], "cat": t["cat"], "icon": t["icon"]}
+        if t.get("iconStyle"):
+            it["iconStyle"] = t["iconStyle"]
+        tools.append(it)
+    data = {
+        "cats": [{"id": c["id"], "name": c["name"], "c1": c["c1"], "c2": c["c2"]} for c in d["categories"]],
+        "tools": tools,
+        "quickOrder": d.get("quickOrder", []),
+    }
+    js = "<script>var DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";</script>"
+    return block("my:data", js, s)
+
+
 def build_fav(d):
     s = rd("assets/favorites.js")
     paths = [t["path"] for t in d["tools"]]
@@ -233,7 +251,10 @@ def main():
     check = "--check" in sys.argv
     d, cats = load()
     writes = {}
-    for path, new in [("index.html", build_home(d, cats)), ("tools/index.html", build_all(d, cats)), ("assets/favorites.js", build_fav(d))]:
+    pages = [("index.html", build_home(d, cats)), ("tools/index.html", build_all(d, cats)), ("assets/favorites.js", build_fav(d))]
+    if os.path.exists(os.path.join(ROOT, "my/index.html")):
+        pages.append(("my/index.html", build_my(d, cats)))
+    for path, new in pages:
         old = rd(path) if os.path.exists(os.path.join(ROOT, path)) else ""
         if old != new:
             writes[path] = new

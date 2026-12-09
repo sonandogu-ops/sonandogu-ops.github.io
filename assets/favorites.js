@@ -27,6 +27,15 @@ var isHome=cards.length>0;
 var valid={}; TOOLS.forEach(function(h){valid[h]=1;}); cards.forEach(function(c){valid[c.getAttribute('href')]=1;});
 var byHref={}; cards.forEach(function(c){byHref[c.getAttribute('href')]=c;});
 var here=(function(){var p=location.pathname.replace(/index\.html$/,''); return /\/$/.test(p)?p:p+'/';})();
+/* MY 대시보드(/my/)의 '최근 사용' 칸 — 도구를 열면 마지막으로 연 도구를 이 기기에 남긴다 */
+try{
+  if(TOOLS.indexOf(here)>=0){
+    var RK='sd_my_recent', prevRecent=null;
+    try{ prevRecent=JSON.parse(ls(RK)||'null'); }catch(e0){}
+    if(!prevRecent||prevRecent.path!==here||!(Math.abs(Date.now()-(+prevRecent.at||0))<6e4))
+      ls(RK,JSON.stringify({path:here,at:Date.now()}));
+  }
+}catch(e9){}
 
 function clean(a){var seen={},o=[]; (a||[]).forEach(function(h){ if(typeof h==='string'&&valid[h]&&!seen[h]){seen[h]=1; o.push(h);} }); return o.slice(0,MAX);}
 function union(a,b){return clean((a||[]).concat(b||[]));}
@@ -838,7 +847,7 @@ window.SonFav={
 drawAcct(); render(); paintInstall();
 /* 상단 메뉴에서 지금 있는 곳(블로그/도구) 표시 */
 [].slice.call(document.querySelectorAll('.top nav a')).forEach(function(a){
-  var h=a.getAttribute('href'); if((h==='/blog/'&&/^\/blog\//.test(here))||(h==='/'&&here==='/')) a.setAttribute('aria-current','page');
+  var h=a.getAttribute('href'); if((h==='/blog/'&&/^\/blog\//.test(here))||(h==='/'&&here==='/')||(h==='/my/'&&here==='/my/')) a.setAttribute('aria-current','page');
 });
 if(ls(RKEY)==='1'){ ls(RKEY,null); loginFlag=true;
   boot().then(function(){ return fb.authM.getRedirectResult(fb.auth); }).catch(function(e){ loginFlag=false; var t=errMsg(e); if(t) note(t); });
