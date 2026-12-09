@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;});</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="손안의도구">
+
+<link rel="canonical" href="https://sonandogu.com/gpa/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F6F7F9">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sonandogu.com/gpa/">
+<meta property="og:image" content="https://sonandogu.com/assets/og-gpa.jpg?v=20261121">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="학점 계산기 - 평점·누적·환산 한 번에">
+<meta name="twitter:card" content="summary_large_image">
+<title>학점 계산기 - 평점·누적 학점, 4.5·4.3 만점 환산까지 | 손안의도구</title>
+<meta name="description" content="과목별 학점과 성적을 고르면 이번 학기 평점, 누적 평점, 전공 평점, 취득 학점을 바로 계산해요. 4.5·4.3 만점 환산과 재수강, 목표 평점도 볼 수 있어요.">
+<meta property="og:site_name" content="손안의도구">
+<meta property="og:title" content="학점 계산기 - 평점·누적·환산 한 번에">
+<meta property="og:description" content="과목별 성적으로 평점, 누적 평점, 4.3·4.5 환산까지.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "평점은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "과목마다 학점 수에 성적 점수를 곱해 모두 더한 뒤, 평점에 들어가는 학점 수로 나눠요. 3학점 A+(4.5)와 2학점 B0(3.0)이면 (13.5 + 6) ÷ 5 = 3.90이에요."}}, {"@type": "Question", "name": "4.5 만점과 4.3 만점은 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "4.5 만점은 A+, A0, B+처럼 플러스와 영(0)으로 나누고, 4.3 만점은 A+, A0, A-처럼 마이너스까지 써서 등급을 더 잘게 나눠요. 어느 쪽을 쓰는지는 학교마다 달라요."}}, {"@type": "Question", "name": "4.5 만점 평점을 4.3 만점으로 바꾸려면요?", "acceptedAnswer": {"@type": "Answer", "text": "가장 흔한 방법은 비례 환산이에요. 내 평점 ÷ 4.5 × 4.3으로, 3.8이면 약 3.63이 돼요. 다만 기업이나 대학원마다 자체 환산표를 쓰는 곳도 있으니 지원 요강을 꼭 확인하세요."}}, {"@type": "Question", "name": "100점 만점으로는 어떻게 바꾸나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 평점 ÷ 만점 × 100으로 비례 환산해요. 학교마다 성적증명서에 적는 백분위 환산식이 따로 있는 경우가 많으니, 제출용 점수는 학교 기준을 따르세요."}}, {"@type": "Question", "name": "F를 받은 과목도 평점에 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. F는 0점으로 평점에 들어가서 평균을 낮추고, 취득 학점에서는 빠져요. 재수강해서 성적을 바꾸면 이전 F는 대부분 평점 계산에서 빠지지만, 학교 규정을 한번 확인하세요."}}, {"@type": "Question", "name": "재수강하면 누적 평점은 어떻게 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "이전 성적의 학점과 점수를 누적에서 빼고 새 성적으로 다시 계산해요. 과목을 재수강으로 표시하고 이전 성적을 고르면 그렇게 계산해 드려요. 학교마다 재수강 최고 성적을 A0나 B+로 제한하기도 해요."}}, {"@type": "Question", "name": "입력한 성적은 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "다음에 이어서 쓰기 편하도록 이 기기의 브라우저에만 저장돼요. 서버로는 보내지 않아요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "학점 계산기", "item": "https://sonandogu.com/gpa/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "학점 계산기", "url": "https://sonandogu.com/gpa/", "description": "과목별 학점과 성적을 고르면 이번 학기 평점, 누적 평점, 전공 평점, 취득 학점을 바로 계산해요. 4.5·4.3 만점 환산과 재수강, 목표 평점도 볼 수 있어요. 무료로, 가입 없이 바로 쓸 수 있어요.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript", "inLanguage": "ko", "isAccessibleForFree": true, "image": "https://sonandogu.com/assets/og-gpa.jpg?v=20261121", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "손안의도구", "url": "https://sonandogu.com/"}}</script>
+<style>:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#141518; --muted:#6B6D73; --faint:#A3A5AA;
+  --line:rgba(20,21,24,.08); --field:#EFF1F4; --orange:#FF5A1F; --orange2:#FF8A3D;
+  --shadow:0 1px 2px rgba(20,21,24,.04), 0 18px 40px -18px rgba(20,21,24,.22);
+  --head:rgba(246,247,249,.8); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0E0F11; --surface:#17181B; --ink:#F2F2EF; --muted:#8E9097; --faint:#5E6066;
+    --line:rgba(255,255,255,.08); --field:#1F2024;
+    --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 24px 48px -20px rgba(0,0,0,.6);
+    --head:rgba(14,15,17,.72); color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
+}
+.top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
+.top .in{max-width:1040px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between}
+.brand{display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink); font-weight:800; font-size:16px; letter-spacing:-.03em}
+.brand svg{display:block}
+.top nav a{color:var(--muted); text-decoration:none; font-size:14px; font-weight:600}
+.top nav a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--orange); outline-offset:3px; border-radius:8px}
+.container{max-width:1040px; margin:0 auto; padding:0 20px}
+footer{max-width:1040px; margin:72px auto 0; padding:28px 20px 48px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--muted)}
+footer b{color:var(--ink); font-weight:800; letter-spacing:-.03em}
+footer .fl{display:flex; gap:16px}
+footer .fl a{color:var(--muted); text-decoration:none; font-weight:600}
+footer .fl a:hover{color:var(--ink)}
+
+.hero{padding:36px 0 22px}
+@media (min-width:920px){.hero{padding:64px 0 28px}}
+.hero h1{font-size:clamp(34px,7vw,56px); font-weight:800; letter-spacing:-.05em; line-height:1.08; margin:0 0 12px}
+.hero p{font-size:17px; color:var(--muted); margin:0; max-width:34em}
+.tabs{display:inline-flex; gap:4px; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:4px; margin-bottom:16px}
+.tabs button{font:inherit; font-size:15px; font-weight:700; color:var(--muted); background:none; border:none; border-radius:12px; padding:10px 18px; cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+.work{display:grid; gap:18px}
+.work>*{min-width:0}
+@media (min-width:920px){.work{grid-template-columns:1fr 420px; gap:32px; align-items:start}.res{position:sticky; top:78px}}
+[hidden]{display:none!important}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:26px; box-shadow:var(--shadow); padding:20px 18px}
+.card+.card{margin-top:14px}
+.card h2{font-size:17px; font-weight:800; letter-spacing:-.03em; margin:0 0 12px; display:flex; align-items:center; gap:8px}
+.card h2 .n{width:22px; height:22px; border-radius:7px; background:var(--ink); color:var(--bg); font-size:12px; display:grid; place-items:center}
+.card h2 small{margin-left:auto; font-size:13px; color:var(--muted); font-weight:600}
+.box{background:var(--field); border-radius:16px; padding:10px 14px 8px; border:1.5px solid transparent; transition:border-color .2s, box-shadow .2s, background .2s}
+.box:focus-within{background:var(--surface); border-color:var(--orange); box-shadow:0 0 0 5px rgba(255,90,31,.13)}
+.box label{display:block; font-size:12px; font-weight:700; color:var(--muted)}
+.box input,.box select{width:100%; min-width:0; font:inherit; font-size:17px; font-weight:700; color:var(--ink); background:none; border:none; outline:none; padding:2px 0 0}
+.box input::placeholder{color:var(--faint); opacity:.7; font-weight:500}
+.box.big input{font-size:28px; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.num input{font-variant-numeric:tabular-nums}
+.g2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.stepper{display:flex; align-items:center; justify-content:space-between; background:var(--field); border-radius:16px; padding:8px}
+.stepper button{width:46px; height:46px; border-radius:12px; border:1px solid var(--line); background:var(--surface); font:inherit; font-size:22px; font-weight:700; color:var(--ink); cursor:pointer}
+.stepper span{font-size:24px; font-weight:800; letter-spacing:-.03em}
+.lbl{font-size:12px; font-weight:700; color:var(--muted); margin:14px 0 6px 2px}
+.seg2{display:flex; gap:6px; flex-wrap:wrap}
+.seg2 button{flex:1; font:inherit; font-size:14px; font-weight:700; color:var(--muted); background:transparent; border:1px solid var(--line); border-radius:12px; padding:10px 6px; cursor:pointer; white-space:nowrap}
+.seg2 button[aria-pressed="true"]{color:var(--orange); border-color:var(--orange); background:rgba(255,90,31,.06)}
+.people{display:flex; flex-wrap:wrap; gap:8px}
+.pp{display:flex; align-items:center; gap:2px; background:var(--field); border:1.5px solid transparent; border-radius:999px; padding:4px 4px 4px 14px}
+.pp:focus-within{border-color:var(--orange); background:var(--surface)}
+.pp input{width:5.5em; font:inherit; font-size:15px; font-weight:700; color:var(--ink); background:none; border:none; outline:none}
+.pp button{width:28px; height:28px; border-radius:50%; border:none; background:none; color:var(--muted); font-size:16px; cursor:pointer}
+.pp button:hover{color:var(--orange)}
+.addp{font:inherit; font-size:14px; font-weight:700; color:var(--ink); background:none; border:1.5px dashed var(--line); border-radius:999px; padding:8px 14px; cursor:pointer}
+.item{border:1px solid var(--line); border-radius:20px; padding:12px; margin-bottom:10px}
+.item .top2{display:grid; grid-template-columns:1.2fr 1fr 36px; gap:6px}
+.item .top2 .box{padding:8px 12px 6px}
+.item .top2 .box input{font-size:16px}
+.del{font:inherit; font-size:18px; color:var(--muted); background:none; border:1px solid var(--line); border-radius:12px; cursor:pointer}
+.del:hover{color:var(--orange); border-color:var(--orange)}
+.row2{display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap}
+.row2 .k{font-size:12.5px; font-weight:700; color:var(--muted); min-width:3.6em}
+.row2 select{font:inherit; font-size:14px; font-weight:700; color:var(--ink); background:var(--field); border:1px solid var(--line); border-radius:10px; padding:7px 10px}
+.chips{display:flex; flex-wrap:wrap; gap:5px; flex:1}
+.chip{font:inherit; font-size:13.5px; font-weight:700; border-radius:999px; padding:6px 11px; cursor:pointer; border:1.5px solid var(--line); background:none; color:var(--faint)}
+.chip[aria-pressed="true"]{border-color:var(--ink); background:var(--ink); color:var(--bg)}
+.mini{font:inherit; font-size:12.5px; font-weight:700; color:var(--muted); background:none; border:none; text-decoration:underline; cursor:pointer; padding:0}
+.addi{width:100%; font:inherit; font-size:15px; font-weight:700; color:var(--ink); background:none; border:1.5px dashed var(--line); border-radius:16px; padding:12px; cursor:pointer}
+.addi:hover,.addp:hover{border-color:var(--ink)}
+
+.disp{position:relative; overflow:hidden; border-radius:28px; padding:22px 20px 18px; color:#F4F4F1;
+  background:radial-gradient(120% 140% at 100% 0%, rgba(255,106,51,.28) 0%, rgba(255,106,51,0) 45%), linear-gradient(160deg,#202126 0%,#121316 100%);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.07)}
+.disp .cap{font-size:14px; color:rgba(244,244,241,.6)}
+.disp .big{font-size:clamp(40px,10vw,52px); font-weight:800; letter-spacing:-.05em; line-height:1.1; margin:4px 0; font-variant-numeric:tabular-nums}
+.disp .big .u{font-size:.45em; color:#FF8A3D; margin-left:4px; letter-spacing:-.02em}
+.disp .sub{font-size:14px; color:rgba(244,244,241,.6); line-height:1.6}
+.disp .sub b{color:#fff}
+.tr{list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:8px}
+.tr li{display:flex; align-items:center; justify-content:space-between; gap:10px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:12px 14px}
+.tr .who{font-size:16px; font-weight:700}
+.tr .who i{font-style:normal; color:rgba(244,244,241,.45); margin:0 6px}
+.tr .amt{font-size:19px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.tr .none{justify-content:center; color:rgba(244,244,241,.55); font-size:15px}
+.tbl2{width:100%; border-collapse:collapse; margin-top:14px; font-size:13.5px; font-variant-numeric:tabular-nums}
+.tbl2 th,.tbl2 td{padding:8px 4px; border-bottom:1px solid rgba(255,255,255,.08); text-align:right}
+.tbl2 th:first-child,.tbl2 td:first-child{text-align:left}
+.tbl2 th{color:rgba(244,244,241,.5); font-weight:700; font-size:12px}
+.tbl2 .plus{color:#7CE3A8}.tbl2 .minus{color:#FF8A3D}
+.acts{display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:16px}
+.acts button{font:inherit; font-size:15px; font-weight:800; border-radius:16px; padding:14px; cursor:pointer; border:none}
+.copy{color:#141518; background:linear-gradient(180deg,#FF8A3D,#FF5A1F); box-shadow:0 8px 20px -8px rgba(255,90,31,.8)}
+.copy:disabled{opacity:.35; box-shadow:none; cursor:default}
+.reset{color:#F4F4F1; background:rgba(255,255,255,.08)!important}
+.preview{margin-top:12px; white-space:pre-wrap; font-size:12.5px; line-height:1.6; color:rgba(244,244,241,.55); background:rgba(0,0,0,.25); border-radius:14px; padding:12px; max-height:160px; overflow:auto}
+.toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px); opacity:0; background:var(--ink); color:var(--bg); font-size:14px; font-weight:700; padding:10px 18px; border-radius:999px; transition:all .25s; pointer-events:none; z-index:20}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+.guide{margin-top:88px}
+.guide h2{font-size:clamp(24px,4vw,32px); font-weight:800; letter-spacing:-.04em; margin:0 0 20px}
+.fgrid{display:grid; gap:12px}
+@media (min-width:720px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+.f{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:20px}
+.f h3{font-size:16px; font-weight:800; margin:0 0 8px; letter-spacing:-.02em}
+.f p{margin:0; font-size:14.5px; color:var(--muted)}
+.f strong{color:var(--ink)}
+.faq{margin-top:56px}
+.guide>*:not(.tip)+h2{margin-top:56px}
+.faq details{border-top:1px solid var(--line); padding:18px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer; font-weight:700; font-size:16px; list-style:none; display:flex; justify-content:space-between; gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; color:var(--muted); font-weight:500; font-size:22px; line-height:1; transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:10px 0 0; color:var(--muted)}
+
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.rel{margin-top:40px; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:18px 20px; display:flex; flex-direction:column; gap:8px}
+.rel b{font-size:13px; color:var(--orange); font-weight:800}
+.rel a{color:var(--ink); font-weight:700; text-decoration:none; font-size:16px}
+.rel a:hover{color:var(--orange)}
+
+.days{display:grid; grid-template-columns:repeat(7,1fr); gap:6px}
+.day{background:var(--field); border-radius:14px; padding:8px 4px 6px; text-align:center; border:1.5px solid transparent}
+.day:focus-within{border-color:var(--orange); background:var(--surface)}
+.day label{display:block; font-size:12px; font-weight:800; color:var(--muted)}
+.day input{width:100%; font:inherit; font-size:18px; font-weight:800; text-align:center; color:var(--ink); background:none; border:none; outline:none; padding:2px 0; font-variant-numeric:tabular-nums}
+.day input::placeholder{color:var(--faint); opacity:.6}
+.day.we label{color:var(--orange)}
+.quick{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:10px; font-size:13px; color:var(--muted)}
+.quick select{font:inherit; font-size:14px; font-weight:700; color:var(--ink); background:var(--field); border:1px solid var(--line); border-radius:10px; padding:6px 8px}
+.quick button{font:inherit; font-size:13px; font-weight:700; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:7px 12px; cursor:pointer}
+.optrow{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:14.5px; font-weight:700}
+.optrow:first-of-type{border-top:none}
+.optrow small{display:block; font-size:12.5px; color:var(--muted); font-weight:500; margin-top:2px}
+.sw{position:relative; flex:none; width:46px; height:28px; border-radius:999px; background:var(--field); border:1px solid var(--line); cursor:pointer; padding:0}
+.sw::after{content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--orange); border-color:var(--orange)}
+.sw[aria-checked="true"]::after{transform:translateX(18px)}
+.wrow{display:flex; gap:8px; align-items:stretch}
+.wrow .box{flex:1}
+.minbtn{font:inherit; font-size:13px; font-weight:700; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:0 12px; cursor:pointer; white-space:nowrap}
+.warn{margin-top:8px; font-size:13px; font-weight:700; color:#D9480F}
+.lines{margin-top:14px; display:flex; flex-direction:column; gap:2px}
+.ln{display:flex; justify-content:space-between; font-size:14px; padding:7px 0; border-bottom:1px solid rgba(255,255,255,.08); font-variant-numeric:tabular-nums}
+.ln span:first-child{color:rgba(244,244,241,.6)}
+.ln b{font-weight:800}
+.ln.sum{border-bottom:none; font-size:15px}
+.badge{display:inline-block; font-size:12.5px; font-weight:800; padding:4px 10px; border-radius:999px; margin-top:10px}
+.badge.ok{background:rgba(124,227,168,.15); color:#7CE3A8}
+.badge.no{background:rgba(255,138,61,.15); color:#FF8A3D}
+.rel{margin-top:40px; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:18px 20px; display:flex; flex-direction:column; gap:8px}
+.rel b{font-size:13px; color:var(--orange); font-weight:800}
+.rel a{color:var(--ink); font-weight:700; text-decoration:none; font-size:16px}
+.rel a:hover{color:var(--orange)}
+
+.endo{display:flex; align-items:flex-end; gap:10px; margin-top:14px}
+.endo img{flex:none; width:64px; height:64px; object-fit:contain; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.endo .say{position:relative; flex:1; background:#EFF1F4; color:#141518; font-size:14px; font-weight:700; line-height:1.45; border-radius:16px 16px 16px 4px; padding:10px 13px; margin-bottom:8px; letter-spacing:-.01em}
+.endo .say::before{content:""; position:absolute; left:-6px; bottom:8px; border:6px solid transparent; border-right-color:#EFF1F4; border-left:0}
+.endo.light .say{background:var(--field); color:var(--ink)}
+.endo.light .say::before{border-right-color:var(--field)}
+.endo.light img{filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
+.endo.pop img{animation:endoHop .5s cubic-bezier(.3,1.6,.5,1)}
+.endo.pop .say{animation:endoSay .35s ease-out}
+.endo[data-p="walk"] img,.endo[data-p="run"] img{animation:endoWalk .45s ease-in-out infinite}
+@keyframes endoHop{0%{transform:translateY(8px) scale(.9)}60%{transform:translateY(-6px)}100%{transform:none}}
+@keyframes endoSay{from{opacity:0; transform:translateX(-6px)}to{opacity:1; transform:none}}
+@keyframes endoWalk{50%{transform:translateY(-4px) rotate(-3deg)}}
+.tip{display:flex; gap:16px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:14px 18px; margin:0 0 22px; box-shadow:var(--shadow)}
+.tip img{width:80px; height:80px; object-fit:contain; flex:none}
+.tip b{display:block; font-size:13px; color:var(--orange); font-weight:800; margin-bottom:2px}
+.tip p{margin:0; font-size:15px; line-height:1.6}
+@media (prefers-reduced-motion:reduce){.endo.pop img,.endo.pop .say,.endo[data-p] img{animation:none!important}}
+
+.jumpres{position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom,0px)); transform:translate(-50%,0); z-index:30; display:flex; align-items:center; gap:10px; max-width:calc(100% - 32px); font:inherit; font-size:14.5px; font-weight:800; color:var(--bg); background:var(--ink); border:none; border-radius:999px; padding:12px 18px; box-shadow:0 12px 30px -8px rgba(0,0,0,.45); cursor:pointer; transition:opacity .25s, transform .25s}
+.jumpres[hidden]{display:flex!important; opacity:0; transform:translate(-50%,20px); pointer-events:none}
+.jumpres span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.jumpres img{flex:none; width:30px; height:30px; object-fit:contain; margin:-6px -2px -6px -6px}
+.jumpres b{flex:none; width:24px; height:24px; border-radius:50%; background:#FF5A1F; color:#fff; display:grid; place-items:center; font-size:13px}
+.res{scroll-margin-top:66px}
+@media (min-width:920px){.jumpres{display:none!important}}
+@media (max-width:639px){.hero{padding:22px 0 14px}.hero h1{font-size:30px; margin-bottom:8px}.hero p{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.jumpres{transition:none}}
+.crumb{font-size:14px; font-weight:600; color:var(--muted); margin-bottom:12px}
+.crumb a{color:var(--muted); text-decoration:none}
+.crumb a:hover{color:var(--ink)}
+.src{margin-top:12px; font-size:12px; line-height:1.6; color:rgba(244,244,241,.5)}
+.src a{color:rgba(244,244,241,.7)}
+
+.crumb{font-size:14px; font-weight:600; color:var(--muted); margin-bottom:12px}
+.crumb a{color:var(--muted); text-decoration:none}
+.crumb a:hover{color:var(--ink)}
+
+.hero{padding:36px 0 22px}
+@media (min-width:920px){.hero{padding:64px 0 28px}}
+.hero h1{font-size:clamp(34px,7vw,56px); font-weight:800; letter-spacing:-.05em; line-height:1.08; margin:0 0 12px}
+.hero p{font-size:17px; color:var(--muted); margin:0; max-width:34em}
+.box input[type=date]{font-size:20px; font-weight:800; letter-spacing:-.02em; padding:4px 0 2px; color-scheme:light dark}
+.g2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.row3{display:grid; grid-template-columns:1fr 1.1fr; gap:8px; margin-top:8px}
+.quick2{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.quick2 button{font:inherit; font-size:13px; font-weight:700; color:var(--muted); background:none; border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer}
+.quick2 button:hover{color:var(--ink); border-color:var(--ink)}
+.optrow{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0 0; margin-top:12px; border-top:1px solid var(--line); font-size:14.5px; font-weight:700}
+.optrow small{display:block; font-size:12.5px; color:var(--muted); font-weight:500; margin-top:2px}
+.sw{position:relative; flex:none; width:46px; height:28px; border-radius:999px; background:var(--field); border:1px solid var(--line); cursor:pointer; padding:0}
+.sw::after{content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--orange); border-color:var(--orange)}
+.sw[aria-checked="true"]::after{transform:translateX(18px)}
+.pane[hidden]{display:none}
+.ms{list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:6px}
+.ms li{display:grid; grid-template-columns:74px 1fr auto; gap:8px; align-items:center; background:rgba(255,255,255,.06); border-radius:14px; padding:10px 12px; font-size:14px; font-variant-numeric:tabular-nums}
+.ms li b{font-weight:800}
+.ms li span{color:rgba(244,244,241,.7)}
+.ms li em{font-style:normal; font-weight:800; font-size:13px; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.1)}
+.ms li.next{background:rgba(255,138,61,.16); border:1px solid rgba(255,138,61,.35)}
+.ms li.next em{background:#FF5A1F; color:#141518}
+.ms li.past{opacity:.5}
+.acts2{display:grid; grid-template-columns:1fr; gap:8px; margin-top:16px}
+.acts2 button{font:inherit; font-size:15px; font-weight:800; border-radius:14px; padding:13px; cursor:pointer; border:none; color:#141518; background:linear-gradient(180deg,#FF8A3D,#FF5A1F)}
+.acts2 button:disabled{opacity:.4; cursor:default}
+.toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px); opacity:0; background:var(--ink); color:var(--bg); font-size:14px; font-weight:700; padding:10px 18px; border-radius:999px; transition:all .25s; pointer-events:none; z-index:20}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+
+.jumpres{position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom,0px)); transform:translate(-50%,0); z-index:30; display:flex; align-items:center; gap:10px; max-width:calc(100% - 32px); font:inherit; font-size:14.5px; font-weight:800; color:var(--bg); background:var(--ink); border:none; border-radius:999px; padding:12px 18px; box-shadow:0 12px 30px -8px rgba(0,0,0,.45); cursor:pointer; transition:opacity .25s, transform .25s}
+.jumpres[hidden]{display:flex!important; opacity:0; transform:translate(-50%,20px); pointer-events:none}
+.jumpres span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.jumpres img{flex:none; width:30px; height:30px; object-fit:contain; margin:-6px -2px -6px -6px}
+.jumpres b{flex:none; width:24px; height:24px; border-radius:50%; background:#FF5A1F; color:#fff; display:grid; place-items:center; font-size:13px}
+.res{scroll-margin-top:66px}
+@media (min-width:920px){.jumpres{display:none!important}}
+@media (max-width:639px){.hero{padding:22px 0 14px}.hero h1{font-size:30px; margin-bottom:8px}.hero p{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.jumpres{transition:none}}
+
+/* 날짜 계산기: 밝은 결과 판 */
+.disp.lite{color:var(--ink); background:radial-gradient(120% 120% at 100% 0%, rgba(47,102,240,.10) 0%, rgba(47,102,240,0) 55%), var(--surface); border:1px solid var(--line); box-shadow:var(--shadow)}
+.disp.lite::after{display:none}
+.disp.lite .cap,.disp.lite .sub{color:var(--muted)}
+.disp.lite .big{color:var(--ink)}
+.disp.lite .big .u{color:#2F66F0}
+.disp.lite .ms li{background:var(--field)}
+.disp.lite .ms li span{color:var(--muted)}
+.disp.lite .ms li em{background:var(--surface); color:var(--ink); border:1px solid var(--line)}
+.disp.lite .ms li.next{background:rgba(47,102,240,.08); border:1px solid rgba(47,102,240,.3)}
+.disp.lite .ms li.next em{background:#2F66F0; border-color:#2F66F0; color:#fff}
+.disp.lite .ms li.past{opacity:.45}
+.disp.lite .endo .say{background:var(--field); color:var(--ink)}
+.disp.lite .endo .say::before{border-right-color:var(--field)}
+.disp.lite .endo img{filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
+
+.saved{margin-bottom:14px}
+.saved h2 small{margin-left:auto; font-size:12.5px; color:var(--muted); font-weight:600}
+.sv{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+.sv li{display:grid; grid-template-columns:1fr auto 30px; gap:10px; align-items:center; background:var(--field); border:1px solid transparent; border-radius:16px; padding:10px 10px 10px 14px; cursor:pointer}
+.sv li:hover{border-color:var(--line)}
+.sv li.on{border-color:#2F66F0; background:rgba(47,102,240,.07)}
+.sv .nm{font-size:15px; font-weight:800; letter-spacing:-.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sv .dt{display:block; font-size:12.5px; color:var(--muted); font-weight:600; margin-top:1px}
+.sv .bd{font-size:14px; font-weight:900; color:#fff; background:#2F66F0; border-radius:999px; padding:5px 11px; font-variant-numeric:tabular-nums; white-space:nowrap}
+.sv .bd.today{background:#FF5A1F}
+.sv .bd.past{background:var(--faint)}
+.sv .x{width:30px; height:30px; border-radius:50%; border:none; background:none; color:var(--muted); font-size:17px; cursor:pointer}
+.sv .x:hover{color:var(--orange)}
+.svnote{font-size:12.5px; color:var(--muted); margin:10px 2px 0}
+.acts2{grid-template-columns:1fr 1fr!important}
+.acts2 .sb{color:#fff!important; background:#2F66F0!important}
+.namebox{display:flex; gap:8px; margin-top:12px}
+.namebox[hidden]{display:none}
+.namebox input{flex:1; min-width:0; font:inherit; font-size:15px; font-weight:700; color:var(--ink); background:var(--field); border:1.5px solid transparent; border-radius:12px; padding:10px 12px; outline:none}
+.namebox input:focus{border-color:#2F66F0; background:var(--surface)}
+.namebox button{font:inherit; font-size:14px; font-weight:800; color:#fff; background:#2F66F0; border:none; border-radius:12px; padding:0 16px; cursor:pointer}
+.rel{margin-top:40px; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:18px 20px; display:flex; flex-direction:column; gap:8px}
+.rel b{font-size:13px; color:var(--orange); font-weight:800}
+.rel a{color:var(--ink); font-weight:700; text-decoration:none; font-size:16px}
+.rel a:hover{color:var(--orange)}
+
+.box .row{display:flex; align-items:baseline; gap:8px}
+.box .row input{flex:1 1 auto; min-width:0; width:100%}
+.box .unit{flex:none; font-size:17px; font-weight:700; color:var(--muted)}
+.step{display:flex; align-items:center; gap:10px}
+.step button{flex:none; width:44px; height:44px; border-radius:50%; font:inherit; font-size:22px; font-weight:700; color:var(--ink); background:var(--surface); border:1.5px solid var(--line); cursor:pointer; line-height:1; padding:0}
+.step button:hover:not(:disabled){border-color:var(--ink)}
+.step button:disabled{opacity:.35; cursor:default}
+.step output{min-width:64px; text-align:center; font-size:20px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.step output small{font-size:13px; font-weight:700; color:var(--muted); margin-left:2px}
+.sgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media (max-width:420px){.sgrid{grid-template-columns:1fr}}
+.srow{margin-top:14px}
+.srow>.lb{display:block; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:8px}
+.qnet{margin-top:12px; padding:12px 14px; border-radius:14px; background:var(--field); font-size:14.5px; font-weight:700; color:var(--muted); line-height:1.6}
+.qnet b{color:var(--ink); font-size:17px; letter-spacing:-.02em}
+.ptable{overflow-x:auto; margin-top:14px; border:1px solid var(--line); border-radius:16px; background:var(--surface)}
+.ptable table{width:100%; border-collapse:collapse; font-size:14.5px; min-width:600px}
+.ptable th,.ptable td{padding:11px 12px; text-align:right; white-space:nowrap}
+.ptable th:first-child,.ptable td:first-child{text-align:left}
+.ptable thead th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--field)}
+.ptable tbody tr+tr td{border-top:1px solid var(--line)}
+.ptable td b{font-weight:800}
+.pnote{margin:10px 2px 0; font-size:13px; color:var(--muted); line-height:1.65}
+.disp.lite .ms li{grid-template-columns:76px 1fr auto}
+.disp .tot{margin-top:6px}
+
+.fin .ms li{grid-template-columns:96px 1fr auto}
+.fin .cap b,.fin .sub b{color:var(--ink)}
+.fin .g2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media (max-width:380px){.fin .g2{grid-template-columns:1fr}}
+@media (max-width:480px){.fin .ms li{grid-template-columns:88px 1fr auto; padding:9px 10px}.fin .ms li span{font-size:12px}}
+.fin .hint{margin:8px 2px 0; font-size:12.5px; color:var(--muted); line-height:1.55}
+.fin .seg2.s3 button,.fin .seg2.s3{flex-wrap:wrap}
+.fin .cmp{margin-top:14px; display:flex; flex-direction:column; gap:6px}
+.fin .cmp .ch{margin:0 0 2px; font-size:13px; font-weight:800; color:var(--muted)}
+.fin .cmp .cr{display:grid; grid-template-columns:84px 1fr auto; gap:8px; align-items:center; text-align:left; font:inherit; font-size:14px; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:10px 12px; cursor:pointer; min-height:44px}
+.fin .cmp .cr span{color:var(--muted); font-size:12.5px}
+.fin .cmp .cr em{font-style:normal; font-weight:800; font-variant-numeric:tabular-nums}
+.fin .cmp .cr.on{border-color:#2F66F0; background:rgba(47,102,240,.06)}
+.fin .sch{max-height:460px; overflow:auto; margin-top:12px; border-radius:14px; border:1px solid var(--line)}
+.fin .sch table{width:100%; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums}
+.fin .sch th{position:sticky; top:0; background:var(--field); font-weight:800; color:var(--muted); font-size:12.5px; padding:9px 8px; text-align:right; white-space:nowrap}
+.fin .sch td{padding:8px; text-align:right; border-top:1px solid var(--line); white-space:nowrap}
+.fin .sch th:first-child,.fin .sch td:first-child{text-align:left}
+.fin .big small{font-size:.42em; font-weight:800; color:var(--muted); letter-spacing:0; margin-left:4px}
+.fin .clist{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:6px}
+.fin .crs{display:grid; grid-template-columns:minmax(0,1fr) 58px 62px 30px; gap:5px; align-items:center; background:var(--field); border-radius:12px; padding:6px}
+.fin .crs input,.fin .crs select{font:inherit; font-size:15px; font-weight:700; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:0 7px; height:36px; min-width:0; width:100%}
+.fin .crs input::placeholder{color:var(--faint); font-weight:500}
+.fin .crs select.gd{color:var(--muted)}
+.fin .crs select.gd.on{color:var(--ink); border-color:#E5485E}
+.fin .crs input:focus,.fin .crs select:focus{outline:none; border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,90,31,.15)}
+.fin .crs .del{height:36px; padding:0; border:none; background:none; color:var(--muted); font-size:20px; cursor:pointer; border-radius:10px}
+.fin .crs .del:hover{background:var(--surface); color:var(--ink)}
+.fin .crs .opt{grid-column:1/-1; display:flex; gap:6px; align-items:center; flex-wrap:wrap}
+.fin .crs .tg{font:inherit; font-size:12px; font-weight:750; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:2px 10px; min-height:26px; cursor:pointer}
+.fin .crs .tg[aria-pressed="true"]{color:#fff; background:#E5485E; border-color:#E5485E}
+.fin .crs .old{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--muted)}
+.fin .crs .old[hidden]{display:none}
+.fin .crs .old select{height:28px; width:auto; font-size:13.5px; padding:0 6px}
+.fin .chead{display:grid; grid-template-columns:minmax(0,1fr) 58px 62px 30px; gap:5px; padding:0 6px; margin:14px 0 -6px; font-size:12px; font-weight:750; color:var(--muted)}
+.fin .chead span{padding-left:2px}
+.fin .addc{margin-top:10px; width:100%; min-height:44px; font:inherit; font-size:14.5px; font-weight:800; color:#E5485E; background:none; border:1.5px dashed rgba(229,72,94,.45); border-radius:14px; cursor:pointer}
+.fin .addc:disabled{opacity:.45; cursor:default}
+.fin .ms li.goal em{color:#E5485E}
+.fin .crs .mo,.fin .crs .rm{display:none}
+.fin .crs select,.fin .crs input{min-height:0}
+.fin .crs .tg,.work .fin .crs button[aria-pressed],.fin .crs button[aria-pressed]{min-height:0}
+@media (max-width:520px){
+.fin .clist{gap:0; margin-top:4px}
+.fin .crs{grid-template-columns:minmax(0,1fr) 44px 50px 26px; gap:4px; padding:3px 0; border-radius:10px; background:none; border-bottom:1px solid var(--line); border-radius:0}
+.fin .chead{grid-template-columns:minmax(0,1fr) 44px 50px 26px; gap:4px; padding:0; margin:10px 0 0; font-size:11px}
+.fin .crs input,.fin .crs select{font-size:14px; height:28px; padding:0 5px; border-radius:7px; background:var(--field); border-color:transparent}
+.fin .crs select.gd.on{border-color:#E5485E}
+.fin .crs .del{display:none}
+.fin .crs .mo{display:block; height:28px; border:none; background:none; color:var(--muted); font-size:16px; font-weight:900; cursor:pointer; padding:0; border-radius:8px}
+.fin .crs.set .mo{color:#E5485E}
+.fin .crs .opt{display:none; grid-column:1/-1; gap:4px; padding:0 0 1px}
+.fin .crs.open .opt,.fin .crs.set .opt{display:flex}
+.fin .crs:not(.open) .rm{display:none}
+.fin .crs.open .rm{display:inline-block; margin-left:auto}
+.fin .crs .tg{font-size:11px; padding:0 8px; height:22px; min-height:0}
+.fin .crs .old{font-size:11.5px}
+.fin .crs .old select{height:22px; font-size:12px}
+.fin .addc{min-height:34px; margin-top:8px; font-size:13.5px; border-radius:10px}
+.fin #scale button{padding:7px 6px; font-size:13px; border-radius:10px; min-height:0}
+.fin .srow{margin-top:10px}
+.fin .srow>.lb{margin-bottom:6px; font-size:12px}
+}
+</style>
+<link rel="stylesheet" href="/assets/comments.css?v=5">
+<link rel="stylesheet" href="/assets/favorites.css?v=30">
+<meta name="google-adsense-account" content="ca-pub-1007904420767851">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
+<script src="/assets/toolbar.js?v=4" data-keys="sonandogu-gpa-v1" data-anchor="share"></script>
+</head>
+<body>
+<script>
+async function shareOut(t){ const touch=matchMedia('(pointer:coarse)').matches; if(navigator.share&&touch){ try{ await navigator.share({text:t}); return 'shared'; }catch(e){ if(e&&e.name==='AbortError') return 'abort'; } } await navigator.clipboard.writeText(t); return 'copied'; }
+document.addEventListener('DOMContentLoaded',()=>{ if(navigator.share&&matchMedia('(pointer:coarse)').matches){ document.querySelectorAll('[data-share]').forEach(b=>b.textContent=b.dataset.share); } });
+</script>
+<script>
+function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const img=e.querySelector('img'), src='/assets/endo/'+p+'.webp'; if(img.getAttribute('src')!==src) img.setAttribute('src',src); e.dataset.p=p; const s=e.querySelector('.say'); if(s.textContent!==m){ s.textContent=m; if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } } }
+</script>
+<header class="top"><div class="in"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF4A12"/></linearGradient><radialGradient id="lw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient><clipPath id="lc"><rect width="26" height="26" rx="8"/></clipPath></defs> <rect width="26" height="26" rx="8" fill="url(#lg)"/> <g clip-path="url(#lc)"> <circle cx="13.6" cy="9.4" r="6.4" fill="url(#lw)"/> <g stroke="#FFF1B8" stroke-width=".9" stroke-linecap="round" opacity=".9"><path d="M7.4 4.2l1 1.1M19.8 4.2l-1 1.1M5.6 9.6h1.5M20.1 9.6h1.5"/></g> <path transform="translate(13.6 9.3) scale(1.22) translate(-13.6 -9.3)" d="M13.6 4.6l1.45 3 3.3.45-2.4 2.3.6 3.25-2.95-1.6-2.95 1.6.6-3.25-2.4-2.3 3.3-.45z" fill="#FFE07A" stroke="#FFFFFF" stroke-width=".75" stroke-linejoin="round"/> <path d="M1.6 27C3.4 22.4 5.8 19.7 9.4 18.9l6.8-1.5c1.6-.35 3.1-1.4 4.3-2.8.9-1 2.5-.2 1.9 1.1-1.3 2.9-3.8 5.6-6.9 6.6l-4.4 1.2c-1.7.45-2.9 1.9-3.6 3.5z" fill="#FFFFFF"/> <path d="M10.6 20.6l5.2-1.1" stroke="#FFB48A" stroke-width=".7" stroke-linecap="round"/> </g></svg>손안의도구</a><nav style="display:flex;gap:18px"><a href="/blog/">블로그</a><a href="/"><span class="nw">전체 </span>도구</a></nav></div></header>
+<div class="container fin">
+
+  <section class="hero">
+    <div class="crumb"><a href="/">전체 도구</a> / <a href="/#life">생활 계산</a> / 학점 계산기</div>
+    <h1>학점 계산기</h1>
+    <p>과목마다 학점과 성적만 고르면 이번 학기 평점과 누적 평점, 전공 평점을 바로 알려드려요. 4.5 만점과 4.3 만점을 오가며 환산하고, 목표 평점까지 남은 학점에서 몇 점이 필요한지도 계산해 드려요.</p>
+    <p class="chk">2026년 12월 점검 · 4.5·4.3 만점 일반 등급표 기준</p>
+  </section>
+  <div class="work">
+    <main>
+      <div class="card">
+        <h2><span class="n">1</span>이번 학기 과목</h2>
+        <div class="srow"><span class="lb">만점 기준</span><div class="seg2" id="scale"><button data-s="4.5" aria-pressed="true">4.5 만점</button><button data-s="4.3" aria-pressed="false">4.3 만점</button></div></div>
+        <div class="chead" aria-hidden="true"><span>과목명</span><span>학점</span><span>성적</span><span></span></div>
+        <ul class="clist" id="list"></ul>
+        <button class="addc" id="add" type="button">+ 과목 추가</button>
+        <p class="hint">P/NP 과목은 평점에서 빠지고, P만 취득 학점에 들어가요. 재수강 과목은 이전 성적을 고르면 누적 평점에서 예전 성적을 빼고 계산해요.</p>
+      </div>
+      <div class="card">
+        <h2><span class="n">2</span>지난 학기까지 (선택)</h2>
+        <div class="g2">
+          <div class="box"><label for="pcr">지금까지 평점 반영 학점</label><div class="row"><input id="pcr" inputmode="decimal" placeholder="60" autocomplete="off"><span class="unit">학점</span></div></div>
+          <div class="box"><label for="pg">지금까지 누적 평점</label><div class="row"><input id="pg" inputmode="decimal" placeholder="3.50" autocomplete="off"><span class="unit">점</span></div></div>
+        </div>
+        <p class="hint">학교 포털 성적 조회에서 평점 반영 학점(P/NP 제외)과 누적 평점을 그대로 옮겨 적으면, 이번 학기를 더한 누적 평점이 나와요.</p>
+      </div>
+      <div class="card">
+        <h2><span class="n">3</span>목표 평점 (선택)</h2>
+        <div class="g2">
+          <div class="box"><label for="gg">목표 누적 평점</label><div class="row"><input id="gg" inputmode="decimal" placeholder="3.80" autocomplete="off"><span class="unit">점</span></div></div>
+          <div class="box"><label for="gc">앞으로 들을 학점</label><div class="row"><input id="gc" inputmode="decimal" placeholder="36" autocomplete="off"><span class="unit">학점</span></div></div>
+        </div>
+        <p class="hint">졸업이나 장학금, 편입 지원까지 남은 학점에서 평균 몇 점을 받아야 하는지 알려드려요.</p>
+      </div>
+    </main>
+    <aside class="res">
+      <div class="disp lite" aria-live="polite">
+        <div class="cap" id="cap">이번 학기 평점</div>
+        <div class="big" id="big">-</div>
+        <div class="sub" id="sub">과목마다 성적을 고르면 바로 계산돼요</div>
+        <ul class="ms" id="ms" hidden></ul>
+        <div class="endo" id="endo" data-p="abacus"><img src="/assets/endo/abacus.webp" width="64" height="64" alt="손안의도구 마스코트 엔도"><div class="say">과목마다 학점과 성적만 골라 주세요!</div></div>
+        <div class="acts2"><button id="share" data-share="결과 공유" disabled>결과 복사</button><button class="sb" id="reset">초기화</button></div>
+        <p class="hint" style="margin-top:10px">평점은 소수점 셋째 자리에서 반올림했어요. 학교에 따라 버림을 하거나 등급 점수가 다를 수 있으니, 공식 성적은 학교 포털을 기준으로 봐 주세요.</p>
+      </div>
+    </aside>
+  </div>
+    <section class="nexttools" aria-label="이어서 쓰면 좋은 도구">
+    <h2>이어서 쓰면 좋은 도구</h2>
+    <div class="ntg"><a class="nt" href="/charcount/" data-c="calc"><span class="nt-i" aria-hidden="true">가</span><span class="nt-t"><strong>글자수 세기</strong><span>자소서 글자수, 공백 포함·제외</span></span><span class="nt-a" aria-hidden="true">›</span></a><a class="nt" href="/date/" data-c="calc"><span class="nt-i" aria-hidden="true">D</span><span class="nt-t"><strong>날짜 계산기</strong><span>시험·마감까지 D-day</span></span><span class="nt-a" aria-hidden="true">›</span></a><a class="nt" href="/percent/" data-c="calc"><span class="nt-i" aria-hidden="true">%</span><span class="nt-t"><strong>퍼센트 계산기</strong><span>비율, 증감률, 원래 값</span></span><span class="nt-a" aria-hidden="true">›</span></a></div>
+  </section>
+  <section class="guide">
+    <div class="tip"><img src="/assets/endo/idea.webp" width="80" height="80" alt="" loading="lazy"><div><b>엔도의 팁</b><p>누적 평점을 올리고 싶다면 학점 수가 큰 과목부터 챙기세요. 같은 A+라도 3학점 과목은 1학점 과목보다 평균을 세 배 더 끌어올려요.</p></div></div>
+    <h2>성적 등급별 점수</h2>
+    <div class="ptable"><table>
+      <thead><tr><th>등급</th><th>4.5 만점</th><th>4.3 만점</th></tr></thead>
+      <tbody>
+        <tr><td>A+</td><td><b>4.5</b></td><td><b>4.3</b></td></tr>
+        <tr><td>A0</td><td>4.0</td><td>4.0</td></tr>
+        <tr><td>A-</td><td>-</td><td>3.7</td></tr>
+        <tr><td>B+</td><td>3.5</td><td>3.3</td></tr>
+        <tr><td>B0</td><td>3.0</td><td>3.0</td></tr>
+        <tr><td>B-</td><td>-</td><td>2.7</td></tr>
+        <tr><td>C+</td><td>2.5</td><td>2.3</td></tr>
+        <tr><td>C0</td><td>2.0</td><td>2.0</td></tr>
+        <tr><td>C-</td><td>-</td><td>1.7</td></tr>
+        <tr><td>D+</td><td>1.5</td><td>1.3</td></tr>
+        <tr><td>D0</td><td>1.0</td><td>1.0</td></tr>
+        <tr><td>D-</td><td>-</td><td>0.7</td></tr>
+        <tr><td>F</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table></div>
+    <p class="pnote">가장 널리 쓰는 등급표예요. 학교에 따라 4.5 만점에서도 A-를 쓰거나 D-가 없는 등 조금씩 다를 수 있어요.</p>
+    <h2>평점 환산 예시 (비례 환산)</h2>
+    <div class="ptable"><table>
+      <thead><tr><th>4.5 만점</th><th>4.3 만점 환산</th><th>100점 환산</th></tr></thead>
+      <tbody><tr><td>4.5</td><td>4.30</td><td>100.0점</td></tr><tr><td>4.2</td><td>4.01</td><td>93.3점</td></tr><tr><td>4.0</td><td>3.82</td><td>88.9점</td></tr><tr><td>3.8</td><td>3.63</td><td>84.4점</td></tr><tr><td>3.5</td><td>3.34</td><td>77.8점</td></tr><tr><td>3.2</td><td>3.06</td><td>71.1점</td></tr><tr><td>3.0</td><td>2.87</td><td>66.7점</td></tr></tbody>
+    </table></div>
+    <p class="pnote">평점 ÷ 4.5 × 4.3, 평점 ÷ 4.5 × 100으로 계산한 값이에요. 학교나 기업이 정한 환산표가 있으면 그쪽이 우선이에요.</p>
+    <h2>알아두면 좋은 점</h2>
+    <div class="fgrid">
+      <div class="f"><h3>P/NP 과목</h3><p>패스(P)를 받으면 학점은 채워지지만 평점에는 들어가지 않아요. 평점을 올리지도, 깎지도 않아요.</p></div>
+      <div class="f"><h3>F와 취득 학점</h3><p>F는 평점에 0점으로 들어가고 취득 학점에선 빠져요. 졸업 학점을 셀 때는 취득 학점을 보세요.</p></div>
+      <div class="f"><h3>전공 평점</h3><p>과목에 전공을 표시하면 전공 과목만 모은 평점을 따로 보여드려요. 대학원이나 일부 장학금은 전공 평점을 봐요.</p></div>
+      <div class="f"><h3>반올림과 버림</h3><p>대부분 소수점 셋째 자리에서 반올림하지만, 버림을 쓰는 학교도 있어요. 0.01 차이가 중요할 땐 학교 포털 값을 기준으로 하세요.</p></div>
+    </div>
+    <div class="faq">
+      <h2>자주 묻는 질문</h2>
+      <details><summary>평점은 어떻게 계산하나요?</summary><p>과목마다 학점 수에 성적 점수를 곱해 모두 더한 뒤, 평점에 들어가는 학점 수로 나눠요. 3학점 A+(4.5)와 2학점 B0(3.0)이면 (13.5 + 6) ÷ 5 = 3.90이에요.</p></details><details><summary>4.5 만점과 4.3 만점은 무엇이 다른가요?</summary><p>4.5 만점은 A+, A0, B+처럼 플러스와 영(0)으로 나누고, 4.3 만점은 A+, A0, A-처럼 마이너스까지 써서 등급을 더 잘게 나눠요. 어느 쪽을 쓰는지는 학교마다 달라요.</p></details><details><summary>4.5 만점 평점을 4.3 만점으로 바꾸려면요?</summary><p>가장 흔한 방법은 비례 환산이에요. 내 평점 ÷ 4.5 × 4.3으로, 3.8이면 약 3.63이 돼요. 다만 기업이나 대학원마다 자체 환산표를 쓰는 곳도 있으니 지원 요강을 꼭 확인하세요.</p></details><details><summary>100점 만점으로는 어떻게 바꾸나요?</summary><p>이 계산기는 평점 ÷ 만점 × 100으로 비례 환산해요. 학교마다 성적증명서에 적는 백분위 환산식이 따로 있는 경우가 많으니, 제출용 점수는 학교 기준을 따르세요.</p></details><details><summary>F를 받은 과목도 평점에 들어가나요?</summary><p>네. F는 0점으로 평점에 들어가서 평균을 낮추고, 취득 학점에서는 빠져요. 재수강해서 성적을 바꾸면 이전 F는 대부분 평점 계산에서 빠지지만, 학교 규정을 한번 확인하세요.</p></details><details><summary>재수강하면 누적 평점은 어떻게 바뀌나요?</summary><p>이전 성적의 학점과 점수를 누적에서 빼고 새 성적으로 다시 계산해요. 과목을 재수강으로 표시하고 이전 성적을 고르면 그렇게 계산해 드려요. 학교마다 재수강 최고 성적을 A0나 B+로 제한하기도 해요.</p></details><details><summary>입력한 성적은 저장되나요?</summary><p>다음에 이어서 쓰기 편하도록 이 기기의 브라우저에만 저장돼요. 서버로는 보내지 않아요.</p></details>
+    </div>
+    <div class="rel"><b>함께 쓰면 좋은 도구와 글</b><a href="/charcount/">글자수 세기 →</a><a href="/date/">날짜 계산기 →</a><a href="/percent/">퍼센트 계산기 →</a></div>
+  </section>
+  <div class="toast" id="toast"></div>
+<script>
+/* 학점(평점) 계산
+ * 4.5 만점: A+ 4.5, A0 4.0, B+ 3.5, B0 3.0, C+ 2.5, C0 2.0, D+ 1.5, D0 1.0, F 0
+ * 4.3 만점: A+ 4.3, A0 4.0, A- 3.7, B+ 3.3, B0 3.0, B- 2.7, C+ 2.3, C0 2.0, C- 1.7, D+ 1.3, D0 1.0, D- 0.7, F 0
+ * P/NP: 평점 계산에서 빠짐. P는 취득 학점에 들어가고 NP는 안 들어감. F는 평점에 0점으로 들어가고 취득 학점에선 빠짐.
+ * 재수강: 이전 성적의 학점·점수를 지난 누적에서 빼고 새 성적으로 바꿈.
+ * 환산: 단순 비례 (평점 ÷ 만점 × 다른 만점, × 100) */
+const GPA_SCALE={
+  '4.5':{max:4.5,g:[['A+',4.5],['A0',4.0],['B+',3.5],['B0',3.0],['C+',2.5],['C0',2.0],['D+',1.5],['D0',1.0],['F',0]]},
+  '4.3':{max:4.3,g:[['A+',4.3],['A0',4.0],['A-',3.7],['B+',3.3],['B0',3.0],['B-',2.7],['C+',2.3],['C0',2.0],['C-',1.7],['D+',1.3],['D0',1.0],['D-',0.7],['F',0]]}};
+function gpaPt(scale,g){ const S=GPA_SCALE[scale]||GPA_SCALE['4.5']; if(g==='P'||g==='NP') return null;
+  const hit=S.g.find(x=>x[0]===g); if(hit) return hit[1];
+  const base=S.g.find(x=>x[0]===String(g||'').charAt(0)+'0'); return base?base[1]:null; }
+function gpaCalc(list,scale,prev,goal){
+  const S=GPA_SCALE[scale]||GPA_SCALE['4.5'], r2=n=>Math.round(n*100+1e-9)/100;
+  let cr=0,pt=0,mcr=0,mpt=0,earned=0,pf=0,fcr=0,oldCr=0,oldPt=0,n=0;
+  for(const c of list||[]){
+    const k=+c.cr; if(!(k>0&&k<=30)||!c.g) continue; n++;
+    if(c.g==='P'||c.g==='NP'){ pf+=k; if(c.g==='P') earned+=k; continue; }
+    const p=gpaPt(scale,c.g); if(p===null) continue;
+    cr+=k; pt+=k*p; if(p>0) earned+=k; else fcr+=k;
+    if(c.major){ mcr+=k; mpt+=k*p; }
+    if(c.re&&c.old){ const op=gpaPt(scale,c.old); if(op!==null){ oldCr+=k; oldPt+=k*op; } }
+  }
+  if(!n) return null;
+  const gpa=cr?pt/cr:null, out={n,cr,earned,pf,fcr,max:S.max,gpa:gpa===null?null:r2(gpa),raw:gpa,major:mcr?r2(mpt/mcr):null,mcr};
+  if(gpa!==null){ out.pct=r2(gpa/S.max*100); out.other=r2(gpa/S.max*(S.max===4.5?4.3:4.5)); }
+  const pc=+(prev&&prev.cr)||0, pg=+(prev&&prev.gpa)||0, hasPrev=pc>0&&pg>=0&&pg<=S.max;
+  const bc=hasPrev?Math.max(0,pc-Math.min(oldCr,pc)):0, bp=hasPrev?Math.max(0,pc*pg-oldPt):0, tc=bc+cr;
+  if(hasPrev){ out.prevCr=pc; out.removed=Math.min(oldCr,pc); if(tc>0){ out.cum=r2((bp+pt)/tc); out.cumRaw=(bp+pt)/tc; out.cumCr=tc; } }
+  const gt=+(goal&&goal.gpa)||0, gc=+(goal&&goal.cr)||0;
+  if(tc>0&&gt>0&&gt<=S.max&&gc>0){ const need=(gt*(tc+gc)-(bp+pt))/gc; out.need=r2(need); out.needOk=need<=S.max; out.goal=gt; out.goalCr=gc; }
+  return out;
+}
+
+const $=id=>document.getElementById(id);
+const KEY='sonandogu-gpa-v1';
+const blank=()=>({nm:'',cr:'3',g:'',major:false,re:false,old:''});
+const DEF=()=>({scale:'4.5',rows:[blank(),blank(),blank(),blank(),blank()],pcr:'',pg:'',gg:'',gc:''});
+const dec=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^0-9.]/g,''));return isFinite(n)?n:0;};
+const decIn=(v,maxInt,maxDec)=>{ let s=String(v).replace(/[^0-9.]/g,''); const i=s.indexOf('.'); if(i>=0) s=s.slice(0,i+1)+s.slice(i+1).replace(/\./g,'').slice(0,maxDec); let [a,b]=s.split('.'); a=(a||'').replace(/^0+(?=\d)/,'').slice(0,maxInt); return b!==undefined&&maxDec>0?a+'.'+b:a; };
+const f2=n=>(Math.round(n*100)/100).toFixed(2);
+const CRS=['1','2','3','4','5','6','0.5','1.5','2.5'];
+let S=(()=>{ let o; try{o=JSON.parse(localStorage.getItem(KEY));}catch(e){} const d=DEF(); if(!o||typeof o!=='object') return d;
+  const r={scale:o.scale==='4.3'?'4.3':'4.5',pcr:decIn(o.pcr||'',3,1),pg:decIn(o.pg||'',1,2),gg:decIn(o.gg||'',1,2),gc:decIn(o.gc||'',3,1)};
+  r.rows=Array.isArray(o.rows)&&o.rows.length?o.rows.slice(0,30).map(x=>({nm:String(x.nm||'').slice(0,30),cr:CRS.includes(String(x.cr))?String(x.cr):'3',g:String(x.g||'').slice(0,2),major:!!x.major,re:!!x.re,old:String(x.old||'').slice(0,2)})):d.rows;
+  return r; })();
+const saveS=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const toast=$('toast'); function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),1600);}
+const grades=()=>GPA_SCALE[S.scale].g.map(x=>x[0]);
+const fixG=g=>{ if(!g||g==='P'||g==='NP') return g; const L=grades(); return L.includes(g)?g:(L.includes(g.charAt(0)+'0')?g.charAt(0)+'0':''); };
+function opts(sel,list,val,ph){ sel.innerHTML=''; if(ph!==undefined){ const o=document.createElement('option'); o.value=''; o.textContent=ph; sel.appendChild(o); }
+  list.forEach(([v,t])=>{ const o=document.createElement('option'); o.value=v; o.textContent=t; sel.appendChild(o); }); sel.value=val; }
+let last=null;
+function drawRows(){
+  const ul=$('list'); ul.innerHTML='';
+  S.rows.forEach((r,i)=>{
+    r.g=fixG(r.g); r.old=(r.old==='P'||r.old==='NP')?'':fixG(r.old);
+    const li=document.createElement('li'); li.className='crs';
+    li.innerHTML='<input class="nm" maxlength="30" autocomplete="off"><select class="cr"></select><select class="gd"></select><button class="del" type="button">×</button><button class="mo" type="button" aria-expanded="false">⋯</button><div class="opt"><button class="tg mj" type="button">전공</button><button class="tg re" type="button">재수강</button><label class="old" hidden>이전 성적<select></select></label><button class="tg rm" type="button">삭제</button></div>';
+    const nm=li.querySelector('.nm'), cr=li.querySelector('.cr'), gd=li.querySelector('.gd'), del=li.querySelector('.del'), mj=li.querySelector('.mj'), re=li.querySelector('.re'), ol=li.querySelector('.old'), os=ol.querySelector('select'), more=li.querySelector('.mo'), rm=li.querySelector('.rm');
+    nm.value=r.nm; nm.placeholder='과목 '+(i+1); nm.setAttribute('aria-label',(i+1)+'번째 과목명');
+    opts(cr,CRS.map(c=>[c,c]),r.cr); cr.setAttribute('aria-label',(i+1)+'번째 과목 학점');
+    opts(gd,[...grades().map(g=>[g,g]),['P','P'],['NP','NP']],r.g,'-'); gd.setAttribute('aria-label',(i+1)+'번째 과목 성적');
+    opts(os,grades().map(g=>[g,g]),r.old,'선택');
+    del.setAttribute('aria-label',(i+1)+'번째 과목 삭제');
+    mj.setAttribute('aria-pressed',r.major); re.setAttribute('aria-pressed',r.re); ol.hidden=!r.re; gd.classList.toggle('on',!!r.g);
+    nm.oninput=()=>{ r.nm=nm.value.slice(0,30); saveS(); };
+    cr.onchange=()=>{ r.cr=cr.value; saveS(); run(); };
+    gd.onchange=()=>{ r.g=gd.value; gd.classList.toggle('on',!!r.g); saveS(); run(); };
+    os.onchange=()=>{ r.old=os.value; saveS(); run(); };
+    mj.onclick=()=>{ r.major=!r.major; mj.setAttribute('aria-pressed',r.major); mark(); saveS(); run(); };
+    re.onclick=()=>{ r.re=!r.re; re.setAttribute('aria-pressed',r.re); ol.hidden=!r.re; mark(); saveS(); run(); };
+    del.onclick=rm.onclick=()=>{ if(S.rows.length<=1){ S.rows=[blank()]; } else S.rows.splice(i,1); saveS(); drawRows(); run(); };
+    const mark=()=>{ li.classList.toggle('set',!!(r.major||r.re)); };
+    more.setAttribute('aria-label',(i+1)+'번째 과목 전공·재수강·삭제'); more.onclick=()=>{ const o=!li.classList.contains('open'); li.classList.toggle('open',o); more.setAttribute('aria-expanded',o); };
+    mark();
+    ul.appendChild(li);
+  });
+  $('add').disabled=S.rows.length>=30;
+}
+function ui(){
+  document.querySelectorAll('#scale button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.scale));
+  ['pcr','pg','gg','gc'].forEach(k=>$(k).value=S[k]);
+  document.querySelectorAll('.u-max').forEach(e=>e.textContent=S.scale);
+  drawRows();
+}
+function row(b,s,e,cls){ const li=document.createElement('li'); if(cls) li.className=cls; li.innerHTML='<b></b><span></span><em></em>'; li.children[0].textContent=b; li.children[1].textContent=s; li.children[2].textContent=e; return li; }
+function run(){
+  const ms=$('ms'), max=+S.scale;
+  const list=S.rows.map(r=>({cr:dec(r.cr),g:r.g,major:r.major,re:r.re,old:r.old}));
+  const r=gpaCalc(list,S.scale,{cr:dec(S.pcr),gpa:dec(S.pg)},{gpa:dec(S.gg),cr:dec(S.gc)});
+  $('cap').textContent=`이번 학기 평점 · ${S.scale} 만점`;
+  const pgBad=dec(S.pg)>max;
+  if(!r){ $('big').textContent='-'; $('sub').textContent='과목마다 성적을 고르면 바로 계산돼요'; ms.hidden=true; $('share').disabled=true; last=null; endo('abacus','과목마다 학점과 성적만 골라 주세요!'); return; }
+  last=r;
+  $('big').innerHTML=r.gpa===null?'-':f2(r.gpa)+`<small> / ${S.scale}</small>`;
+  const sb=[`평점 반영 ${r.cr}학점`]; if(r.pf) sb.push(`P/NP ${r.pf}학점`); if(r.fcr) sb.push(`F ${r.fcr}학점`);
+  $('sub').textContent=r.gpa===null?'P/NP 과목만 있어서 평점이 나오지 않아요':sb.join(' · ');
+  ms.innerHTML='';
+  if(r.cum!=null) ms.append(row('누적 평점',`${r.cumCr}학점 기준${r.removed?' · 재수강 반영':''}`,f2(r.cum),'next'));
+  if(r.major!=null) ms.append(row('전공 평점',`전공 ${r.mcr}학점`,f2(r.major)));
+  ms.append(row('취득 학점',r.fcr?`F ${r.fcr}학점은 빠져요`:'F와 NP는 빼고 셈',r.earned+'학점'));
+  if(r.gpa!==null){
+    const base=r.cum!=null?r.cumRaw:r.raw, lab=r.cum!=null?'누적':'이번 학기';
+    ms.append(row(`${max===4.5?'4.3':'4.5'} 환산`,`${lab} 기준 비례`,f2(base/max*(max===4.5?4.3:4.5))));
+    ms.append(row('100점 환산',`${lab} 기준`,f2(base/max*100)+'점'));
+  }
+  if(r.need!=null) ms.append(row('목표까지',`${r.goalCr}학점 평균`, r.need<=0?'이미 달성':r.needOk?f2(r.need)+' 이상':'만점으로도 어려워요','goal'));
+  ms.hidden=false; $('share').disabled=r.gpa===null&&r.cum==null;
+  if(pgBad) return endo('point',`지난 평점은 ${S.scale} 만점 안에서 넣어 주세요`);
+  if(r.need!=null&&!r.needOk) return endo('point',`목표 ${f2(r.goal)}까지는 남은 학점을 모두 A+로 받아도 닿지 않아요. 목표를 조금 낮춰 볼까요?`);
+  if(r.need!=null&&r.need>0) return endo('run',`남은 ${r.goalCr}학점에서 평균 ${f2(r.need)} 이상이면 목표 달성이에요`);
+  const v=r.gpa===null?null:r.gpa/max;
+  if(v===null) endo('idea','P/NP 과목은 평점에서 빠지고, P만 취득 학점에 들어가요');
+  else if(v>=0.9) endo('thumbs','이번 학기 정말 잘했어요! 장학금 기준도 한번 확인해 보세요');
+  else if(r.fcr) endo('idea','F 과목은 재수강하면 성적을 바꿀 수 있어요. 학교마다 재수강 최고 성적 제한이 있으니 학사 규정을 확인해 보세요');
+  else endo('thumbs','계산 끝! 누적 평점은 지난 학기 이수 학점과 평점을 넣으면 나와요');
+}
+document.querySelectorAll('#scale button').forEach(b=>b.onclick=()=>{ if(S.scale===b.dataset.s) return; S.scale=b.dataset.s; saveS(); ui(); run(); say(`${S.scale} 만점 기준으로 바꿨어요`); });
+[['pcr',3,1],['pg',1,2],['gg',1,2],['gc',3,1]].forEach(([k,a,d])=>$(k).addEventListener('input',()=>{ S[k]=decIn($(k).value,a,d); $(k).value=S[k]; saveS(); run(); }));
+$('add').onclick=()=>{ if(S.rows.length>=30) return; S.rows.push(blank()); saveS(); drawRows(); run(); const n=$('list').lastElementChild; if(n) n.querySelector('.nm').focus(); };
+$('reset').onclick=()=>{ S=DEF(); try{localStorage.removeItem(KEY);}catch(e){} ui(); run(); say('처음 상태로 되돌렸어요'); };
+$('share').onclick=async()=>{ if(!last) return; const r=last; const L=[`[학점 계산] ${S.scale} 만점`];
+  if(r.gpa!==null) L.push(`이번 학기 ${f2(r.gpa)} (평점 반영 ${r.cr}학점)`);
+  if(r.cum!=null) L.push(`누적 ${f2(r.cum)} (${r.cumCr}학점)`);
+  if(r.major!=null) L.push(`전공 ${f2(r.major)}`);
+  L.push(`취득 학점 ${r.earned}학점`);
+  const t=L.join('\n')+'\n\n손안의도구 학점 계산기\nhttps://sonandogu.com/gpa/';
+  try{ const x=await shareOut(t); if(x==='copied') say('복사했어요'); }catch(e){ say('공유하지 못했어요'); } };
+window.__gpa={gpaCalc,gpaPt};
+ui(); run();
+</script>
+<section class="cmts" data-page="/gpa/" data-kind="tool"></section>
+</div>
+<footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+<script src="/assets/firebase-config.js?v=4"></script>
+<script src="/assets/favorites.js?v=28"></script>
+<script type="module" src="/assets/comments.js?v=5"></script>
+<script src="/assets/analytics.js?v=3" defer></script>
+</body>
+</html>
