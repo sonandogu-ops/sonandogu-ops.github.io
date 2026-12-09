@@ -451,6 +451,11 @@ function drawPanel(){
 function openPanel(){ var tp=document.querySelector('.top'); if(tp) document.documentElement.style.setProperty('--hdr',(Math.round(tp.getBoundingClientRect().bottom)+8)+'px'); drawPanel(); panel.hidden=false; acct.setAttribute('aria-expanded','true');}
 function closePanel(){panel.hidden=true; if(delArmed){clearTimeout(delArmed); delArmed=null;} if(user) acct.setAttribute('aria-expanded','false');}
 acct.onclick=function(){ if(user){ panel.hidden?openPanel():closePanel(); } else openModal(); };
+/* 공지의 '손안의 서랍' 링크(/#drawer): 서랍을 열고, 로그인 전이면 로그인 창을 띄운다 */
+function hashDrawer(){ if(location.hash!=='#drawer') return; try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  var go=function(){ if(user){ if(panel.hidden) openPanel(); } else openModal('로그인하면 손안의 서랍에서 즐겨찾기·좋아요·달력 메모를 한곳에 볼 수 있어요!'); };
+  if(ls(HINT)==='1'&&!user){ boot().then(function(){ setTimeout(go,600); }).catch(go); } else go(); }
+addEventListener('hashchange',hashDrawer); setTimeout(hashDrawer,0);
 document.addEventListener('click',function(e){ if(!panel.hidden&&!panel.contains(e.target)&&!acct.contains(e.target)) closePanel(); });
 
 /* ---------- 앱으로 설치 (홈 화면에 추가) ---------- */
