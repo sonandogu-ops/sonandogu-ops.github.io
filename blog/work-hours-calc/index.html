@@ -20,8 +20,8 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="근무시간 계산, 휴게시간과 자정 넘김에서 틀려요">
 <meta name="twitter:card" content="summary_large_image">
-<title>근무시간 계산 방법: 휴게시간·자정 넘김·분을 시간으로 바꾸는 법 | 손안의도구</title>
-<meta name="description" content="출퇴근 시각으로 근로시간을 구할 때 가장 흔한 실수는 휴게시간과 자정 넘김이에요. 22시~6시 근무 계산, 7시간 30분을 시급에 곱하는 법, 15분 단위 끊기, 한 주 시간표로 월 환산까지 정리했어요.">
+<title>근무시간 계산 - 휴게시간·자정 넘김 정리 | 손안의도구</title>
+<meta name="description" content="22시~6시 야간 근무, 자정을 넘긴 출퇴근, 7시간 30분을 시급에 곱하는 법까지. 휴게시간 빼는 기준과 15분 단위 끊기, 주간 시간표로 월 환산하는 법을 정리했어요.">
 <meta property="og:site_name" content="손안의도구">
 <meta property="og:title" content="근무시간 계산, 휴게시간과 자정 넘김에서 틀려요">
 <meta property="og:description" content="출퇴근 시각에서 근로시간 구하는 과정을 정리.">
@@ -93,6 +93,12 @@ td:last-child,th:last-child{text-align:right}
 .mini .out b{font-size:30px; color:#fff; letter-spacing:-.04em; margin:0 4px}
 .mini .out em{font-style:normal; color:#FF8A3D; font-weight:700}
 .mini a{display:inline-block; margin-top:12px; color:#FF8A3D; font-weight:700; font-size:14px; text-decoration:none}
+.gocalc{margin:34px 0 0; background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--orange); border-radius:18px; padding:18px 20px; box-shadow:var(--shadow)}
+.gocalc b{display:block; font-size:16px; font-weight:800; letter-spacing:-.03em; margin-bottom:4px}
+.gocalc p{margin:0 0 12px; font-size:14.5px; line-height:1.65; color:var(--muted)}
+.gocalc p a{color:var(--orange); font-weight:700}
+.gocalc>a{display:inline-block; font-size:15px; font-weight:800; color:#fff; background:var(--orange); text-decoration:none; border-radius:999px; padding:10px 16px}
+.gocalc>a:hover{background:var(--orange2)}
 .next{margin-top:56px; display:grid; gap:10px}
 .next a{display:flex; justify-content:space-between; align-items:center; gap:12px; text-decoration:none; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:18px 20px; box-shadow:var(--shadow)}
 .next a:hover{border-color:var(--ink)}
@@ -233,6 +239,8 @@ td:last-child,th:last-child{text-align:right}
   <p>예를 들어 월~금 오후 2시부터 7시 30분까지 일하고 휴게가 30분이라면 하루 근로시간은 5시간이에요. 일주일이면 25시간이고, 주 15시간이 넘으니 주휴시간 5시간(25 ÷ 40 × 8)이 더해져요. (25 + 5)시간에 4.345주를 곱해 반올림하면 월 근로시간은 130시간이고, 시급 10,320원이면 월 환산액은 1,341,600원이에요. 일주일 탭에 요일별 시각을 넣으면 이 과정을 한 번에 계산해 줘요.</p>
   <p>손안의도구의 근무시간 계산기에서는 하루 계산, 일주일 계산, 여러 시간을 더하는 합산을 모두 할 수 있어요. 가산수당까지 포함해서 월급을 계산하고 싶다면 알바 급여 계산기를 이어서 쓰면 돼요.</p>
   <p class="meta" style="margin:8px 0 0">이 글은 2026년 11월 기준이고 일반적인 계산 방법을 정리한 거예요. 실제 급여는 근로계약, 개근 여부, 연장·야간·휴일근로에 따라 달라질 수 있어요.</p>
+
+  <div class="gocalc"><b>내 근무시간으로 바로 확인해 보기</b><p>출퇴근 시각을 넣으면 휴게시간을 뺀 근로시간과 주휴 포함 월 환산액이 바로 나와요.</p><a href="/worktime/">근무시간 계산기로 바로 계산해 보기 →</a></div>
 
   <!-- more:start -->
   <nav class="more" aria-label="이 주제의 다른 글"><b>이 주제의 다른 글</b><a href="/blog/minimum-wage-table/"><span>생활 계산</span>최저임금 하루치와 한 달치, 환산표로 한 번에 보기</a><a href="/blog/annual-leave/"><span>생활 계산</span>연차 15일은 언제 생길까, 월차 11일부터 25일까지</a><a href="/blog/holiday-2027/"><span>생활 계산</span>2027년 연휴 총정리, 연차 3일로 9일 쉬는 법</a></nav>
