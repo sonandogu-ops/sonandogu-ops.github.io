@@ -121,7 +121,9 @@ def build_board(d, cats):
         iso = f'{p["y"]}-{p["m"]:02d}-{p["d"]:02d}'
         ev.append((iso, 2, li(p["path"], p["title"], f'{p["tag"]} · {p["m"]}월 {p["d"]}일', tag=("tgP", "새 글"))))
     for n in d.get("notices", []):
-        ev.append((n["date"], 0, li(n.get("link", "/"), n["text"], md(n["date"]), tag=("tgU", "업데이트"))))
+        # 링크를 빠뜨리면 공지 앞머리의 도구 이름("팀 나누기: ...")으로 그 도구에 잇는다
+        link = n.get("link") or next((t["path"] for t in d["tools"] if n["text"].startswith(t["name"])), "/")
+        ev.append((n["date"], 0, li(link, n["text"], md(n["date"]), tag=("tgU", "업데이트"))))
     ev.sort(key=lambda x: (x[0], -x[1]), reverse=True)
     news = "".join(x[2] for x in ev[:7])
     boxes = [
