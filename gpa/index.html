@@ -392,17 +392,26 @@ footer .fl a:hover{color:var(--ink)}
 .fin .addc{margin-top:10px; width:100%; min-height:44px; font:inherit; font-size:14.5px; font-weight:800; color:#E5485E; background:none; border:1.5px dashed rgba(229,72,94,.45); border-radius:14px; cursor:pointer}
 .fin .addc:disabled{opacity:.45; cursor:default}
 .fin .ms li.goal em{color:#E5485E}
+.fin .crs .mo,.fin .crs .rm{display:none}
+.fin .crs select,.fin .crs input{min-height:0}
+.fin .crs .tg,.work .fin .crs button[aria-pressed],.fin .crs button[aria-pressed]{min-height:0}
 @media (max-width:520px){
-.fin .clist{gap:5px; margin-top:10px}
-.fin .crs{grid-template-columns:minmax(0,1fr) 44px 50px 22px; gap:4px 4px; padding:5px; border-radius:10px}
-.fin .chead{grid-template-columns:minmax(0,1fr) 44px 50px 22px; gap:4px; padding:0 5px; margin-top:12px}
-.fin .crs input,.fin .crs select{font-size:14px; height:32px; padding:0 5px; border-radius:8px}
-.fin .crs .del{height:32px; font-size:18px}
-.fin .crs .opt{grid-column:1/-1; gap:4px}
-.fin .crs .tg{font-size:11.5px; padding:1px 9px; min-height:24px}
+.fin .clist{gap:4px; margin-top:8px}
+.fin .crs{grid-template-columns:minmax(0,1fr) 44px 50px 26px; gap:4px; padding:4px; border-radius:10px; background:none; border-bottom:1px solid var(--line); border-radius:0}
+.fin .chead{grid-template-columns:minmax(0,1fr) 44px 50px 26px; gap:4px; padding:0 4px; margin-top:12px}
+.fin .crs input,.fin .crs select{font-size:14px; height:32px; padding:0 5px; border-radius:8px; background:var(--field); border-color:transparent}
+.fin .crs select.gd.on{border-color:#E5485E}
+.fin .crs .del{display:none}
+.fin .crs .mo{display:block; height:32px; border:none; background:none; color:var(--muted); font-size:18px; font-weight:900; cursor:pointer; padding:0; border-radius:8px}
+.fin .crs.set .mo{color:#E5485E}
+.fin .crs .opt{display:none; grid-column:1/-1; gap:4px; padding:2px 0 3px}
+.fin .crs.open .opt,.fin .crs.set .opt{display:flex}
+.fin .crs:not(.open) .rm{display:none}
+.fin .crs.open .rm{display:inline-block; margin-left:auto}
+.fin .crs .tg{font-size:11.5px; padding:0 9px; height:24px; min-height:0}
 .fin .crs .old{font-size:11.5px}
 .fin .crs .old select{height:24px; font-size:12.5px}
-.fin .addc{min-height:40px; margin-top:8px}
+.fin .addc{min-height:40px; margin-top:10px}
 }
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
@@ -572,11 +581,11 @@ function drawRows(){
   S.rows.forEach((r,i)=>{
     r.g=fixG(r.g); r.old=(r.old==='P'||r.old==='NP')?'':fixG(r.old);
     const li=document.createElement('li'); li.className='crs';
-    li.innerHTML='<input class="nm" maxlength="30" autocomplete="off"><select class="cr"></select><select class="gd"></select><button class="del" type="button">×</button><div class="opt"><button class="tg mj" type="button">전공</button><button class="tg re" type="button">재수강</button><label class="old" hidden>이전 성적<select></select></label></div>';
-    const nm=li.querySelector('.nm'), cr=li.querySelector('.cr'), gd=li.querySelector('.gd'), del=li.querySelector('.del'), mj=li.querySelector('.mj'), re=li.querySelector('.re'), ol=li.querySelector('.old'), os=ol.querySelector('select');
+    li.innerHTML='<input class="nm" maxlength="30" autocomplete="off"><select class="cr"></select><select class="gd"></select><button class="del" type="button">×</button><button class="mo" type="button" aria-expanded="false">⋯</button><div class="opt"><button class="tg mj" type="button">전공</button><button class="tg re" type="button">재수강</button><label class="old" hidden>이전 성적<select></select></label><button class="tg rm" type="button">삭제</button></div>';
+    const nm=li.querySelector('.nm'), cr=li.querySelector('.cr'), gd=li.querySelector('.gd'), del=li.querySelector('.del'), mj=li.querySelector('.mj'), re=li.querySelector('.re'), ol=li.querySelector('.old'), os=ol.querySelector('select'), more=li.querySelector('.mo'), rm=li.querySelector('.rm');
     nm.value=r.nm; nm.placeholder='과목 '+(i+1); nm.setAttribute('aria-label',(i+1)+'번째 과목명');
     opts(cr,CRS.map(c=>[c,c]),r.cr); cr.setAttribute('aria-label',(i+1)+'번째 과목 학점');
-    opts(gd,[...grades().map(g=>[g,g]),['P','P'],['NP','NP']],r.g,'성적'); gd.setAttribute('aria-label',(i+1)+'번째 과목 성적');
+    opts(gd,[...grades().map(g=>[g,g]),['P','P'],['NP','NP']],r.g,'-'); gd.setAttribute('aria-label',(i+1)+'번째 과목 성적');
     opts(os,grades().map(g=>[g,g]),r.old,'선택');
     del.setAttribute('aria-label',(i+1)+'번째 과목 삭제');
     mj.setAttribute('aria-pressed',r.major); re.setAttribute('aria-pressed',r.re); ol.hidden=!r.re; gd.classList.toggle('on',!!r.g);
@@ -584,9 +593,12 @@ function drawRows(){
     cr.onchange=()=>{ r.cr=cr.value; saveS(); run(); };
     gd.onchange=()=>{ r.g=gd.value; gd.classList.toggle('on',!!r.g); saveS(); run(); };
     os.onchange=()=>{ r.old=os.value; saveS(); run(); };
-    mj.onclick=()=>{ r.major=!r.major; mj.setAttribute('aria-pressed',r.major); saveS(); run(); };
-    re.onclick=()=>{ r.re=!r.re; re.setAttribute('aria-pressed',r.re); ol.hidden=!r.re; saveS(); run(); };
-    del.onclick=()=>{ if(S.rows.length<=1){ S.rows=[blank()]; } else S.rows.splice(i,1); saveS(); drawRows(); run(); };
+    mj.onclick=()=>{ r.major=!r.major; mj.setAttribute('aria-pressed',r.major); mark(); saveS(); run(); };
+    re.onclick=()=>{ r.re=!r.re; re.setAttribute('aria-pressed',r.re); ol.hidden=!r.re; mark(); saveS(); run(); };
+    del.onclick=rm.onclick=()=>{ if(S.rows.length<=1){ S.rows=[blank()]; } else S.rows.splice(i,1); saveS(); drawRows(); run(); };
+    const mark=()=>{ li.classList.toggle('set',!!(r.major||r.re)); };
+    more.setAttribute('aria-label',(i+1)+'번째 과목 전공·재수강·삭제'); more.onclick=()=>{ const o=!li.classList.contains('open'); li.classList.toggle('open',o); more.setAttribute('aria-expanded',o); };
+    mark();
     ul.appendChild(li);
   });
   $('add').disabled=S.rows.length>=30;
