@@ -18,7 +18,7 @@ NOINDEX_OK = {"404.html", "admin/index.html"}
 def html_files(root):
     out = []
     for d, dirs, files in os.walk(root):
-        dirs[:] = [x for x in dirs if not x.startswith(".") and x != "node_modules"]
+        dirs[:] = [x for x in dirs if not x.startswith(".") and x not in ("node_modules", "__")]  # __: 구글 로그인 도우미 파일
         for f in files:
             if f.endswith(".html"):
                 rel = os.path.relpath(os.path.join(d, f), root).replace(os.sep, "/")

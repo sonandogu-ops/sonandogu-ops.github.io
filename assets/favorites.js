@@ -10,6 +10,7 @@
 'use strict';
 var KEY='sonandogu-favs-v1', DKEY='sonandogu-date-saved', HINT='sonandogu-authed', TIPKEY='sonandogu-fav-tip', V='10.12.2';
 var BASE='https://www.gstatic.com/firebasejs/'+V+'/';
+var RKEY='sonandogu-auth-redirect';
 var MAX=30, DMAX=12, LKEY='sonandogu-likes-v1', LMAX=100;
 var TOOLS=['/wage/','/salary/','/freelance-tax/','/severance/','/leave/','/worktime/','/year-end-tax/','/vat/','/loan/','/savings/','/rent-convert/','/date/','/calendar/','/age/','/holiday/','/military/','/dutch/','/percent/','/pyeong/','/bmi/','/gpa/','/charcount/','/receipt/','/party/team/','/party/roulette/','/party/ladder/','/party/manito/','/party/lots/','/random/','/traditional/yut/'];
 var NAMES={'/wage/':'알바 급여 계산기','/salary/':'연봉 실수령액 계산기','/freelance-tax/':'3.3% 계산기','/severance/':'퇴직금 계산기','/leave/':'연차 계산기','/worktime/':'근무시간 계산기','/year-end-tax/':'연말정산 계산기','/vat/':'부가세 계산기','/loan/':'대출 이자 계산기','/savings/':'적금·예금 이자 계산기','/rent-convert/':'전월세 전환 계산기','/date/':'날짜 계산기','/calendar/':'일정 달력','/age/':'만 나이 계산기','/holiday/':'연휴 계산기','/military/':'전역일 계산기','/dutch/':'더치페이 계산기','/percent/':'퍼센트 계산기','/pyeong/':'평수 계산기','/bmi/':'BMI 계산기','/gpa/':'학점 계산기','/charcount/':'글자수 세기','/receipt/':'간이영수증 작성기','/party/team/':'팀 나누기','/party/roulette/':'룰렛 돌리기','/party/ladder/':'사다리타기','/party/manito/':'마니또 뽑기','/party/lots/':'제비뽑기','/random/':'랜덤 숫자 뽑기','/traditional/yut/':'온라인 윷놀이'};
@@ -242,6 +243,7 @@ async function login(btn,msg){
   btn.disabled=true; loginFlag=true;
   try{
     var p=new fb.authM.GoogleAuthProvider(); p.setCustomParameters({prompt:'select_account'});
+    if((window.SONANDOGU_FIREBASE||{}).__redirect){ ls(RKEY,'1'); msg.className='fmsg ok'; msg.textContent='구글 로그인 화면으로 넘어가요…'; await fb.authM.signInWithRedirect(fb.auth,p); return; }
     await fb.authM.signInWithPopup(fb.auth,p);
   }catch(e){ loginFlag=false; var t=errMsg(e); msg.className='fmsg'; msg.textContent=t; }
   btn.disabled=false;
@@ -260,6 +262,7 @@ async function deleteAccount(msg){
     if(e&&e.code==='auth/requires-recent-login'){
       try{
         var p=new fb.authM.GoogleAuthProvider(); p.setCustomParameters({prompt:'select_account'});
+        if((window.SONANDOGU_FIREBASE||{}).__redirect){ msg.textContent='앱에서는 본인 확인 창을 열 수 없어요. 사파리나 크롬에서 다시 로그인한 뒤 계정을 지워 주세요.'; return false; }
         await fb.authM.reauthenticateWithPopup(u,p); await fb.authM.deleteUser(u);
       }catch(e2){ msg.textContent=errMsg(e2)||'본인 확인이 끝나지 않아 계정은 그대로 남아 있어요. 다시 시도해 주세요.'; return false; }
     }else{ msg.textContent='계정을 지우지 못했어요. 잠시 뒤 다시 시도해 주세요.'; return false; }
@@ -837,5 +840,7 @@ drawAcct(); render(); paintInstall();
 [].slice.call(document.querySelectorAll('.top nav a')).forEach(function(a){
   var h=a.getAttribute('href'); if((h==='/blog/'&&/^\/blog\//.test(here))||(h==='/'&&here==='/')) a.setAttribute('aria-current','page');
 });
-if(ls(HINT)==='1'){ setTimeout(function(){boot().catch(function(){});},700); }
+if(ls(RKEY)==='1'){ ls(RKEY,null); loginFlag=true;
+  boot().then(function(){ return fb.authM.getRedirectResult(fb.auth); }).catch(function(e){ loginFlag=false; var t=errMsg(e); if(t) note(t); });
+}else if(ls(HINT)==='1'){ setTimeout(function(){boot().catch(function(){});},700); }
 })();
