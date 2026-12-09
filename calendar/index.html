@@ -550,6 +550,9 @@ body.bcmodal{overflow:hidden}
 .evf .str .sdl{flex:none; width:30px; height:30px; font:inherit; font-size:18px; color:var(--muted); background:none; border:0; border-radius:8px; cursor:pointer}
 .evf .str .sdl:disabled{opacity:.3}
 @media (max-width:640px){ .bcv .sft{min-width:14px; height:14px; font-size:9.5px; padding:0 2px; border-radius:4px} .evf .str input[type=time]{width:78px; font-size:12px} }
+.fmemo{display:block; width:100%; margin-top:10px; font:inherit; font-size:15px; color:var(--ink); background:var(--field); border:1px solid transparent; border-radius:12px; padding:10px 12px; resize:vertical; min-height:44px}
+.fmemo:focus{outline:none; border-color:var(--orange)}
+.imemo{margin:4px 0 0; font-size:13px; color:var(--muted); white-space:pre-line; text-align:left; line-height:1.45}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <link rel="stylesheet" href="/assets/favorites.css?v=30">
@@ -609,6 +612,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
         <div class="box"><label for="fte">끝 시간</label><input id="fte" type="time" step="300"></div>
       </div>
       <p class="flun" id="flun"></p>
+      <textarea id="fmemo" class="fmemo" maxlength="200" rows="2" placeholder="메모 (선택, 200자까지)" aria-label="메모"></textarea>
       <div class="frep"><span>반복</span><div class="seg2" id="fr"><button type="button" data-r="" aria-pressed="true">안 함</button><button type="button" data-r="W" aria-pressed="false">매주</button><button type="button" data-r="M" aria-pressed="false">매달</button><button type="button" data-r="Y" aria-pressed="false">매년</button><button type="button" data-r="L" aria-pressed="false">매년 음력</button></div></div>
       <p class="fmsg" id="fmsg" hidden></p>
       <div class="fbt"><button type="button" class="fdel" id="fdel" hidden>지우기</button><button type="button" class="fcan" id="fcancel">취소</button><button type="button" class="fsv" id="fsave">저장</button></div>
@@ -779,7 +783,7 @@ function item(x,k){
   if(x.k==='t'){ const ck=E('button','ck',x.d?'✓':''); ck.type='button'; ck.setAttribute('aria-label',x.d?'완료 취소':'완료로 표시'); ck.onclick=e=>{ e.stopPropagation(); C.toggle(x.id); }; li.appendChild(ck); } else li.appendChild(E('i','st'));
   const body=E('button','ib'); body.type='button'; body.appendChild(E('b',null,x.t));
   const sub=[]; if(x.e>x.s) sub.push(md(x.s)+' ~ '+md(x.e)); sub.push(x.tm?ampm(x.tm)+(x.te?' ~ '+ampm(x.te):''):'종일'); if(x.r) sub.push(C.rep[x.r]);
-  body.appendChild(E('small',null,sub.join(' · '))); body.onclick=()=>openForm(x.id,null); li.appendChild(body);
+  body.appendChild(E('small',null,sub.join(' · '))); if(x.m) body.appendChild(E('p','imemo',x.m)); body.onclick=()=>openForm(x.id,null); li.appendChild(body);
   return li; }
 /* ---------- 고른 날 ---------- */
 function drawDay(){
@@ -876,7 +880,7 @@ function syncForm(){
 function openForm(id,pre){
   const x=id?C.events().find(y=>y.id===id):null; fid=x?x.id:null;
   $('fh').textContent=x?'일정 고치기':'새 일정';
-  $('ft').value=x?x.t:''; fk=x?x.k:'e'; fc=x?x.c:0; frep=x&&x.r?x.r:'';
+  $('ft').value=x?x.t:''; $('fmemo').value=x&&x.m?x.m:''; fk=x?x.k:'e'; fc=x?x.c:0; frep=x&&x.r?x.r:'';
   const s=x?x.s:(pre&&pre.s)||sel, e=x?x.e:(pre&&pre.e)||s; $('fs').value=s; $('fend').value=e;
   const tm=x?x.tm:(pre&&pre.tm), te=x?x.te:(pre&&pre.te); fall=!tm; $('ftm').value=tm||'09:00'; $('fte').value=te||(tm?'':'10:00');
   $('fdel').hidden=!x; $('fmsg').hidden=true; syncForm(); F.hidden=false; document.body.classList.add('bcmodal'); setTimeout(()=>$('ft').focus(),30);
@@ -894,7 +898,7 @@ $('fsave').onclick=()=>{
   const t=$('ft').value.trim(), s=$('fs').value, e=frep?s:($('fend').value||s);
   if(!t) return fail('제목을 적어 주세요'); if(!s) return fail('시작 날짜를 골라 주세요'); if(e<s) return fail('끝 날짜가 시작 날짜보다 빨라요');
   if(dn(e)-dn(s)>92) return fail('한 일정은 93일까지 이어질 수 있어요');
-  const o={id:fid||undefined,t,k:fk,c:fc,s,e,r:frep};
+  const o={id:fid||undefined,t,k:fk,c:fc,s,e,r:frep,m:$('fmemo').value};
   if(!fall){ o.tm=$('ftm').value; o.te=$('fte').value||''; if(!o.tm) return fail('시작 시간을 넣어 주세요'); if(o.te&&e===s&&o.te<o.tm) return fail('끝 시간이 시작 시간보다 빨라요'); }
   if(frep==='L') o.l=C.lunKey(s);
   if(fid){ const old=C.events().find(y=>y.id===fid); if(old&&old.d) o.d=1; }

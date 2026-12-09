@@ -85,6 +85,7 @@ function cleanEv(x){
   if(TM_RE.test(x.tm)){ o.tm=x.tm; if(TM_RE.test(x.te)&&(e>s||x.te>=x.tm)) o.te=x.te; }
   if(r){ o.r=r; if(r==='L'){ if(!/^\d{2}-\d{2}$/.test(x.l)) return null; o.l=x.l; } }
   if(o.k==='t'&&x.d) o.d=1;
+  var mm=String(x.m==null?'':x.m).replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim().slice(0,200); if(mm) o.m=mm;   /* 일정 메모: MY·달력·서랍이 같이 본다 */
   return o;
 }
 function legacyToEv(o){
@@ -735,7 +736,7 @@ function drawCal(){
   if(location.pathname!=='/calendar/'){ var big=el('a','calopen'); big.href='/calendar/'+(calSel?'?d='+calSel:''); big.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>일정 달력 크게 보기</span><i aria-hidden="true">›</i>'; wrap.appendChild(big); }
   return wrap;
 }
-window.SonCal={shift:shiftOf,setShifts:setShifts,shiftTypes:function(){ return memos.sh.t.map(function(x){ return Object.assign({},x); }); },setShiftTypes:setShiftTypes,shiftDefault:function(){ return SH_DEF.map(function(x){ return Object.assign({},x); }); },events:function(){ return memos.ev.slice(); },on:eventsOn,save:saveEvent,remove:removeEvent,toggle:toggleTodo,lunar:lunar,lunKey:lunKey,holi:function(){ return HOLI; },colors:EVC,rep:REPN,sub:function(f){ calSubs.push(f); },dates:function(){ return loadDates(); }};
+window.SonCal={shift:shiftOf,setShifts:setShifts,shiftTypes:function(){ return memos.sh.t.map(function(x){ return Object.assign({},x); }); },setShiftTypes:setShiftTypes,shiftDefault:function(){ return SH_DEF.map(function(x){ return Object.assign({},x); }); },events:function(){ return memos.ev.slice(); },reload:function(){ memos=loadMemos(); if(user&&pulled) pushCloud(); },on:eventsOn,save:saveEvent,remove:removeEvent,toggle:toggleTodo,lunar:lunar,lunKey:lunKey,holi:function(){ return HOLI; },colors:EVC,rep:REPN,sub:function(f){ calSubs.push(f); },dates:function(){ return loadDates(); }};
 window.addEventListener('sonandogu-dates-updated',function(){ if(sb.isConnected) drawSidebar(); });
 /* 다른 탭에서 바꾼 내용을 이 탭에도 바로 반영 (같은 기기, 같은 브라우저) */
 window.addEventListener('storage',function(e){

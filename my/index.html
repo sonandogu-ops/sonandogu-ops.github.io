@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="손안의도구 MY - 담아둔 도구·나이·D-Day·메모 한 화면에">
 <meta name="twitter:card" content="summary_large_image">
 <title>MY - 담아둔 도구·만 나이·D-Day·메모 한눈에 | 손안의도구</title>
-<meta name="description" content="별로 담아둔 도구, 만 나이와 생일, D-Day와 날짜별 메모, 계산 결과, 빠른 메모를 한 화면에서 봐요. 가입 없이 이 기기에만 저장되고 백업으로 옮길 수 있어요.">
+<meta name="description" content="별로 담아둔 도구, 만 나이와 생일, D-Day와 날짜별 메모, 계산 결과, 빠른 메모를 한 화면에서 봐요. 가입 없이 바로 쓰고, 로그인하면 별과 달력 일정이 다른 기기에서도 이어져요.">
 <meta property="og:site_name" content="손안의도구">
 <meta property="og:title" content="MY - 담아둔 도구·나이·D-Day·메모 한눈에">
 <meta property="og:description" content="담아둔 도구, 만 나이, D-Day 달력과 날짜별 메모, 계산 결과를 한 화면에.">
@@ -459,6 +459,7 @@ body[data-myf="day"] .bento:not([data-blk="age"]):not([data-blk="cal"]){display:
   *,*::before,*::after{animation:none!important; transition:none!important; scroll-behavior:auto!important}
 }
 </style>
+<link rel="stylesheet" href="/assets/favorites.css?v=30">
 </head>
 <body data-myf="all">
 <header class="top"><div class="in"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF4A12"/></linearGradient><radialGradient id="lw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient><clipPath id="lc"><rect width="26" height="26" rx="8"/></clipPath></defs> <rect width="26" height="26" rx="8" fill="url(#lg)"/> <g clip-path="url(#lc)"> <circle cx="13.6" cy="9.4" r="6.4" fill="url(#lw)"/> <g stroke="#FFF1B8" stroke-width=".9" stroke-linecap="round" opacity=".9"><path d="M7.4 4.2l1 1.1M19.8 4.2l-1 1.1M5.6 9.6h1.5M20.1 9.6h1.5"/></g> <path transform="translate(13.6 9.3) scale(1.22) translate(-13.6 -9.3)" d="M13.6 4.6l1.45 3 3.3.45-2.4 2.3.6 3.25-2.95-1.6-2.95 1.6.6-3.25-2.4-2.3 3.3-.45z" fill="#FFE07A" stroke="#FFFFFF" stroke-width=".75" stroke-linejoin="round"/> <path d="M1.6 27C3.4 22.4 5.8 19.7 9.4 18.9l6.8-1.5c1.6-.35 3.1-1.4 4.3-2.8.9-1 2.5-.2 1.9 1.1-1.3 2.9-3.8 5.6-6.9 6.6l-4.4 1.2c-1.7.45-2.9 1.9-3.6 3.5z" fill="#FFFFFF"/> <path d="M10.6 20.6l5.2-1.1" stroke="#FFB48A" stroke-width=".7" stroke-linecap="round"/> </g></svg>손안의도구</a><nav><a href="/blog/">블로그</a><a href="/"><span class="nw">전체 </span>도구</a><a href="/my/" aria-current="page">MY</a></nav></div></header>
@@ -471,7 +472,7 @@ body[data-myf="day"] .bento:not([data-blk="age"]):not([data-blk="cal"]){display:
     </div>
     <div class="mh-r">
       <b><i></i><span id="todayLine">오늘</span></b>
-      <span>로그인 없이 이 기기에 저장돼요</span>
+      <span>로그인하면 별·달력이 계정에도 저장돼요</span>
     </div>
   </div>
 
@@ -659,10 +660,10 @@ body[data-myf="day"] .bento:not([data-blk="age"]):not([data-blk="cal"]){display:
 
   <div class="mybar">
     <button type="button" class="cta ghost" id="bkOpen">💾 내 데이터 백업 · 복원</button>
-    <em>서버 없이 이 기기에만</em>
+    <em>로그인 없이도 이 기기에 저장</em>
   </div>
 
-  <p class="note" id="note"><b>이 기기에만</b> · 별·생일·D-Day·메모·계산 결과는 이 브라우저에만 저장되고 서버로 보내지 않아요. <a href="/privacy/">개인정보처리방침</a></p>
+  <p class="note" id="note"><b>저장 위치</b> · 별과 D-Day·달력 일정은 이 브라우저에 저장되고, 로그인하면 계정에도 저장돼 다른 기기에서 같이 보여요. 생일·계산 결과·빠른 메모는 이 기기에만 남아요. <a href="/privacy/">개인정보처리방침</a></p>
 </main>
 
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
@@ -700,7 +701,7 @@ body[data-myf="day"] .bento:not([data-blk="age"]):not([data-blk="cal"]){display:
     <div class="handle"></div>
     <div class="shead"><b>내 데이터 백업 · 복원</b><button class="sclose" id="bksheetClose" type="button" aria-label="닫기">×</button></div>
     <div class="dbody" id="bkBody">
-      <p class="bkh">서버 없이 이 기기에만 저장된 별·생일·D-Day·결과·메모를 한 번에 옮겨요.</p>
+      <p class="bkh">이 기기에 저장된 별·생일·달력 일정·결과·메모를 한 번에 옮겨요.</p>
       <p class="bklabel">① 지금 데이터 복사하기</p>
       <div class="bkout" id="bkOut">{}</div>
       <div class="bkrow">
@@ -720,6 +721,8 @@ body[data-myf="day"] .bento:not([data-blk="age"]):not([data-blk="cal"]){display:
 
 <div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="toastBtn" type="button" hidden></button></div>
 
+<script src="/assets/firebase-config.js?v=6"></script>
+<script src="/assets/favorites.js?v=31"></script>
 <!-- my:data:start -->
 <script>var DATA={"cats":[{"id":"work","name":"급여·근로","c1":"#FF8A3D","c2":"#FF4A12"},{"id":"tax","name":"세금·금융","c1":"#F7B32B","c2":"#E08600"},{"id":"date","name":"날짜·시간","c1":"#5E9BFF","c2":"#2F66F0"},{"id":"life","name":"생활 계산","c1":"#FF7A8A","c2":"#E5485E"},{"id":"doc","name":"글·문서","c1":"#9B8AFB","c2":"#6A4FE8"},{"id":"party","name":"모임·뽑기","c1":"#3DCB8C","c2":"#12985B"},{"id":"game","name":"게임·놀이","c1":"#2CC5C5","c2":"#0E9494"}],"tools":[{"path":"/wage/","name":"알바 급여 계산기","desc":"주휴수당 포함 주급·월급","cat":"work","icon":"₩"},{"path":"/salary/","name":"연봉 실수령액 계산기","desc":"4대보험·소득세 빼고 월 실수령액","cat":"work","icon":"연"},{"path":"/freelance-tax/","name":"3.3% 계산기","desc":"프리랜서 세금 떼고 실수령액","cat":"work","icon":"3.3","iconStyle":"font-size:13px;letter-spacing:-.04em"},{"path":"/severance/","name":"퇴직금 계산기","desc":"평균임금·퇴직소득세까지 한 번에","cat":"work","icon":"퇴"},{"path":"/leave/","name":"연차 계산기","desc":"입사일로 연차 일수·미사용 수당","cat":"work","icon":"휴"},{"path":"/worktime/","name":"근무시간 계산기","desc":"출퇴근 시각으로 근로시간·월 환산","cat":"work","icon":"시"},{"path":"/year-end-tax/","name":"연말정산 계산기","desc":"환급액·추가 납부액 미리 계산","cat":"tax","icon":"정"},{"path":"/vat/","name":"부가세 계산기","desc":"공급가액·부가세 10%·합계 한 번에","cat":"tax","icon":"부"},{"path":"/loan/","name":"대출 이자 계산기","desc":"월 상환액·총 이자, 상환 방식 비교","cat":"tax","icon":"대"},{"path":"/savings/","name":"적금·예금 이자 계산기","desc":"세후 이자와 만기 수령액","cat":"tax","icon":"적"},{"path":"/rent-convert/","name":"전월세 전환 계산기","desc":"전세↔월세 전환, 법정 상한 확인","cat":"tax","icon":"전"},{"path":"/date/","name":"날짜 계산기","desc":"D-day, 100일 기념일, 며칠 뒤 요일","cat":"date","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"5.5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M4 10.5h18M9 3.5v4M17 3.5v4\"/><path d=\"M9.5 15.5l2.2 2.2 4.3-4.4\"/></svg>"},{"path":"/calendar/","name":"일정 달력","desc":"색·시간·기간 일정, 음력 반복까지","cat":"date","icon":"달"},{"path":"/age/","name":"만 나이 계산기","desc":"생년월일로 만·연·세는 나이","cat":"date","icon":"만"},{"path":"/holiday/","name":"연휴 계산기","desc":"연차 붙여 쓰기·공휴일 달력","cat":"date","icon":"공"},{"path":"/military/","name":"전역일 계산기","desc":"전역 D-day·복무율·진급일","cat":"date","icon":"군"},{"path":"/dutch/","name":"더치페이 계산기","desc":"N빵 정산, 송금 메시지까지","cat":"life","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"><circle cx=\"8\" cy=\"8\" r=\"3.2\"/><circle cx=\"18\" cy=\"8\" r=\"3.2\"/><path d=\"M3 21c0-3 2.2-5 5-5s5 2 5 5M13 21c0-3 2.2-5 5-5s5 2 5 5\"/></svg>"},{"path":"/percent/","name":"퍼센트 계산기","desc":"할인가, 증감률, 비율, 원래 가격","cat":"life","icon":"%"},{"path":"/pyeong/","name":"평수 계산기","desc":"㎡ ↔ 평, 아파트 평형까지","cat":"life","icon":"평"},{"path":"/bmi/","name":"BMI 계산기","desc":"비만도·적정 체중·표준 체중","cat":"life","icon":"체"},{"path":"/gpa/","name":"학점 계산기","desc":"평점·누적 학점·4.3/4.5 환산","cat":"life","icon":"학"},{"path":"/charcount/","name":"글자수 세기","desc":"공백 포함·제외, 바이트, 남은 글자","cat":"doc","icon":"가"},{"path":"/receipt/","name":"간이영수증 작성기","desc":"한글 금액 자동, 이미지·PDF 저장","cat":"doc","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h14v20l-3.5-2-3.5 2-3.5-2L6 23z\"/><path d=\"M10 9h6M10 13h6\"/></svg>"},{"path":"/party/team/","name":"팀 나누기","desc":"이름만 적으면 공평하게 랜덤","cat":"party","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"><circle cx=\"7\" cy=\"8\" r=\"2.6\"/><circle cx=\"19\" cy=\"8\" r=\"2.6\"/><path d=\"M2.5 19c0-2.6 2-4.4 4.5-4.4s4.5 1.8 4.5 4.4M14.5 19c0-2.6 2-4.4 4.5-4.4s4.5 1.8 4.5 4.4\"/><path d=\"M13 4v18\" stroke-dasharray=\"2 3\"/></svg>"},{"path":"/party/roulette/","name":"룰렛 돌리기","desc":"점심 메뉴부터 커피 내기까지","cat":"party","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\"><circle cx=\"13\" cy=\"14\" r=\"9\"/><path d=\"M13 5v18M4 14h18M6.6 7.6l12.8 12.8M19.4 7.6L6.6 20.4\" stroke-width=\"1.4\"/><path d=\"M10.5 1.8h5L13 5z\" fill=\"#fff\" stroke=\"none\"/></svg>"},{"path":"/party/ladder/","name":"사다리타기","desc":"이름을 누르면 길이 그려져요","cat":"party","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 3v20M13 3v20M20 3v20M6 8h7M13 13h7M6 18h7\"/></svg>"},{"path":"/party/manito/","name":"마니또 뽑기","desc":"자기 이름 안 걸리게 몰래 확인","cat":"party","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"10\" width=\"19\" height=\"5\" rx=\"1.5\"/><path d=\"M5 15v7.5h16V15M13 10v12.5M13 10c-1.6-4.4-6.6-4.2-6.6-1.6 0 1.8 3 1.7 6.6 1.6zM13 10c1.6-4.4 6.6-4.2 6.6-1.6 0 1.8-3 1.7-6.6 1.6z\"/></svg>"},{"path":"/party/lots/","name":"제비뽑기","desc":"한 장씩 뒤집는 두근두근 추첨","cat":"party","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"6\" width=\"10\" height=\"14\" rx=\"2\" transform=\"rotate(-10 8 13)\"/><rect x=\"12\" y=\"5\" width=\"10\" height=\"14\" rx=\"2\" transform=\"rotate(8 17 12)\"/></svg>"},{"path":"/random/","name":"랜덤 숫자 뽑기","desc":"번호 뽑기와 당첨자 추첨","cat":"party","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"18\" height=\"18\" rx=\"4\"/><circle cx=\"9.5\" cy=\"9.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"13\" cy=\"13\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/></svg>"},{"path":"/traditional/yut/","name":"온라인 윷놀이","desc":"윷판, 십이지 말, 2~4팀 대결","cat":"game","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 28 28\" fill=\"#fff\"><rect x=\"3\" y=\"4\" width=\"4\" height=\"20\" rx=\"2\"/><rect x=\"9.3\" y=\"4\" width=\"4\" height=\"20\" rx=\"2\" opacity=\".75\"/><rect x=\"15.6\" y=\"4\" width=\"4\" height=\"20\" rx=\"2\"/><rect x=\"21.9\" y=\"4\" width=\"4\" height=\"20\" rx=\"2\" opacity=\".75\"/></svg>"}],"quickOrder":["/party/team/","/wage/","/dutch/","/salary/","/freelance-tax/","/date/","/party/roulette/","/pyeong/"]};</script>
 <!-- my:data:end -->
@@ -736,7 +739,7 @@ var BIRTH_COL='#FF5A1F';
 /* 저장 키
  *  - 즐겨찾기(별)는 사이트 공통 키를 그대로 씁니다. 홈·도구 페이지의 별과 같은 목록이어야 해서요.
  *  - 나머지는 MY 화면에서만 쓰는 값이라 sd_my_* 로 둡니다. 모두 이 브라우저에만 저장돼요. */
-var K={fav:'sonandogu-favs-v1',birth:'sd_my_birth',ddays:'sd_my_ddays',recent:'sd_my_recent',results:'sd_my_results',memos:'sd_my_memos'};
+var K={fav:'sonandogu-favs-v1',cal:'sonandogu-memos-v1',birth:'sd_my_birth',ddays:'sd_my_ddays',recent:'sd_my_recent',results:'sd_my_results',memos:'sd_my_memos'};
 var MAXF=30, MAXD=60, MAXR=30, MAXM=30, MAXMEMO=200;
 var STAR='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4l2.65 5.4 5.95.86-4.3 4.2 1.01 5.93L12 16.98l-5.31 2.81 1.01-5.93-4.3-4.2 5.95-.86z"/></svg>';
 var STAR_SM=STAR.replace('width="20" height="20"','width="18" height="18"');
@@ -845,13 +848,41 @@ function cleanRecent(x){
 function loadState(){
   favs=cleanFavs(parseJSON(lsGet(K.fav)));
   var b=lsGet(K.birth); birth=(typeof b==='string'&&isISO(b))?b:'';
-  ddays=cleanDdays(parseJSON(lsGet(K.ddays)));
+  ddays=loadDdays();
   recent=cleanRecent(parseJSON(lsGet(K.recent)));
   results=cleanResults(parseJSON(lsGet(K.results)));
   memos=cleanMemos(parseJSON(lsGet(K.memos)));
 }
 function saveFavs(){ lsSet(K.fav,JSON.stringify(favs)); }
-function saveDdays(){ lsSet(K.ddays,JSON.stringify(ddays)); }
+/* D-Day·메모는 사이트 공용 달력(sonandogu-memos-v1)에 저장해요.
+ * 달력 도구와 '손안의 서랍'이 같은 일정을 보고, 로그인하면 계정에도 맞춰져요. */
+function CAL(){ return window.SonCal&&window.SonCal.save?window.SonCal:null; }
+function fromEv(x){ var o={id:x.id,name:x.t,date:x.s,c:Math.max(0,Math.min(PAL.length-1,x.c|0)),_x:x}; if(x.m) o.memo=x.m; return o; }
+function loadDdays(){
+  var C=CAL(); if(!C) return cleanDdays(parseJSON(lsGet(K.ddays)));
+  /* 예전에 MY에만 담아 둔 D-Day는 한 번 공용 달력으로 옮겨요 */
+  var old=cleanDdays(parseJSON(lsGet(K.ddays)));
+  if(old.length){ var left=old.filter(function(d){ var r=C.save({t:d.name,s:d.date,e:d.date,c:d.c,m:d.memo||''}); return !r.ok; }); if(left.length) lsSet(K.ddays,JSON.stringify(left)); else{ try{ localStorage.removeItem(K.ddays); }catch(e){} } }
+  return C.events().map(fromEv);
+}
+function saveDdays(){
+  var C=CAL(); if(!C){ lsSet(K.ddays,JSON.stringify(ddays)); return true; }
+  var keep={}, err='', have={};
+  C.events().forEach(function(x){ have[x.id]=1; });
+  ddays.forEach(function(d){
+    var x=d._x||{k:'e'}; keep[x.id||'']=1;
+    if(d._x&&have[x.id]&&x.t===d.name&&x.s===d.date&&(x.c|0)===d.c&&(x.m||'')===(d.memo||'')) return;
+    var n=Object.assign({},x,{t:d.name,s:d.date,c:d.c,m:d.memo||''});
+    if(!d._x||x.s!==d.date){ n.e=d.date; if(d._x&&!x.r&&x.e>x.s){ n.e=addDaysISO(d.date,diffDays(x.s,x.e)); } }
+    if(!d._x) delete n.id;
+    var r=C.save(n); if(!r.ok) err=r.msg; else if(r.ev) keep[r.ev.id]=1;
+  });
+  C.events().forEach(function(x){ if(!keep[x.id]) C.remove(x.id); });
+  ddays=C.events().map(fromEv);
+  if(err){ toast(err); return false; }
+  return true;
+}
+function addDaysISO(ds,n){ var p=parseDay(ds), d=new Date(p.y,p.m-1,p.d+n); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
 function saveBirth(){ lsSet(K.birth,birth||''); }
 function saveResults(){ lsSet(K.results,JSON.stringify(results)); }
 function saveMemos(){ lsSet(K.memos,JSON.stringify(memos)); }
@@ -1090,7 +1121,9 @@ function eventsOn(ds){
     var b=parseDay(birth), p=parseDay(ds);
     if(b.m===p.m&&b.d===p.d) out.push({kind:'birth',name:'내 생일'});
   }
-  ddays.forEach(function(x){
+  var C=CAL();
+  if(C) C.on(ds).forEach(function(x){ var d=fromEv(x); out.push({kind:'dday',id:d.id,name:d.name,c:d.c,memo:d.memo||''}); });
+  else ddays.forEach(function(x){
     if(x.date===ds) out.push({kind:'dday',id:x.id,name:x.name,c:x.c,memo:x.memo||''});
   });
   return out;
@@ -1600,7 +1633,7 @@ function jumpTo(k,day){
 
 /* ---------- 백업 · 복원 ---------- */
 var bkOpen=false, bkConfirm=false;
-var BKN=['fav','birth','ddays','recent','results','memos'];
+var BKN=['fav','birth','cal','recent','results','memos'];
 var KV={}; BKN.forEach(function(n){ KV[K[n]]=1; });
 function backupKeys(){
   var keys={};
@@ -1616,7 +1649,7 @@ function openBackup(){
   $('bkIn').value=''; $('bkRestore').textContent='복원';
   $('bkOut').textContent=backupJSON();
   var n=0; BKN.forEach(function(x){ if(lsGet(K[x])!==null) n++; });
-  $('bkStat').textContent='저장된 값 '+n+'개 · 서버로는 안 나가요';
+  $('bkStat').textContent='저장된 값 '+n+'개 · 복사해서 다른 기기에 붙여 넣어요';
   $('bksheet').hidden=false; bkOpen=true;
   hideToast();
   document.body.style.overflow='hidden';
@@ -1665,10 +1698,11 @@ $('bkRestore').addEventListener('click',function(){
   }
   var prev=backupKeys();
   var done=applyBackup(src);
+  if(CAL()&&CAL().reload) CAL().reload();
   loadState(); renderAll();
   closeBackup();
   toast('백업을 복원했어요 · '+done.set+'개 값','되돌리기',function(){
-    applyBackup(prev); loadState(); renderAll(); toast('복원 전으로 되돌렸어요');
+    applyBackup(prev); if(CAL()&&CAL().reload) CAL().reload(); loadState(); renderAll(); toast('복원 전으로 되돌렸어요');
   });
 });
 
@@ -1692,10 +1726,13 @@ buildSwatches();
   $('todayLine').textContent=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')';
 })();
 renderFav(); renderStats(); renderResults(); renderMemos(); renderAge(); renderCal(); renderDl(); syncStars();
+/* 달력 도구·서랍에서 일정을 바꾸거나, 로그인해서 계정 일정이 들어오면 바로 다시 그려요 */
+if(CAL()&&CAL().sub) CAL().sub(function(){ var keepSel=sel; ddays=loadDdays(); renderDl(); renderStats(); renderAlerts(); sel=keepSel; renderCal(); });
+if(window.SonFav&&SonFav.onChange) SonFav.onChange(function(){ loadState(); renderFav(); renderStats(); syncStars(); });
 /* 다른 탭에서 별·메모를 바꾸면 여기도 따라 바뀌어요 */
 addEventListener('storage',function(e){
   if(!e.key) return;
-  if(e.key!==K.fav&&e.key.indexOf('sd_my_')!==0) return;
+  if(e.key!==K.fav&&e.key!==K.cal&&e.key.indexOf('sd_my_')!==0) return;
   var keepSel=sel;
   loadState(); renderAll(); sel=keepSel; renderCal();
 });
