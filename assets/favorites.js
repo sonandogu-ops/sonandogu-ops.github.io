@@ -609,13 +609,16 @@ function ageCalc(bs,ts){
   return {man:man,yn:ty-by,left:nb-t,alive:t-b+1,next:man+1};
 }
 window.__ageCalc=ageCalc;
+/* 생년월일은 MY 화면과 같은 키를 쓴다. 같은 탭에서 바꾸면 서로 알려 준다 */
+function birthChanged(){ try{ window.dispatchEvent(new CustomEvent('sonandogu-birth-updated',{detail:{from:'drawer'}})); }catch(e){} }
+window.addEventListener('sonandogu-birth-updated',function(e){ if(e.detail&&e.detail.from==='drawer') return; if(sb.isConnected) drawSidebar(); });
 function drawAge(){
   var w=el('div','sbage'), bs=ls(AGEK), T=todayIso(), r=ageCalc(bs,T);
   if(!r||ageEdit){
     var f=el('div','agef'); f.appendChild(el('b',null,'내 나이 보기'));
     var row=el('div','ager'), inp=el('input'); inp.type='date'; inp.max=T; inp.min='1900-01-01'; inp.value=bs||''; inp.setAttribute('aria-label','생년월일');
     var sv=el('button','sv','저장'); sv.type='button';
-    sv.onclick=function(){ if(!ageCalc(inp.value,T)){ note('생년월일을 다시 골라 주세요'); inp.focus(); return; } ls(AGEK,inp.value); ageEdit=false; drawSidebar(); note('생년월일을 이 기기에 저장했어요'); };
+    sv.onclick=function(){ if(!ageCalc(inp.value,T)){ note('생년월일을 다시 골라 주세요'); inp.focus(); return; } ls(AGEK,inp.value); ageEdit=false; drawSidebar(); birthChanged(); note('생년월일을 이 기기에 저장했어요'); };
     row.appendChild(inp); row.appendChild(sv);
     if(r){ var cc=el('button','cc','취소'); cc.type='button'; cc.onclick=function(){ ageEdit=false; drawSidebar(); }; row.appendChild(cc); }
     f.appendChild(row); f.appendChild(el('p','agen','생년월일을 넣으면 만 나이와 생일까지 남은 날이 늘 보여요. 이 기기에만 저장돼요.'));
@@ -632,7 +635,7 @@ function drawAge(){
   sub.appendChild(el('span',null,r.alive.toLocaleString('ko-KR')+'일째'));
   top.appendChild(sub);
   var ed=el('button','agee','✎'); ed.type='button'; ed.setAttribute('aria-label','생년월일 고치기'); ed.onclick=function(){ ageEdit=true; drawSidebar(); };
-  var dl=el('button','aged','×'); dl.type='button'; dl.setAttribute('aria-label','생년월일 지우기'); dl.onclick=function(){ ls(AGEK,null); ls(AGEH,null); ageEdit=false; drawSidebar(); note('생년월일을 지웠어요'); };
+  var dl=el('button','aged','×'); dl.type='button'; dl.setAttribute('aria-label','생년월일 지우기'); dl.onclick=function(){ ls(AGEK,null); ls(AGEH,null); ageEdit=false; drawSidebar(); birthChanged(); note('생년월일을 지웠어요'); };
   var bt=el('div','agebt'); bt.appendChild(ed); bt.appendChild(eye); bt.appendChild(dl); top.appendChild(bt); w.appendChild(top);
   return w;
 }
