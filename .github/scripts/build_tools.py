@@ -140,6 +140,15 @@ def build_board(d, cats):
     return "\n".join(out)
 
 
+INTRO = """  <section class="aintro">
+    <h2>손안의도구는 이런 곳이에요</h2>
+    <p>월급날 실수령액이 궁금할 때, 회식비를 나눠야 할 때, 모임에서 팀을 갈라야 할 때처럼 잠깐 필요한 계산을 바로 끝낼 수 있게 만든 도구 모음이에요. 가입도 설치도 없이 페이지를 열면 바로 쓸 수 있어요.</p>
+    <p>급여·세금 계산기는 최저임금, 4대보험 요율, 간이세액표처럼 공식 기준이 바뀔 때마다 확인해서 고치고, 각 페이지에 언제 기준인지 적어 두었어요. 도구에 넣은 숫자와 내용은 이 기기의 브라우저 안에서만 계산하고 서버로 보내지 않아요.</p>
+    <p>자주 쓰는 도구는 도구 페이지 제목 옆 별을 눌러 즐겨찾기에 담아 두세요. 메뉴의 손안의 서랍과 MY에서 바로 열 수 있어요. 필요한 도구가 없거나 계산이 이상하면 <a href="/contact/">문의하기</a>로 알려 주세요.</p>
+  </section>
+"""
+
+
 def build_all(d, cats):
     s = rd("about/index.html")
     url = SITE + "/tools/"
@@ -174,6 +183,11 @@ def build_all(d, cats):
 .acat ul{list-style:none; margin:0; padding:0}
 .acat li a{display:inline-block; padding:5px 0; font-size:15px; font-weight:600; color:var(--ink); text-decoration:none; line-height:1.5}
 .acat li a:hover{color:var(--orange)}
+.aintro{margin:14px 0 8px; padding:22px 24px; border:1px solid var(--line); border-radius:22px; background:var(--surface)}
+.aintro h2{font-size:18px; font-weight:800; letter-spacing:-.03em; margin:0 0 10px}
+.aintro p{margin:0 0 10px; color:var(--muted); line-height:1.75}
+.aintro p:last-child{margin:0}
+.aintro a{color:var(--orange); font-weight:700; text-decoration:none}
 .acat .nb{display:inline-block; margin-left:6px; padding:0 6px 1px; font-size:10.5px; font-weight:900; color:#fff; background:var(--orange); border-radius:999px; vertical-align:2px}
 @media (pointer:coarse){ .acat li a{padding:9px 0} }
 </style>"""
@@ -189,7 +203,7 @@ def build_all(d, cats):
         cols.append(f'    <section class="acat" id="{c["id"]}"><h2><i style="background:{c["c2"]}"></i>{esc(c["name"])} <small>{len(ts)}</small></h2><ul>{lis}</ul></section>')
     body = (f'<div class="container"><main class="alltools">\n  <div class="crumb"><a href="/">전체 도구</a> / 모든 도구</div>\n'
             f'  <h1>모든 도구</h1>\n  <p class="lead">분류 {len(cols)}개, 도구 {n}개. 이름을 누르면 바로 열려요.</p>\n'
-            f'  <div class="acols">\n' + "\n".join(cols) + "\n  </div>\n</main></div>")
+            f'  <div class="acols">\n' + "\n".join(cols) + "\n  </div>\n" + INTRO + "</main></div>")
     i = s.index('<div class="container"><main class="doc">'); j = s.index("</main></div>", i) + len("</main></div>")
     s = s[:i] + body + s[j:]
     # NEW는 30일 지나면 숨김
