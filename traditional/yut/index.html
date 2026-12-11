@@ -223,6 +223,19 @@ footer b{color:var(--ink); font-weight:800; letter-spacing:-.03em}
   .who .av{width:42px;height:42px;font-size:24px}
   .who .nm{font-size:19px}
   .rname{font-size:24px; min-height:32px}
+  /* 휴대폰: 윷판과 던지기 버튼을 한 화면에 */
+  #gameView{scroll-margin-top:104px}
+  .game{gap:10px}
+  .boardwrap{padding:6px; border-radius:22px}
+  .board{max-width:max(230px, min(600px, calc(100svh - 360px)))}
+  .turnbox{display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:10px; padding:12px 14px}
+  .turnbox>*:not(.who):not(.sticks){grid-column:1/-1}
+  .turnbox .sticks{height:64px; margin:0; gap:8px}
+  .turnbox .stick{width:15px; height:56px}
+  .rname{font-size:22px; min-height:28px; margin-top:4px}
+  .rname.dim{font-size:14px; padding-top:4px}
+  .throw{margin-top:6px; padding:13px; font-size:16px}
+  .res{margin-top:8px; min-height:30px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
 footer .fl{display:flex; gap:16px}
@@ -455,7 +468,7 @@ document.querySelectorAll('#sPieces button').forEach(b=>b.onclick=()=>{setup.pie
 $('sBack').onclick=()=>{setup.backdo=!setup.backdo;paintSetup();};
 $('startBtn').onclick=()=>newGame(setup);
 $('resumeBtn').onclick=()=>{const sv=load(); if(sv){S=sv; undo=[]; buildTokens(); showGame(); render();}};
-function showGame(){$('setupView').hidden=true;$('gameView').hidden=false;$('over').hidden=true;}
+function showGame(){$('setupView').hidden=true;$('gameView').hidden=false;$('over').hidden=true; requestAnimationFrame(()=>{ const g=$('gameView'); if(g.getBoundingClientRect().top<90||g.getBoundingClientRect().top>innerHeight*.4) g.scrollIntoView({block:'start'}); });}
 function showSetup(){$('gameView').hidden=true;$('setupView').hidden=false;$('over').hidden=true;paintSetup();}
 
 /* ---------- tokens ---------- */
