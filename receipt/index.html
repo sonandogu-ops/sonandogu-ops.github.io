@@ -30,12 +30,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"간이영수증은 얼마까지 비용 처리가 되나요?","acceptedAnswer":{"@type":"Answer","text":"사업자의 일반 경비는 건당 3만 원(부가세 포함) 이하라면 간이영수증으로 증빙할 수 있습니다. 3만 원을 넘으면 세금계산서, 신용카드 매출전표, 현금영수증 같은 적격증빙이 원칙이며, 간이영수증만 있으면 거래 사실이 입증되더라도 금액의 2%가 증빙불비가산세로 붙을 수 있습니다."}},
-{"@type":"Question","name":"간이영수증은 누가 작성하나요?","acceptedAnswer":{"@type":"Answer","text":"물건이나 서비스를 판 공급자가 직접 작성해 구매자에게 줍니다. 구매자가 공급자 대신 작성하거나 실제와 다른 내용을 적으면 허위 증빙이 되어 처벌받을 수 있습니다."}},
-{"@type":"Question","name":"금액 앞에 일금, 뒤에 원정을 붙이는 이유는 뭔가요?","acceptedAnswer":{"@type":"Answer","text":"숫자를 덧붙여 금액을 고치는 위조를 막기 위해서입니다. 한글로 일금 일십이만원정처럼 적으면 앞뒤로 글자를 끼워 넣기 어렵습니다."}}
-]}
-</script>
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"간이영수증은 얼마까지 비용 처리가 되나요?","acceptedAnswer":{"@type":"Answer","text":"사업자의 일반 경비는 건당 3만 원(부가세 포함) 이하라면 간이영수증으로 증빙할 수 있습니다. 3만 원을 넘으면 세금계산서, 신용카드 매출전표, 현금영수증 같은 적격증빙이 원칙이며, 간이영수증만 있으면 거래 사실이 입증되더라도 금액의 2%가 증빙불비가산세로 붙을 수 있습니다."}},{"@type":"Question","name":"간이영수증은 누가 작성하나요?","acceptedAnswer":{"@type":"Answer","text":"물건이나 서비스를 판 공급자가 직접 작성해 구매자에게 줍니다. 구매자가 공급자 대신 작성하거나 실제와 다른 내용을 적으면 허위 증빙이 되어 처벌받을 수 있습니다."}},{"@type":"Question","name":"금액 앞에 일금, 뒤에 원정을 붙이는 이유는 뭔가요?","acceptedAnswer":{"@type":"Answer","text":"숫자를 덧붙여 금액을 고치는 위조를 막기 위해서입니다. 한글로 일금 일십이만원정처럼 적으면 앞뒤로 글자를 끼워 넣기 어렵습니다."}},{"@type":"Question","name":"남의 도장을 넣거나 없는 거래로 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"안 됩니다. 영수증은 실제로 물건이나 서비스를 판 공급자가 사실대로 작성해야 합니다. 거래가 없었는데 영수증을 만들거나, 허락 없이 남의 도장을 넣으면 사문서위조나 사기로 처벌받을 수 있고, 회사 경비로 처리했다면 세금 문제도 생깁니다. 도장 이미지는 본인(공급자) 도장만 넣어 주세요."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "간이영수증 작성기", "item": "https://sonandogu.com/receipt/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "간이영수증 작성기", "url": "https://sonandogu.com/receipt/", "description": "빈칸만 채우면 간이영수증이 완성됩니다. 금액 한글 자동 변환, 합계 자동 계산, 도장 이미지 넣기, 이미지 저장과 인쇄까지 무료로.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript", "inLanguage": "ko", "isAccessibleForFree": true, "image": "https://sonandogu.com/assets/og-receipt.jpg?v=20261116", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "손안의도구", "url": "https://sonandogu.com/"}}</script>
 <style>:root{
@@ -136,6 +131,7 @@ th.vert{width:26px; line-height:1.5}
 .pfoot{margin-top:10px; font-size:10.5px; text-align:center; color:#B4232F; opacity:.8}
 
 .acts{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px}
+.warn{margin:10px 0 0; padding:10px 12px; border-radius:12px; background:rgba(229,72,94,.08); color:var(--ink); font-size:13px; line-height:1.5}
 .acts button{font:inherit; font-size:15px; font-weight:800; border-radius:16px; padding:14px; cursor:pointer; border:none}
 .save{color:#141518; background:linear-gradient(180deg,#FF8A3D,#FF5A1F); box-shadow:0 8px 20px -8px rgba(255,90,31,.8)}
 .print{color:var(--ink); background:var(--surface); border:1px solid var(--line)!important}
@@ -301,7 +297,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       </div>
       <div class="endo light" id="endo" data-p="wave"><img src="/assets/endo/wave.webp" width="64" height="64" alt="손안의도구 마스코트 엔도"><div class="say">품목과 금액을 넣으면 영수증이 완성돼요!</div></div>
       <div class="acts"><button class="save" id="save">이미지로 저장</button><button class="print" id="print">인쇄 · PDF</button></div>
-      <p class="note src2">2026년 11월 기준 · 근거: 법인세법·소득세법의 적격증빙 규정(건당 3만 원 초과 거래) · <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a></p>
+      <p class="warn">⚠️ 실제로 주고받은 거래에만 써 주세요. 없는 거래로 영수증을 만들거나 남의 도장을 쓰면 사문서위조 등으로 처벌받을 수 있습니다.</p>
       <p class="note src2">2026년 11월 기준 · 근거: 법인세법·소득세법의 적격증빙 규정(건당 3만 원 초과 거래) · <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a></p>
       <p class="note">입력한 내용은 이 기기 안에서만 처리되고 어디에도 저장되지 않습니다. 영수증은 실제로 물건이나 서비스를 판 공급자가 사실대로 작성해야 합니다.</p>
     </aside>
@@ -325,6 +321,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <details><summary>3만 원이 넘는 걸 여러 장으로 나눠 받아도 되나요?</summary><p>한 번의 거래를 쪼개서 3만 원 이하로 맞추는 건 인정되지 않습니다. 건당 거래 금액은 실제 거래 단위로 판단합니다.</p></details>
       <details><summary>금액 앞에 '일금', 뒤에 '원정'은 왜 붙이나요?</summary><p>숫자를 덧붙여 금액을 고치는 위조를 막기 위해서입니다. 이 작성기는 합계를 '일금 일십이만삼천원정'처럼 자동으로 바꿔 넣습니다.</p></details>
       <details><summary>영수와 청구는 뭐가 다른가요?</summary><p>영수는 돈을 이미 받았다는 뜻이고, 청구는 앞으로 받을 돈을 요청한다는 뜻입니다.</p></details>
+      <details><summary>남의 도장을 넣거나 없는 거래로 써도 되나요?</summary><p>안 됩니다. 영수증은 실제로 물건이나 서비스를 판 공급자가 사실대로 작성해야 합니다. 거래가 없었는데 영수증을 만들거나, 허락 없이 남의 도장을 넣으면 사문서위조나 사기로 처벌받을 수 있고, 회사 경비로 처리했다면 세금 문제도 생깁니다. 도장 이미지는 본인(공급자) 도장만 넣어 주세요.</p></details>
       <details><summary>도장이 꼭 있어야 하나요?</summary><p>법으로 정해진 건 아니지만, 공급자를 확인하는 의미로 날인하는 경우가 많습니다. 도장 사진을 넣으면 (인) 자리에 찍힙니다.</p></details>
     </div>
     <p class="note" style="margin-top:20px">세법 기준은 바뀔 수 있으니 중요한 판단은 세무서나 세무 전문가에게 확인하세요.</p>
