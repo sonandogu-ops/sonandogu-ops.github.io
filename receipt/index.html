@@ -79,6 +79,9 @@ footer b{color:var(--ink); font-weight:800; letter-spacing:-.03em}
 .sec h2 .n{width:22px; height:22px; border-radius:7px; background:var(--ink); color:var(--bg); font-size:12px; display:grid; place-items:center}
 .g{display:grid; grid-template-columns:1fr 1fr; gap:8px}
 .full{grid-column:1/-1}
+.remember{display:flex; align-items:flex-start; gap:10px; font-size:14px; font-weight:700; cursor:pointer; padding:4px 0}
+.remember input{width:18px; height:18px; margin:2px 0 0; accent-color:var(--orange,#FF5A1F); flex:none}
+.remember small{display:block; font-size:12.5px; font-weight:500; color:var(--muted); margin-top:2px; line-height:1.45}
 .box{background:var(--field); border-radius:16px; padding:10px 14px 8px; border:1.5px solid transparent; transition:border-color .2s, box-shadow .2s, background .2s}
 .box:focus-within{background:var(--surface); border-color:var(--orange); box-shadow:0 0 0 5px rgba(255,90,31,.13)}
 .box label{display:block; font-size:12px; font-weight:700; color:var(--muted)}
@@ -209,10 +212,10 @@ footer .fl a:hover{color:var(--ink)}
 .src2 a{color:var(--muted)}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=30">
+<link rel="stylesheet" href="/assets/favorites.css?v=31">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<script src="/assets/toolbar.js?v=4" data-anchor="save" data-copyfn="__rcText"></script>
+<script src="/assets/toolbar.js?v=5" data-anchor="save" data-copyfn="__rcText"></script>
 </head>
 <body>
 <script>
@@ -246,6 +249,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
             <span class="hint" id="stampHint">배경이 흰 도장 사진이면 자연스럽게 찍혀요</span>
             <button id="stampDel" hidden>지우기</button>
           </div>
+          <label class="full remember"><input type="checkbox" id="remember"><span>이 기기에 공급자 정보 기억하기<small>다음에 열면 사업자번호·상호·주소가 채워져 있어요. 도장 이미지는 저장하지 않아요.</small></span></label>
         </div>
       </div>
 
@@ -431,6 +435,16 @@ $('save').addEventListener('click',async()=>{
 });
 $('print').addEventListener('click',()=>window.print());
 addRow();
+/* 공급자 정보 기억하기: 켠 경우에만 이 기기에 저장해요 (도장 이미지는 저장하지 않아요) */
+(function(){
+  const SK='sonandogu-receipt-sup-v1', F=['biz','name','owner','addr','type','item'], cb=$('remember');
+  const get=()=>{try{return JSON.parse(localStorage.getItem(SK));}catch(e){return null;}};
+  const put=()=>{ if(!cb.checked) return; const o={}; F.forEach(id=>o[id]=$(id).value.slice(0,80)); try{localStorage.setItem(SK,JSON.stringify(o));}catch(e){} };
+  const saved=get();
+  if(saved&&typeof saved==='object'){ cb.checked=true; F.forEach(id=>{ if(typeof saved[id]==='string') $(id).value=saved[id]; }); render(); }
+  F.forEach(id=>$(id).addEventListener('input',put));
+  cb.addEventListener('change',()=>{ if(cb.checked){ put(); say('이 기기에 공급자 정보를 기억해 둘게요'); } else { try{localStorage.removeItem(SK);}catch(e){} say('기억해 둔 공급자 정보를 지웠어요'); } });
+})();
 </script>
 <button class="jumpres" id="jumpres" hidden aria-label="결과로 이동"><img src="/assets/endo/lookback.webp" width="30" height="30" alt=""><span id="jrText"></span><b>↓</b></button>
 <script>
@@ -445,7 +459,7 @@ addRow();
 </script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=31"></script>
+<script src="/assets/favorites.js?v=32"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=3" defer></script>
 <script>

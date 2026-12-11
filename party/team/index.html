@@ -317,9 +317,10 @@ footer .fl a:hover{color:var(--ink)}
 .fgrid+h2{margin-top:34px}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=30">
+<link rel="stylesheet" href="/assets/favorites.css?v=31">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
+<script src="/assets/toolbar.js?v=5" data-keys="sonandogu-team-v1 sonandogu-team-names-v1" data-anchor="copy"></script>
 </head>
 <body>
 <script>
@@ -473,7 +474,20 @@ function run(){
     }, idx*gap));
   }, 900);
 }
-$('go').onclick=run; $('again').onclick=run;
+$('go').onclick=()=>run(); $('again').onclick=()=>run();
+/* 공유 링크로 받은 팀 결과를 그대로 보여 주기 */
+function showFixed(x){
+  const teams=(Array.isArray(x&&x.t)?x.t:[]).filter(Array.isArray).slice(0,20).map(t=>t.filter(v=>typeof v==='string').map(v=>v.slice(0,20)).slice(0,200));
+  if(teams.length<2) return;
+  last=teams; const box=$('teams'); box.innerHTML=''; $('pool').classList.add('empty'); $('pool').innerHTML='';
+  teams.forEach((t,i)=>{const d=document.createElement('div'); d.className='tm on'; const c=COL[i%COL.length]; d.style.setProperty('--tc',c); d.style.setProperty('--tcs',hex2(c,.32));
+    d.innerHTML=`<h3><span class="em">${TEAMS[i%TEAMS.length][0]}</span><span class="tname"></span><small>${t.length}명</small></h3><div class="mem"></div>`;
+    d.querySelector('.tname').textContent=window.__tnName?window.__tnName(i):TEAMS[i%TEAMS.length][1];
+    const m=d.querySelector('.mem'); t.forEach(nm=>{const s=document.createElement('span'); s.textContent=nm; m.append(s);}); box.append(d);});
+  $('cap').textContent=`${teams.flat().length}명 → ${teams.length}팀 완성!`; $('copy').disabled=false; $('again').disabled=false;
+  endo('thumbs','팀 완성! 공평하게 나눴어요');
+}
+window.__shareX={get:()=>last?{t:last}:null,set:showFixed};
 $('copy').onclick=async()=>{ if(!last) return; const t='[팀 나누기 결과]\n'+last.map((m,i)=>`${window.__teamLabel?window.__teamLabel(i):TEAMS[i%TEAMS.length][0]+' '+TEAMS[i%TEAMS.length][1]}: ${m.join(', ')}`).join('\n')+'\n\n손안의도구 팀 나누기\nhttps://sonandogu.com/party/team/';
   try{const _r=await shareOut(t); if(_r==='copied') say('복사했어요');}catch(e){say('공유하지 못했어요');} };
 paint();
@@ -692,7 +706,7 @@ paint();
 </script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=31"></script>
+<script src="/assets/favorites.js?v=32"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=3" defer></script>
 </body>
