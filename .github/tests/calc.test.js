@@ -17,14 +17,16 @@ const out=[]; const ok=(name,got,exp)=>{ const pass=JSON.stringify(got)===JSON.s
  ok('퇴직금 통상임금 하한 적용',r.o,[true,Math.floor(3e6/209*8*30*1095/365+1e-9)]);
  ok('퇴직소득세 5천만/10년',r.t1,680000); ok('퇴직소득세 1억/20년',r.t2,1120000);
  // 연봉
- await p.goto(B+'/salary/'); r=await p.evaluate(()=>{const C=window.__sal.salCalc; const x=C({monthly:3e6,nonTax:2e5,family:1,child:0,ratio:100});
+ await p.goto(B+'/salary/'); r=await p.evaluate(()=>{const Y=window.__sal.SAL_YEARS; const C=o=>window.__sal.salCalc(Object.assign({rates:Y[2026]},o)); /* 글(salary-take-home)은 2026년 요율 기준 */ const x=C({monthly:3e6,nonTax:2e5,family:1,child:0,ratio:100});
    const rows=[24e6,30e6,36e6,40e6,50e6,60e6,70e6,80e6,100e6].map(a=>C({monthly:Math.floor(a/12),nonTax:2e5,family:1,child:0,ratio:100}).net);
    const fam=[1,2,3,4].map((f,i)=>C({monthly:3e6,nonTax:2e5,family:f,child:[0,0,1,2][i],ratio:100}).incomeTax);
    const cap=C({monthly:9e6,nonTax:0,family:1}).pension;
    const d1=C({monthly:Math.floor(45e6/12),nonTax:2e5,family:1}).net-C({monthly:Math.floor(40e6/12),nonTax:2e5,family:1}).net;
    const d2=C({monthly:Math.floor(70e6/12),nonTax:2e5,family:1}).net-C({monthly:Math.floor(60e6/12),nonTax:2e5,family:1}).net;
    const nt=C({monthly:3e6,nonTax:0,family:1}).total-x.total;
-   return {x:[x.pension,x.health,x.ltc,x.employ,x.incomeTax,x.localTax,x.net],rows,fam,cap,d1,d2,nt};});
+   const y7=window.__sal.salCalc({monthly:3e6,nonTax:2e5,family:1,child:0,ratio:100,rates:Y[2027]});
+   return {x:[x.pension,x.health,x.ltc,x.employ,x.incomeTax,x.localTax,x.net],rows,fam,cap,d1,d2,nt,y7:[y7.pension,y7.health,y7.ltc,y7.employ,y7.net]};});
+ ok('2027년 요율 3,600만 항목',r.y7,[140000,100660,13990,25200,2657670]);
  ok('연봉 3,600만 항목',r.x,[133000,100660,13220,25200,56800,5680,2665440]);
  ok('연봉별 실수령 표(글)',r.rows,[1808470,2244440,2665440,2935813,3571586,4195410,4821313,5367086,6530923]);
  ok('부양가족별 소득세(글)',r.fam,[56800,39300,12680,0]);

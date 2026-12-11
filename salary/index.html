@@ -578,7 +578,7 @@ $('cMinus').onclick=()=>{ if(S.child>0){ S.child--; saveS(); ui(); run(); } };
 $('cPlus').onclick=()=>{ if(S.child<S.family-1){ S.child++; saveS(); ui(); run(); } };
 $('reset').onclick=()=>{ S=Object.assign({},DEF); Y=salDefaultYear(); SAL_RATES=SAL_YEARS[Y]; try{localStorage.removeItem(KEY);}catch(e){} ui(); run(); say('처음 값으로 되돌렸어요'); };
 $('share').onclick=async()=>{ if(!last) return; const r=last; const txt=`[연봉 실수령액] ${lbl()} → 월 실수령 약 ${fmt(r.net)}원\n4대보험 ${fmt(r.ins)}원 · 소득세+지방세 ${fmt(r.tax)}원 (${Y}년 기준 예상)\n\n손안의도구 연봉 실수령액 계산기\nhttps://sonandogu.com/salary/`; try{ const x=await shareOut(txt); if(x==='copied') say('복사했어요'); }catch(e){ say('공유하지 못했어요'); } };
-window.__sal={salCalc,salTableCell,salIncomeTax};
+window.__sal={salCalc,salTableCell,salIncomeTax,SAL_YEARS};
 ui(); run();
 </script>
 <section class="cmts" data-page="/salary/" data-kind="tool"></section>
