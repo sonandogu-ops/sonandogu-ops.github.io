@@ -354,10 +354,10 @@ footer .fl a:hover{color:var(--ink)}
 .disp .tot{margin-top:6px}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=30">
+<link rel="stylesheet" href="/assets/favorites.css?v=31">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<script src="/assets/toolbar.js?v=4" data-keys="sonandogu-salary-v1" data-anchor="share"></script>
+<script src="/assets/toolbar.js?v=5" data-keys="sonandogu-salary-v1" data-anchor="share"></script>
 </head>
 <body>
 <script>
@@ -406,6 +406,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
         <ul class="ms" id="ms" hidden></ul>
         <div class="endo" id="endo" data-p="abacus"><img src="/assets/endo/abacus.webp" width="64" height="64" alt="손안의도구 마스코트 엔도"><div class="say">연봉만 넣으면 바로 계산해 드릴게요!</div></div>
         <div class="acts2"><button id="share" data-share="결과 공유" disabled>결과 복사</button><button class="sb" id="reset">초기화</button></div>
+        <div class="nextc" id="nextc" hidden><span>이 연봉으로 이어서</span><a id="toYe" href="/year-end-tax/">연말정산 환급 →</a><a id="toSev" href="/severance/">퇴직금 →</a></div>
       </div>
     </aside>
   </div>
@@ -449,7 +450,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <details><summary>회사에서 받는 급여명세서와 왜 다른가요?</summary><p>회사마다 비과세 항목, 건강보험 정산 보험료, 국민연금 신고 소득, 원천징수 비율이 달라서 차이가 날 수 있어요. 이 계산기는 이런 사정을 단순하게 가정한 예상치예요. 신고나 협상 같은 중요한 판단에는 급여 담당자나 홈택스, 4대보험 공식 계산기로 한 번 더 확인하세요.</p></details>
       <details><summary>국민연금에 가입하지 않는 경우도 계산할 수 있나요?</summary><p>네. 만 60세 이상처럼 국민연금을 내지 않는 경우에는 "국민연금 적용 안 함" 스위치를 켜 주세요. 국민연금만 빼고 나머지 보험료와 세금을 계산해요. 소득세 계산에서도 연금보험료 공제가 빠지지는 않지만, 간이세액표 자체가 그 공제를 반영해 만든 표라서 같은 값을 써요.</p></details>
     </div>
-    <div class="rel"><b>함께 읽으면 좋은 글</b><a href="/blog/salary-take-home/">연봉 3,600만 원, 통장에는 얼마가 찍힐까 →</a><a href="/blog/changes-2027/">2027년 달라지는 것, 월급과 달력부터 →</a><a href="/blog/year-end-tax-preview/">연말정산, 12월에 챙기면 돌려받는 것 →</a><a href="/year-end-tax/">연말정산 계산기로 환급액 미리 보기 →</a></div>
+    <div class="rel"><b>함께 읽으면 좋은 글</b><a href="/insurance/">4대보험 계산기로 회사 부담분까지 보기 →</a><a href="/blog/salary-take-home/">연봉 3,600만 원, 통장에는 얼마가 찍힐까 →</a><a href="/blog/changes-2027/">2027년 달라지는 것, 월급과 달력부터 →</a><a href="/blog/year-end-tax-preview/">연말정산, 12월에 챙기면 돌려받는 것 →</a><a href="/year-end-tax/">연말정산 계산기로 환급액 미리 보기 →</a></div>
   </section>
   <div class="toast" id="toast"></div>
 <script>
@@ -566,13 +567,22 @@ $('reset').onclick=()=>{ S=Object.assign({},DEF); try{localStorage.removeItem(KE
 $('share').onclick=async()=>{ if(!last) return; const r=last; const txt=`[연봉 실수령액] ${lbl()} → 월 실수령 약 ${fmt(r.net)}원\n4대보험 ${fmt(r.ins)}원 · 소득세+지방세 ${fmt(r.tax)}원 (2026년 기준 예상)\n\n손안의도구 연봉 실수령액 계산기\nhttps://sonandogu.com/salary/`; try{ const x=await shareOut(txt); if(x==='copied') say('복사했어요'); }catch(e){ say('공유하지 못했어요'); } };
 window.__sal={salCalc,salTableCell,salIncomeTax};
 ui(); run();
+/* 이어서 계산: 지금 넣은 연봉·가족 수를 다른 계산기로 넘겨요 */
+(function(){
+  const box=$('nextc'), sh=$('share'); if(!box||!sh) return;
+  const sync=()=>{ box.hidden=sh.disabled; }; sync(); new MutationObserver(sync).observe(sh,{attributes:true,attributeFilter:['disabled']});
+  const annual=()=>{ const a=num(S.amount); return S.mode==='annual'? a : a*12; };
+  const go=(e,path,key,m)=>{ if(!window.SonShare||!SonShare.handoff) return; e.preventDefault(); location.href=SonShare.handoff(path,key,m,'연봉 계산기'); };
+  $('toYe').onclick=e=>{ const g=Math.max(0, annual()-num(S.nt)*12); go(e,'/year-end-tax/','sonandogu-yearend-v1',{amt:comma(g),fam:S.family,kids:S.child,kids8:S.child,paid:''}); };
+  $('toSev').onclick=e=>{ go(e,'/severance/','sonandogu-severance-v1',{wmode:'even',wg:comma(monthlyOf())}); };
+})();
 </script>
 <section class="cmts" data-page="/salary/" data-kind="tool"></section>
 </div>
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=31"></script>
+<script src="/assets/favorites.js?v=32"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=3" defer></script>
 </body>

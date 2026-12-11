@@ -26,6 +26,10 @@ async function fillAll(p,s){
   if(s==='/rent-convert/'){ await p.fill('#J','300000000'); await p.dispatchEvent('#J','input'); await p.fill('#D','120000000'); await p.dispatchEvent('#D','input'); await p.fill('#base','3.25'); await p.dispatchEvent('#base','input'); return; }
   if(s==='/bmi/'){ for(const [id,v] of [['#cm','172'],['#kg','68'],['#waist','80']]){ await p.fill(id,v); await p.dispatchEvent(id,'input'); } return; }
   if(s==='/gpa/'){ const rows=await p.$$('#list .crs'); const G=['A+','B+','A0','B0','C+']; for(let i=0;i<rows.length&&i<G.length;i++) await (await rows[i].$('.gd')).selectOption(G[i]); await p.fill('#pcr','45'); await p.dispatchEvent('#pcr','input'); await p.fill('#pg','3.4'); await p.dispatchEvent('#pg','input'); return; }
+  if(s==='/unemployment/'){ await p.fill('#ld','2026-12-31'); await p.dispatchEvent('#ld','change'); await p.fill('#wg','3500000'); await p.dispatchEvent('#wg','input'); return; }
+  if(s==='/party/team/'){ await p.fill('#names','철수\n영희\n민수\n지우\n서준\n하윤'); await p.dispatchEvent('#names','input'); await p.click('#go'); await p.waitForFunction(()=>!document.getElementById('copy').disabled,null,{timeout:15000}).catch(()=>{}); return; }
+  if(s==='/party/ladder/'){ await p.click('#all'); await p.waitForTimeout(600); return; }
+  if(s==='/party/roulette/'){ await p.click('#spin'); await p.waitForFunction(()=>!document.getElementById('copy').disabled,null,{timeout:15000}).catch(()=>{}); return; }
   if(s==='/wage/'){ await p.click('#minBtn'); await p.click('#qFill').catch(()=>{}); return; }
   const els=await p.$$('main input:visible, .work input:visible, .card input:visible, main textarea:visible');
   for(const el of els){ try{
@@ -81,7 +85,7 @@ const live=p=>p.evaluate(()=>[...document.querySelectorAll('[aria-live]')].map(e
     const c1=await b.newContext({viewport:{width:1280,height:900}}); await c1.grantPermissions(['clipboard-read','clipboard-write']);
     const p=await c1.newPage(); await p.goto(B+s); await p.waitForTimeout(400); await fillAll(p,s); await p.waitForTimeout(600);
     const before=await live(p);
-    await p.click('#'+anchor); await p.waitForTimeout(400);
+    try{ await p.click('#'+anchor,{timeout:5000}); }catch(e){ fail(`결과 복사 버튼을 누를 수 없음: ${s}`); await c1.close(); continue; } await p.waitForTimeout(400);
     const txt=await p.evaluate(()=>navigator.clipboard.readText()).catch(()=> '');
     const link=(txt.match(/https?:\/\/\S+#[sz]=\S+/)||[''])[0];
     if(!link){ fail(`결과 복사 글에 링크가 없음: ${s}`); await c1.close(); continue; }

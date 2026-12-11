@@ -315,9 +315,10 @@ footer .fl a:hover{color:var(--ink)}
 .fgrid+h2{margin-top:34px}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=30">
+<link rel="stylesheet" href="/assets/favorites.css?v=31">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
+<script src="/assets/toolbar.js?v=5" data-keys="sonandogu-roulette-v1" data-anchor="copy"></script>
 </head>
 <body>
 <script>
@@ -462,6 +463,8 @@ function done(k,to){
   $('spin').disabled=false; $('copy').disabled=false; $('drop').disabled=items.length<=2;
 }
 $('spin').onclick=spin; $('hub').onclick=spin;
+/* 공유 링크로 받은 결과: 같은 칸에 멈춘 룰렛을 그대로 보여 줘요 */
+window.__shareX={get:()=>lastK>=0?{k:lastK,r:Math.round(rot%360*100)/100}:null,set:x=>{ const k=x&&x.k; if(!Number.isInteger(k)||k<0||k>=items.length) return; const r=typeof x.r==='number'&&isFinite(x.r)?x.r:0; $('wheel').style.transform=`rotate(${r}deg)`; done(k,r); }};
 $('drop').onclick=()=>{ if(busy||lastK<0||items.length<=2) return; items.splice(lastK,1); lastK=-1; save(); list(); draw(); resetCard(); setTimeout(spin,250); };
 $('clearh').onclick=()=>{hist=[]; $('hist').innerHTML='';};
 $('copy').onclick=async()=>{ try{const _r=await shareOut(`[룰렛 결과] ${lastRes}\n(${items.join(', ')} 중에서)\n\n손안의도구 룰렛\nhttps://sonandogu.com/party/roulette/`); if(_r==='copied') say('복사했어요');}catch(e){say('공유하지 못했어요');} };
@@ -483,7 +486,7 @@ list(); draw();
 </script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=31"></script>
+<script src="/assets/favorites.js?v=32"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=3" defer></script>
 </body>

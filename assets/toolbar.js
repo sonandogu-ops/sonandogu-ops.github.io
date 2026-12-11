@@ -47,23 +47,45 @@ function rdec(str){
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v); return true;}catch(e){return false;}}
 function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+/* 공유 링크로 연 동안에는 링크 속 값을 메모리에만 둔다. 받는 사람이 이 기기에 저장해 둔 값은 덮어쓰지 않아요. */
+var MEM=null;
+function memOn(){
+  if(MEM) return; MEM={};
+  try{ var LS=window.localStorage, P=Storage.prototype, g=P.getItem, st=P.setItem, rm=P.removeItem, has=function(k){return Object.prototype.hasOwnProperty.call(MEM,k);};
+    P.getItem=function(k){ if(this===LS&&has(k)) return MEM[k]; return g.apply(this,arguments); };
+    P.setItem=function(k,v){ if(this===LS&&has(k)){ MEM[k]=String(v); return; } return st.apply(this,arguments); };
+    P.removeItem=function(k){ if(this===LS&&has(k)){ MEM[k]=null; return; } return rm.apply(this,arguments); };
+  }catch(e){}
+}
 
 /* 1) 공유 링크로 들어왔다면, 도구 스크립트가 읽기 전에 저장값을 넣어 둔다 */
-var pendingIds=null, opened=false;
+var pendingIds=null, pendingX=null, opened=false;
 var raw=(location.href.split('#')[1]||'');
-var m=raw.match(/^s=([A-Za-z0-9_-]{1,12000})$/), mr=raw.match(/^z=([A-Za-z0-9_-]{1,12000})$/);
+var m=raw.match(/^s=([A-Za-z0-9_-]{1,12000})$/), mr=raw.match(/^z=([A-Za-z0-9_-]{1,12000})$/), hp=raw.match(/^p=([A-Za-z0-9_-]{1,4000})$/), handed=null;
+/* 다른 계산기에서 넘겨받은 값(#p=): 이 도구의 저장값에 몇 칸만 덮어 넣어요. 도구가 읽기 전에 해 둬야 해요. */
+if(hp){
+  try{ var HP=JSON.parse(b64d(hp[1]));
+    if(HP&&KEYS.indexOf(HP.k)>=0&&HP.m&&typeof HP.m==='object'){
+      var cur=null; try{ cur=JSON.parse(lsGet(HP.k)); }catch(e){}
+      if(!cur||typeof cur!=='object'||Array.isArray(cur)) cur={};
+      Object.keys(HP.m).slice(0,20).forEach(function(f){ var v=HP.m[f]; if((typeof v==='string'&&v.length<40)||typeof v==='number'||typeof v==='boolean') cur[f]=v; });
+      lsSet(HP.k,JSON.stringify(cur)); handed=typeof HP.f==='string'?HP.f.slice(0,20):'다른 계산기';
+    } }catch(e){}
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+}
 if(mr){
   /* 짧은 링크: k는 저장키 순서대로, i는 입력칸 값 */
   try{ var R=rdec(b64d(mr[1])), K={};
     (Array.isArray(R.k)?R.k:[]).forEach(function(v,n){ if(KEYS[n]&&v!==null) K[KEYS[n]]=typeof v==='string'?v:JSON.stringify(v); });
-    m=['', b64e(JSON.stringify({k:K,i:R.i||{}}))];
+    m=['', b64e(JSON.stringify({k:K,i:R.i||{},x:R.x}))];
   }catch(e){ m=null; }
 }
 if(m||mr){
   try{
     var d=JSON.parse(b64d(m[1]));
-    if(d&&d.k&&typeof d.k==='object') Object.keys(d.k).forEach(function(k){ if(KEYS.indexOf(k)>=0&&typeof d.k[k]==='string'&&d.k[k].length<8000) lsSet(k,d.k[k]); });
+    if(d&&d.k&&typeof d.k==='object') Object.keys(d.k).forEach(function(k){ if(KEYS.indexOf(k)>=0&&typeof d.k[k]==='string'&&d.k[k].length<8000){ memOn(); if(MEM) MEM[k]=d.k[k]; else lsSet(k,d.k[k]); } });
     if(d&&d.i&&typeof d.i==='object') pendingIds=d.i;
+    if(d&&d.x!==undefined&&d.x!==null) pendingX=d.x;
     opened=true;
   }catch(e){}
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
@@ -74,8 +96,10 @@ function makeLink(){
   KEYS.forEach(function(k){ var v=lsGet(k); if(v!=null) d.k[k]=v;
     var pv=null; if(v!=null){ try{ pv=JSON.parse(v); if(pv===null||typeof pv!=='object') pv=v; }catch(e){ pv=v; } } kk.push(pv); });
   IDS.forEach(function(id){var el=document.getElementById(id); if(el&&el.value){ d.i[id]=String(el.value).slice(0,200); ii[id]=d.i[id]; hasI=true; }});
+  var X=null; try{ var xf=window.__shareX; if(xf&&typeof xf.get==='function') X=xf.get(); }catch(e){}
+  if(X!=null) d.x=X;
   var base=location.origin+location.pathname;
-  var a='#s='+b64e(JSON.stringify(d)), o={}; if(kk.length) o.k=kk; if(hasI) o.i=ii;
+  var a='#s='+b64e(JSON.stringify(d)), o={}; if(kk.length) o.k=kk; if(hasI) o.i=ii; if(X!=null) o.x=X;
   var b='#z='+b64e(renc(o));
   /* 두 방식 중 더 짧은 쪽 (한글이 많으면 #s=가 짧을 때가 있어요) */
   return base+(b.length<=a.length?b:a);
@@ -94,7 +118,7 @@ function toast(msg){
 /* 결과 복사·공유 버튼을 누른 직후의 복사/공유 글 끝에 링크를 붙인다 */
 function armLink(anchor){
   var armed=0;
-  anchor.addEventListener('click',function(){ armed=Date.now(); },true);
+  var aid=anchor.id; document.addEventListener('click',function(e){ var t=e.target; if(t&&t.closest&&(aid?t.closest('#'+aid):(t===anchor||anchor.contains(t)))) armed=Date.now(); },true);
   var add=function(t){ if(typeof t!=='string'||Date.now()-armed>4000||t.indexOf('#s=')>=0||t.indexOf('#z=')>=0) return t; armed=0; var L=makeLink();
     /* 글 안에 이 페이지 주소가 이미 있으면 그 자리를 결과 링크로 바꾸고, 없으면 끝에 붙인다 */
     var plain=[location.origin+location.pathname,'https://sonandogu.com'+location.pathname];
@@ -107,9 +131,12 @@ function init(){
   /* 공유 링크로 받은 입력칸 값 채우기 (저장값을 쓰지 않는 도구용) */
   if(pendingIds) IDS.forEach(function(id){ var el=document.getElementById(id), v=pendingIds[id];
     if(el&&typeof v==='string'){ el.value=v.slice(0,200); el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); } });
-  if(opened) setTimeout(function(){toast('공유받은 계산 결과를 열었어요. 숫자를 바꿔 다시 계산해 볼 수 있어요.');},400);
+  if(pendingX!=null){ try{ var xs=window.__shareX; if(xs&&typeof xs.set==='function') xs.set(pendingX); }catch(e){} }
+  if(handed) setTimeout(function(){toast(handed+'에서 넘겨받은 값을 넣었어요. 나머지 칸만 채우면 돼요.');},400);
+  if(opened) setTimeout(function(){toast(MEM?'공유받은 결과를 열었어요. 내가 저장해 둔 값은 그대로 있고, 새로고침하면 돌아와요.':'공유받은 계산 결과를 열었어요. 숫자를 바꿔 다시 계산해 볼 수 있어요.');},400);
 
   var anchor=D.anchor?document.getElementById(D.anchor):null;
+  if((KEYS.length||IDS.length)&&anchor) armLink(anchor);
   var host=D.place?document.querySelector(D.place):(anchor&&anchor.closest('.acts2,.acts,.dfoot,.wacts'));
   if(!host) return;
   var bar=document.createElement('div'); bar.className='tbar';
@@ -119,7 +146,6 @@ function init(){
     c.addEventListener('click',async function(){ var f=window[D.copyfn], t=typeof f==='function'?f():''; if(!t){ flash(c,'복사할 결과가 아직 없어요'); return; } flash(c,(await copyText(t))?'복사했어요':'복사하지 못했어요'); });
     bar.appendChild(c);
   }
-  if((KEYS.length||IDS.length)&&anchor) armLink(anchor);
   if(RESET.length){
     var r=btn('초기화','treset');
     r.addEventListener('click',function(){ RESET.forEach(lsDel); location.reload(); });
@@ -149,5 +175,5 @@ function peek(){
 }
 function start(){ init(); peek(); }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
-window.SonShare={link:makeLink};
+window.SonShare={link:makeLink, handoff:function(path,key,fields,from){ return path+'#p='+b64e(JSON.stringify({k:key,m:fields,f:from})); }};
 })();

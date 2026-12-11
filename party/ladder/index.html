@@ -307,10 +307,10 @@ footer .fl a:hover{color:var(--ink)}
 .fgrid+h2{margin-top:34px}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=30">
+<link rel="stylesheet" href="/assets/favorites.css?v=31">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<script src="/assets/toolbar.js?v=4" data-anchor="copy" data-reset="sonandogu-ladder-v1"></script>
+<script src="/assets/toolbar.js?v=5" data-keys="sonandogu-ladder-v1" data-anchor="copy" data-reset="sonandogu-ladder-v1"></script>
 </head>
 <body>
 <script>
@@ -515,6 +515,16 @@ $('all').onclick=showAll;
 $('copy').onclick=async()=>{ const n=L.n; const lines=[...shown].sort((a,b)=>a-b).map(i=>`${S.names[i]||(i+1)+'번'} → ${S.results[trace(L,i).end]||'꽝'}`);
   try{const _r=await shareOut('[사다리타기 결과]\n'+lines.join('\n')+'\n\n손안의도구 사다리타기\nhttps://sonandogu.com/party/ladder/'); if(_r==='copied') say('복사했어요');}catch(e){say('공유하지 못했어요');} };
 inputs(); make();
+/* 공유 링크로 받은 사다리: 같은 모양으로 다시 그리고, 보낸 사람이 연 결과까지 열어 둬요 */
+window.__shareX={get:()=>L?{g:L.grid,s:[...shown]}:null,set:x=>{
+  const n=S.n, g=x&&x.g; if(!Array.isArray(g)||g.length<1||g.length>200) return;
+  const grid=g.map(r=>Array.isArray(r)?r.filter(i=>Number.isInteger(i)&&i>=0&&i<n-1).sort((a,b)=>a-b):[]);
+  if(!grid.every(r=>r.every((p,k)=>k===0||p-r[k-1]>=2))) return;
+  L={n,R:grid.length,grid,perm:null}; shown=new Set(); running=new Set(); $('mapres').hidden=true; draw();
+  const s=Array.isArray(x.s)?x.s.filter(i=>Number.isInteger(i)&&i>=0&&i<n):[];
+  if(s.length){ s.forEach(i=>{ if(!shown.has(i)) go(i,true); }); }
+  endo('point',s.length?'공유받은 사다리 결과예요!':'친구가 보낸 사다리예요. 이름을 눌러 보세요!');
+}};
 </script>
   <section class="cmts" data-page="/party/ladder/" data-kind="tool"></section>
 </div>
@@ -532,7 +542,7 @@ inputs(); make();
 </script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=31"></script>
+<script src="/assets/favorites.js?v=32"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=3" defer></script>
 </body>

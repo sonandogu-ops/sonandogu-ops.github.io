@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;});</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="손안의도구">
+
+<link rel="canonical" href="https://sonandogu.com/unemployment/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F6F7F9">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sonandogu.com/unemployment/">
+<meta property="og:image" content="https://sonandogu.com/assets/og-unemployment.jpg?v=20261121">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="실업급여 계산기 - 하루 금액과 받는 기간">
+<meta name="twitter:card" content="summary_large_image">
+<title>실업급여 계산기 2026 - 하루 금액·받는 기간·총액 한 번에 | 손안의도구</title>
+<meta name="description" content="퇴사일, 나이, 고용보험 가입 기간, 월급만 넣으면 하루 실업급여(구직급여일액)와 받는 날수, 총 예상액을 계산해요. 2026년 상한 68,100원·하한 66,048원 기준.">
+<meta property="og:site_name" content="손안의도구">
+<meta property="og:title" content="실업급여 계산기 - 하루 금액과 받는 기간">
+<meta property="og:description" content="퇴사일과 월급으로 실업급여 하루 금액, 받는 날수, 총액까지.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "실업급여는 하루에 얼마나 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴사 전 3개월 평균임금의 60%를 받아요. 다만 2026년 퇴사자 기준으로 하루 68,100원을 넘지 않고, 하루 8시간 일한 사람은 66,048원보다 적지 않아요."}}, {"@type": "Question", "name": "며칠 동안 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴사할 때 나이와 고용보험 가입 기간에 따라 120일에서 270일 사이로 정해져요. 50세 미만이 3년 이상 5년 미만 가입했다면 180일이에요."}}, {"@type": "Question", "name": "자진 퇴사해도 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "원칙적으로는 안 돼요. 다만 임금 체불, 회사 이전으로 통근이 3시간 넘게 걸리는 경우, 질병이나 가족 간병, 직장 내 괴롭힘처럼 법에서 정한 정당한 사유가 있으면 받을 수 있어요."}}, {"@type": "Question", "name": "신청은 언제까지 해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴사 다음 날부터 12개월 안에 다 받아야 해요. 늦게 신청하면 받을 날수가 남아 있어도 12개월이 지나는 순간 끝나니, 퇴사 후 바로 신청하는 게 좋아요."}}, {"@type": "Question", "name": "처음 7일은 왜 안 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "수급자격을 인정받은 뒤 처음 7일은 대기기간이라 실업급여가 나오지 않아요. 그다음 날부터 받는 날수가 세어져요."}}, {"@type": "Question", "name": "2027년에 퇴사하면 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2027년 최저임금이 시간당 10,700원으로 올라서 하루 8시간 기준 하한액이 68,480원이 돼요. 2027년 상한액은 아직 발표 전이라 이 계산기는 2026년 상한을 넣었고, 하한액이 상한보다 크면 하한액을 받는 것으로 계산해요."}}, {"@type": "Question", "name": "실업급여에도 세금이 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "실업급여는 비과세라 소득세와 4대보험료를 떼지 않아요. 계산된 금액이 그대로 들어와요."}}, {"@type": "Question", "name": "입력한 값은 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "다음에 이어서 쓰기 편하도록 이 기기의 브라우저에만 저장돼요. 서버로는 보내지 않아요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "실업급여 계산기", "item": "https://sonandogu.com/unemployment/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "실업급여 계산기", "url": "https://sonandogu.com/unemployment/", "description": "퇴사일, 나이, 고용보험 가입 기간, 월급만 넣으면 하루 실업급여(구직급여일액)와 받는 날수, 총 예상액을 계산해요. 2026년 상한 68,100원·하한 66,048원 기준. 무료로, 가입 없이 바로 쓸 수 있어요.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript", "inLanguage": "ko", "isAccessibleForFree": true, "image": "https://sonandogu.com/assets/og-unemployment.jpg?v=20261121", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "손안의도구", "url": "https://sonandogu.com/"}}</script>
+<style>:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#141518; --muted:#6B6D73; --faint:#A3A5AA;
+  --line:rgba(20,21,24,.08); --field:#EFF1F4; --orange:#FF5A1F; --orange2:#FF8A3D;
+  --shadow:0 1px 2px rgba(20,21,24,.04), 0 18px 40px -18px rgba(20,21,24,.22);
+  --head:rgba(246,247,249,.8); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0E0F11; --surface:#17181B; --ink:#F2F2EF; --muted:#8E9097; --faint:#5E6066;
+    --line:rgba(255,255,255,.08); --field:#1F2024;
+    --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 24px 48px -20px rgba(0,0,0,.6);
+    --head:rgba(14,15,17,.72); color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
+}
+.top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
+.top .in{max-width:1040px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between}
+.brand{display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink); font-weight:800; font-size:16px; letter-spacing:-.03em}
+.brand svg{display:block}
+.top nav a{color:var(--muted); text-decoration:none; font-size:14px; font-weight:600}
+.top nav a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--orange); outline-offset:3px; border-radius:8px}
+.container{max-width:1040px; margin:0 auto; padding:0 20px}
+footer{max-width:1040px; margin:72px auto 0; padding:28px 20px 48px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--muted)}
+footer b{color:var(--ink); font-weight:800; letter-spacing:-.03em}
+footer .fl{display:flex; gap:16px}
+footer .fl a{color:var(--muted); text-decoration:none; font-weight:600}
+footer .fl a:hover{color:var(--ink)}
+
+.hero{padding:36px 0 22px}
+@media (min-width:920px){.hero{padding:64px 0 28px}}
+.hero h1{font-size:clamp(34px,7vw,56px); font-weight:800; letter-spacing:-.05em; line-height:1.08; margin:0 0 12px}
+.hero p{font-size:17px; color:var(--muted); margin:0; max-width:34em}
+.tabs{display:inline-flex; gap:4px; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:4px; margin-bottom:16px}
+.tabs button{font:inherit; font-size:15px; font-weight:700; color:var(--muted); background:none; border:none; border-radius:12px; padding:10px 18px; cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+.work{display:grid; gap:18px}
+.work>*{min-width:0}
+@media (min-width:920px){.work{grid-template-columns:1fr 420px; gap:32px; align-items:start}.res{position:sticky; top:78px}}
+[hidden]{display:none!important}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:26px; box-shadow:var(--shadow); padding:20px 18px}
+.card+.card{margin-top:14px}
+.card h2{font-size:17px; font-weight:800; letter-spacing:-.03em; margin:0 0 12px; display:flex; align-items:center; gap:8px}
+.card h2 .n{width:22px; height:22px; border-radius:7px; background:var(--ink); color:var(--bg); font-size:12px; display:grid; place-items:center}
+.card h2 small{margin-left:auto; font-size:13px; color:var(--muted); font-weight:600}
+.box{background:var(--field); border-radius:16px; padding:10px 14px 8px; border:1.5px solid transparent; transition:border-color .2s, box-shadow .2s, background .2s}
+.box:focus-within{background:var(--surface); border-color:var(--orange); box-shadow:0 0 0 5px rgba(255,90,31,.13)}
+.box label{display:block; font-size:12px; font-weight:700; color:var(--muted)}
+.box input,.box select{width:100%; min-width:0; font:inherit; font-size:17px; font-weight:700; color:var(--ink); background:none; border:none; outline:none; padding:2px 0 0}
+.box input::placeholder{color:var(--faint); opacity:.7; font-weight:500}
+.box.big input{font-size:28px; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.num input{font-variant-numeric:tabular-nums}
+.g2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.stepper{display:flex; align-items:center; justify-content:space-between; background:var(--field); border-radius:16px; padding:8px}
+.stepper button{width:46px; height:46px; border-radius:12px; border:1px solid var(--line); background:var(--surface); font:inherit; font-size:22px; font-weight:700; color:var(--ink); cursor:pointer}
+.stepper span{font-size:24px; font-weight:800; letter-spacing:-.03em}
+.lbl{font-size:12px; font-weight:700; color:var(--muted); margin:14px 0 6px 2px}
+.seg2{display:flex; gap:6px; flex-wrap:wrap}
+.seg2 button{flex:1; font:inherit; font-size:14px; font-weight:700; color:var(--muted); background:transparent; border:1px solid var(--line); border-radius:12px; padding:10px 6px; cursor:pointer; white-space:nowrap}
+.seg2 button[aria-pressed="true"]{color:var(--orange); border-color:var(--orange); background:rgba(255,90,31,.06)}
+.people{display:flex; flex-wrap:wrap; gap:8px}
+.pp{display:flex; align-items:center; gap:2px; background:var(--field); border:1.5px solid transparent; border-radius:999px; padding:4px 4px 4px 14px}
+.pp:focus-within{border-color:var(--orange); background:var(--surface)}
+.pp input{width:5.5em; font:inherit; font-size:15px; font-weight:700; color:var(--ink); background:none; border:none; outline:none}
+.pp button{width:28px; height:28px; border-radius:50%; border:none; background:none; color:var(--muted); font-size:16px; cursor:pointer}
+.pp button:hover{color:var(--orange)}
+.addp{font:inherit; font-size:14px; font-weight:700; color:var(--ink); background:none; border:1.5px dashed var(--line); border-radius:999px; padding:8px 14px; cursor:pointer}
+.item{border:1px solid var(--line); border-radius:20px; padding:12px; margin-bottom:10px}
+.item .top2{display:grid; grid-template-columns:1.2fr 1fr 36px; gap:6px}
+.item .top2 .box{padding:8px 12px 6px}
+.item .top2 .box input{font-size:16px}
+.del{font:inherit; font-size:18px; color:var(--muted); background:none; border:1px solid var(--line); border-radius:12px; cursor:pointer}
+.del:hover{color:var(--orange); border-color:var(--orange)}
+.row2{display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap}
+.row2 .k{font-size:12.5px; font-weight:700; color:var(--muted); min-width:3.6em}
+.row2 select{font:inherit; font-size:14px; font-weight:700; color:var(--ink); background:var(--field); border:1px solid var(--line); border-radius:10px; padding:7px 10px}
+.chips{display:flex; flex-wrap:wrap; gap:5px; flex:1}
+.chip{font:inherit; font-size:13.5px; font-weight:700; border-radius:999px; padding:6px 11px; cursor:pointer; border:1.5px solid var(--line); background:none; color:var(--faint)}
+.chip[aria-pressed="true"]{border-color:var(--ink); background:var(--ink); color:var(--bg)}
+.mini{font:inherit; font-size:12.5px; font-weight:700; color:var(--muted); background:none; border:none; text-decoration:underline; cursor:pointer; padding:0}
+.addi{width:100%; font:inherit; font-size:15px; font-weight:700; color:var(--ink); background:none; border:1.5px dashed var(--line); border-radius:16px; padding:12px; cursor:pointer}
+.addi:hover,.addp:hover{border-color:var(--ink)}
+
+.disp{position:relative; overflow:hidden; border-radius:28px; padding:22px 20px 18px; color:#F4F4F1;
+  background:radial-gradient(120% 140% at 100% 0%, rgba(255,106,51,.28) 0%, rgba(255,106,51,0) 45%), linear-gradient(160deg,#202126 0%,#121316 100%);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.07)}
+.disp .cap{font-size:14px; color:rgba(244,244,241,.6)}
+.disp .big{font-size:clamp(40px,10vw,52px); font-weight:800; letter-spacing:-.05em; line-height:1.1; margin:4px 0; font-variant-numeric:tabular-nums}
+.disp .big .u{font-size:.45em; color:#FF8A3D; margin-left:4px; letter-spacing:-.02em}
+.disp .sub{font-size:14px; color:rgba(244,244,241,.6); line-height:1.6}
+.disp .sub b{color:#fff}
+.tr{list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:8px}
+.tr li{display:flex; align-items:center; justify-content:space-between; gap:10px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:12px 14px}
+.tr .who{font-size:16px; font-weight:700}
+.tr .who i{font-style:normal; color:rgba(244,244,241,.45); margin:0 6px}
+.tr .amt{font-size:19px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.tr .none{justify-content:center; color:rgba(244,244,241,.55); font-size:15px}
+.tbl2{width:100%; border-collapse:collapse; margin-top:14px; font-size:13.5px; font-variant-numeric:tabular-nums}
+.tbl2 th,.tbl2 td{padding:8px 4px; border-bottom:1px solid rgba(255,255,255,.08); text-align:right}
+.tbl2 th:first-child,.tbl2 td:first-child{text-align:left}
+.tbl2 th{color:rgba(244,244,241,.5); font-weight:700; font-size:12px}
+.tbl2 .plus{color:#7CE3A8}.tbl2 .minus{color:#FF8A3D}
+.acts{display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:16px}
+.acts button{font:inherit; font-size:15px; font-weight:800; border-radius:16px; padding:14px; cursor:pointer; border:none}
+.copy{color:#141518; background:linear-gradient(180deg,#FF8A3D,#FF5A1F); box-shadow:0 8px 20px -8px rgba(255,90,31,.8)}
+.copy:disabled{opacity:.35; box-shadow:none; cursor:default}
+.reset{color:#F4F4F1; background:rgba(255,255,255,.08)!important}
+.preview{margin-top:12px; white-space:pre-wrap; font-size:12.5px; line-height:1.6; color:rgba(244,244,241,.55); background:rgba(0,0,0,.25); border-radius:14px; padding:12px; max-height:160px; overflow:auto}
+.toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px); opacity:0; background:var(--ink); color:var(--bg); font-size:14px; font-weight:700; padding:10px 18px; border-radius:999px; transition:all .25s; pointer-events:none; z-index:20}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+.guide{margin-top:88px}
+.guide h2{font-size:clamp(24px,4vw,32px); font-weight:800; letter-spacing:-.04em; margin:0 0 20px}
+.fgrid{display:grid; gap:12px}
+@media (min-width:720px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+.f{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:20px}
+.f h3{font-size:16px; font-weight:800; margin:0 0 8px; letter-spacing:-.02em}
+.f p{margin:0; font-size:14.5px; color:var(--muted)}
+.f strong{color:var(--ink)}
+.faq{margin-top:56px}
+.guide>*:not(.tip)+h2{margin-top:56px}
+.faq details{border-top:1px solid var(--line); padding:18px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer; font-weight:700; font-size:16px; list-style:none; display:flex; justify-content:space-between; gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; color:var(--muted); font-weight:500; font-size:22px; line-height:1; transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:10px 0 0; color:var(--muted)}
+
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.rel{margin-top:40px; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:18px 20px; display:flex; flex-direction:column; gap:8px}
+.rel b{font-size:13px; color:var(--orange); font-weight:800}
+.rel a{color:var(--ink); font-weight:700; text-decoration:none; font-size:16px}
+.rel a:hover{color:var(--orange)}
+
+.days{display:grid; grid-template-columns:repeat(7,1fr); gap:6px}
+.day{background:var(--field); border-radius:14px; padding:8px 4px 6px; text-align:center; border:1.5px solid transparent}
+.day:focus-within{border-color:var(--orange); background:var(--surface)}
+.day label{display:block; font-size:12px; font-weight:800; color:var(--muted)}
+.day input{width:100%; font:inherit; font-size:18px; font-weight:800; text-align:center; color:var(--ink); background:none; border:none; outline:none; padding:2px 0; font-variant-numeric:tabular-nums}
+.day input::placeholder{color:var(--faint); opacity:.6}
+.day.we label{color:var(--orange)}
+.quick{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:10px; font-size:13px; color:var(--muted)}
+.quick select{font:inherit; font-size:14px; font-weight:700; color:var(--ink); background:var(--field); border:1px solid var(--line); border-radius:10px; padding:6px 8px}
+.quick button{font:inherit; font-size:13px; font-weight:700; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:7px 12px; cursor:pointer}
+.optrow{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:14.5px; font-weight:700}
+.optrow:first-of-type{border-top:none}
+.optrow small{display:block; font-size:12.5px; color:var(--muted); font-weight:500; margin-top:2px}
+.sw{position:relative; flex:none; width:46px; height:28px; border-radius:999px; background:var(--field); border:1px solid var(--line); cursor:pointer; padding:0}
+.sw::after{content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--orange); border-color:var(--orange)}
+.sw[aria-checked="true"]::after{transform:translateX(18px)}
+.wrow{display:flex; gap:8px; align-items:stretch}
+.wrow .box{flex:1}
+.minbtn{font:inherit; font-size:13px; font-weight:700; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:0 12px; cursor:pointer; white-space:nowrap}
+.warn{margin-top:8px; font-size:13px; font-weight:700; color:#D9480F}
+.lines{margin-top:14px; display:flex; flex-direction:column; gap:2px}
+.ln{display:flex; justify-content:space-between; font-size:14px; padding:7px 0; border-bottom:1px solid rgba(255,255,255,.08); font-variant-numeric:tabular-nums}
+.ln span:first-child{color:rgba(244,244,241,.6)}
+.ln b{font-weight:800}
+.ln.sum{border-bottom:none; font-size:15px}
+.badge{display:inline-block; font-size:12.5px; font-weight:800; padding:4px 10px; border-radius:999px; margin-top:10px}
+.badge.ok{background:rgba(124,227,168,.15); color:#7CE3A8}
+.badge.no{background:rgba(255,138,61,.15); color:#FF8A3D}
+.rel{margin-top:40px; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:18px 20px; display:flex; flex-direction:column; gap:8px}
+.rel b{font-size:13px; color:var(--orange); font-weight:800}
+.rel a{color:var(--ink); font-weight:700; text-decoration:none; font-size:16px}
+.rel a:hover{color:var(--orange)}
+
+.endo{display:flex; align-items:flex-end; gap:10px; margin-top:14px}
+.endo img{flex:none; width:64px; height:64px; object-fit:contain; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.endo .say{position:relative; flex:1; background:#EFF1F4; color:#141518; font-size:14px; font-weight:700; line-height:1.45; border-radius:16px 16px 16px 4px; padding:10px 13px; margin-bottom:8px; letter-spacing:-.01em}
+.endo .say::before{content:""; position:absolute; left:-6px; bottom:8px; border:6px solid transparent; border-right-color:#EFF1F4; border-left:0}
+.endo.light .say{background:var(--field); color:var(--ink)}
+.endo.light .say::before{border-right-color:var(--field)}
+.endo.light img{filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
+.endo.pop img{animation:endoHop .5s cubic-bezier(.3,1.6,.5,1)}
+.endo.pop .say{animation:endoSay .35s ease-out}
+.endo[data-p="walk"] img,.endo[data-p="run"] img{animation:endoWalk .45s ease-in-out infinite}
+@keyframes endoHop{0%{transform:translateY(8px) scale(.9)}60%{transform:translateY(-6px)}100%{transform:none}}
+@keyframes endoSay{from{opacity:0; transform:translateX(-6px)}to{opacity:1; transform:none}}
+@keyframes endoWalk{50%{transform:translateY(-4px) rotate(-3deg)}}
+.tip{display:flex; gap:16px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:14px 18px; margin:0 0 22px; box-shadow:var(--shadow)}
+.tip img{width:80px; height:80px; object-fit:contain; flex:none}
+.tip b{display:block; font-size:13px; color:var(--orange); font-weight:800; margin-bottom:2px}
+.tip p{margin:0; font-size:15px; line-height:1.6}
+@media (prefers-reduced-motion:reduce){.endo.pop img,.endo.pop .say,.endo[data-p] img{animation:none!important}}
+
+.jumpres{position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom,0px)); transform:translate(-50%,0); z-index:30; display:flex; align-items:center; gap:10px; max-width:calc(100% - 32px); font:inherit; font-size:14.5px; font-weight:800; color:var(--bg); background:var(--ink); border:none; border-radius:999px; padding:12px 18px; box-shadow:0 12px 30px -8px rgba(0,0,0,.45); cursor:pointer; transition:opacity .25s, transform .25s}
+.jumpres[hidden]{display:flex!important; opacity:0; transform:translate(-50%,20px); pointer-events:none}
+.jumpres span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.jumpres img{flex:none; width:30px; height:30px; object-fit:contain; margin:-6px -2px -6px -6px}
+.jumpres b{flex:none; width:24px; height:24px; border-radius:50%; background:#FF5A1F; color:#fff; display:grid; place-items:center; font-size:13px}
+.res{scroll-margin-top:66px}
+@media (min-width:920px){.jumpres{display:none!important}}
+@media (max-width:639px){.hero{padding:22px 0 14px}.hero h1{font-size:30px; margin-bottom:8px}.hero p{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.jumpres{transition:none}}
+.crumb{font-size:14px; font-weight:600; color:var(--muted); margin-bottom:12px}
+.crumb a{color:var(--muted); text-decoration:none}
+.crumb a:hover{color:var(--ink)}
+.src{margin-top:12px; font-size:12px; line-height:1.6; color:rgba(244,244,241,.5)}
+.src a{color:rgba(244,244,241,.7)}
+
+.crumb{font-size:14px; font-weight:600; color:var(--muted); margin-bottom:12px}
+.crumb a{color:var(--muted); text-decoration:none}
+.crumb a:hover{color:var(--ink)}
+
+.hero{padding:36px 0 22px}
+@media (min-width:920px){.hero{padding:64px 0 28px}}
+.hero h1{font-size:clamp(34px,7vw,56px); font-weight:800; letter-spacing:-.05em; line-height:1.08; margin:0 0 12px}
+.hero p{font-size:17px; color:var(--muted); margin:0; max-width:34em}
+.box input[type=date]{font-size:20px; font-weight:800; letter-spacing:-.02em; padding:4px 0 2px; color-scheme:light dark}
+.g2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.row3{display:grid; grid-template-columns:1fr 1.1fr; gap:8px; margin-top:8px}
+.quick2{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.quick2 button{font:inherit; font-size:13px; font-weight:700; color:var(--muted); background:none; border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer}
+.quick2 button:hover{color:var(--ink); border-color:var(--ink)}
+.optrow{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0 0; margin-top:12px; border-top:1px solid var(--line); font-size:14.5px; font-weight:700}
+.optrow small{display:block; font-size:12.5px; color:var(--muted); font-weight:500; margin-top:2px}
+.sw{position:relative; flex:none; width:46px; height:28px; border-radius:999px; background:var(--field); border:1px solid var(--line); cursor:pointer; padding:0}
+.sw::after{content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--orange); border-color:var(--orange)}
+.sw[aria-checked="true"]::after{transform:translateX(18px)}
+.pane[hidden]{display:none}
+.ms{list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:6px}
+.ms li{display:grid; grid-template-columns:74px 1fr auto; gap:8px; align-items:center; background:rgba(255,255,255,.06); border-radius:14px; padding:10px 12px; font-size:14px; font-variant-numeric:tabular-nums}
+.ms li b{font-weight:800}
+.ms li span{color:rgba(244,244,241,.7)}
+.ms li em{font-style:normal; font-weight:800; font-size:13px; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.1)}
+.ms li.next{background:rgba(255,138,61,.16); border:1px solid rgba(255,138,61,.35)}
+.ms li.next em{background:#FF5A1F; color:#141518}
+.ms li.past{opacity:.5}
+.acts2{display:grid; grid-template-columns:1fr; gap:8px; margin-top:16px}
+.acts2 button{font:inherit; font-size:15px; font-weight:800; border-radius:14px; padding:13px; cursor:pointer; border:none; color:#141518; background:linear-gradient(180deg,#FF8A3D,#FF5A1F)}
+.acts2 button:disabled{opacity:.4; cursor:default}
+.toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px); opacity:0; background:var(--ink); color:var(--bg); font-size:14px; font-weight:700; padding:10px 18px; border-radius:999px; transition:all .25s; pointer-events:none; z-index:20}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+
+.jumpres{position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom,0px)); transform:translate(-50%,0); z-index:30; display:flex; align-items:center; gap:10px; max-width:calc(100% - 32px); font:inherit; font-size:14.5px; font-weight:800; color:var(--bg); background:var(--ink); border:none; border-radius:999px; padding:12px 18px; box-shadow:0 12px 30px -8px rgba(0,0,0,.45); cursor:pointer; transition:opacity .25s, transform .25s}
+.jumpres[hidden]{display:flex!important; opacity:0; transform:translate(-50%,20px); pointer-events:none}
+.jumpres span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.jumpres img{flex:none; width:30px; height:30px; object-fit:contain; margin:-6px -2px -6px -6px}
+.jumpres b{flex:none; width:24px; height:24px; border-radius:50%; background:#FF5A1F; color:#fff; display:grid; place-items:center; font-size:13px}
+.res{scroll-margin-top:66px}
+@media (min-width:920px){.jumpres{display:none!important}}
+@media (max-width:639px){.hero{padding:22px 0 14px}.hero h1{font-size:30px; margin-bottom:8px}.hero p{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.jumpres{transition:none}}
+
+/* 날짜 계산기: 밝은 결과 판 */
+.disp.lite{color:var(--ink); background:radial-gradient(120% 120% at 100% 0%, rgba(47,102,240,.10) 0%, rgba(47,102,240,0) 55%), var(--surface); border:1px solid var(--line); box-shadow:var(--shadow)}
+.disp.lite::after{display:none}
+.disp.lite .cap,.disp.lite .sub{color:var(--muted)}
+.disp.lite .big{color:var(--ink)}
+.disp.lite .big .u{color:#2F66F0}
+.disp.lite .ms li{background:var(--field)}
+.disp.lite .ms li span{color:var(--muted)}
+.disp.lite .ms li em{background:var(--surface); color:var(--ink); border:1px solid var(--line)}
+.disp.lite .ms li.next{background:rgba(47,102,240,.08); border:1px solid rgba(47,102,240,.3)}
+.disp.lite .ms li.next em{background:#2F66F0; border-color:#2F66F0; color:#fff}
+.disp.lite .ms li.past{opacity:.45}
+.disp.lite .endo .say{background:var(--field); color:var(--ink)}
+.disp.lite .endo .say::before{border-right-color:var(--field)}
+.disp.lite .endo img{filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
+
+.saved{margin-bottom:14px}
+.saved h2 small{margin-left:auto; font-size:12.5px; color:var(--muted); font-weight:600}
+.sv{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+.sv li{display:grid; grid-template-columns:1fr auto 30px; gap:10px; align-items:center; background:var(--field); border:1px solid transparent; border-radius:16px; padding:10px 10px 10px 14px; cursor:pointer}
+.sv li:hover{border-color:var(--line)}
+.sv li.on{border-color:#2F66F0; background:rgba(47,102,240,.07)}
+.sv .nm{font-size:15px; font-weight:800; letter-spacing:-.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sv .dt{display:block; font-size:12.5px; color:var(--muted); font-weight:600; margin-top:1px}
+.sv .bd{font-size:14px; font-weight:900; color:#fff; background:#2F66F0; border-radius:999px; padding:5px 11px; font-variant-numeric:tabular-nums; white-space:nowrap}
+.sv .bd.today{background:#FF5A1F}
+.sv .bd.past{background:var(--faint)}
+.sv .x{width:30px; height:30px; border-radius:50%; border:none; background:none; color:var(--muted); font-size:17px; cursor:pointer}
+.sv .x:hover{color:var(--orange)}
+.svnote{font-size:12.5px; color:var(--muted); margin:10px 2px 0}
+.acts2{grid-template-columns:1fr 1fr!important}
+.acts2 .sb{color:#fff!important; background:#2F66F0!important}
+.namebox{display:flex; gap:8px; margin-top:12px}
+.namebox[hidden]{display:none}
+.namebox input{flex:1; min-width:0; font:inherit; font-size:15px; font-weight:700; color:var(--ink); background:var(--field); border:1.5px solid transparent; border-radius:12px; padding:10px 12px; outline:none}
+.namebox input:focus{border-color:#2F66F0; background:var(--surface)}
+.namebox button{font:inherit; font-size:14px; font-weight:800; color:#fff; background:#2F66F0; border:none; border-radius:12px; padding:0 16px; cursor:pointer}
+.rel{margin-top:40px; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:18px 20px; display:flex; flex-direction:column; gap:8px}
+.rel b{font-size:13px; color:var(--orange); font-weight:800}
+.rel a{color:var(--ink); font-weight:700; text-decoration:none; font-size:16px}
+.rel a:hover{color:var(--orange)}
+
+.box .row{display:flex; align-items:baseline; gap:8px}
+.box .row input{flex:1 1 auto; min-width:0; width:100%}
+.box .unit{flex:none; font-size:17px; font-weight:700; color:var(--muted)}
+.step{display:flex; align-items:center; gap:10px}
+.step button{flex:none; width:44px; height:44px; border-radius:50%; font:inherit; font-size:22px; font-weight:700; color:var(--ink); background:var(--surface); border:1.5px solid var(--line); cursor:pointer; line-height:1; padding:0}
+.step button:hover:not(:disabled){border-color:var(--ink)}
+.step button:disabled{opacity:.35; cursor:default}
+.step output{min-width:64px; text-align:center; font-size:20px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.step output small{font-size:13px; font-weight:700; color:var(--muted); margin-left:2px}
+.sgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media (max-width:420px){.sgrid{grid-template-columns:1fr}}
+.srow{margin-top:14px}
+.srow>.lb{display:block; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:8px}
+.qnet{margin-top:12px; padding:12px 14px; border-radius:14px; background:var(--field); font-size:14.5px; font-weight:700; color:var(--muted); line-height:1.6}
+.qnet b{color:var(--ink); font-size:17px; letter-spacing:-.02em}
+.ptable{overflow-x:auto; margin-top:14px; border:1px solid var(--line); border-radius:16px; background:var(--surface)}
+.ptable table{width:100%; border-collapse:collapse; font-size:14.5px; min-width:600px}
+.ptable th,.ptable td{padding:11px 12px; text-align:right; white-space:nowrap}
+.ptable th:first-child,.ptable td:first-child{text-align:left}
+.ptable thead th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--field)}
+.ptable tbody tr+tr td{border-top:1px solid var(--line)}
+.ptable td b{font-weight:800}
+.pnote{margin:10px 2px 0; font-size:13px; color:var(--muted); line-height:1.65}
+.disp.lite .ms li{grid-template-columns:76px 1fr auto}
+.disp .tot{margin-top:6px}
+
+.fin .ms li{grid-template-columns:96px 1fr auto}
+.fin .cap b,.fin .sub b{color:var(--ink)}
+.fin .g2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media (max-width:380px){.fin .g2{grid-template-columns:1fr}}
+@media (max-width:480px){.fin .ms li{grid-template-columns:88px 1fr auto; padding:9px 10px}.fin .ms li span{font-size:12px}}
+.fin .hint{margin:8px 2px 0; font-size:12.5px; color:var(--muted); line-height:1.55}
+.fin .seg2.s3 button,.fin .seg2.s3{flex-wrap:wrap}
+.fin .cmp{margin-top:14px; display:flex; flex-direction:column; gap:6px}
+.fin .cmp .ch{margin:0 0 2px; font-size:13px; font-weight:800; color:var(--muted)}
+.fin .cmp .cr{display:grid; grid-template-columns:84px 1fr auto; gap:8px; align-items:center; text-align:left; font:inherit; font-size:14px; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:10px 12px; cursor:pointer; min-height:44px}
+.fin .cmp .cr span{color:var(--muted); font-size:12.5px}
+.fin .cmp .cr em{font-style:normal; font-weight:800; font-variant-numeric:tabular-nums}
+.fin .cmp .cr.on{border-color:#2F66F0; background:rgba(47,102,240,.06)}
+.fin .sch{max-height:460px; overflow:auto; margin-top:12px; border-radius:14px; border:1px solid var(--line)}
+.fin .sch table{width:100%; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums}
+.fin .sch th{position:sticky; top:0; background:var(--field); font-weight:800; color:var(--muted); font-size:12.5px; padding:9px 8px; text-align:right; white-space:nowrap}
+.fin .sch td{padding:8px; text-align:right; border-top:1px solid var(--line); white-space:nowrap}
+.fin .sch th:first-child,.fin .sch td:first-child{text-align:left}
+
+.fin .dbox input[type=date]{width:100%; font:inherit; font-size:18px; font-weight:800; color:var(--ink); background:transparent; border:0; outline:0; padding:2px 0; letter-spacing:-.02em; color-scheme:light dark}
+.fin .quick2{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.fin .quick2 button{font:inherit; font-size:13px; font-weight:700; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:7px 12px; cursor:pointer}
+.fin .qnet{margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--field); font-size:13.5px; color:var(--muted); line-height:1.5}
+.fin .qnet b{color:var(--ink)}
+.fin .qnet.warn{background:rgba(255,90,31,.10); color:#C2410C}
+.fin .lb2{display:block; font-size:13px; font-weight:700; color:var(--muted); margin:14px 2px 8px}
+.fin #period button{flex:1 1 30%}
+.fin .disp .fn{margin:10px 0 0; font-size:12.5px; line-height:1.65; color:var(--muted)}
+.fin .ptable{overflow-x:auto; margin-top:14px; border:1px solid var(--line); border-radius:16px; background:var(--surface)}
+.fin .ptable table{width:100%; border-collapse:collapse; font-size:14.5px; min-width:420px}
+.fin .ptable th,.fin .ptable td{padding:11px 12px; text-align:right; white-space:nowrap}
+.fin .ptable th:first-child,.fin .ptable td:first-child{text-align:left}
+.fin .ptable thead th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--field)}
+.fin .ptable tbody tr+tr td{border-top:1px solid var(--line)}
+.fin .pnote{margin:10px 2px 0; font-size:13px; color:var(--muted); line-height:1.65}
+.fin .optrow{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px}
+.fin .optrow span{font-size:14px; font-weight:700}
+.fin .optrow small{display:block; font-size:12px; color:var(--muted); font-weight:500}
+</style>
+<link rel="stylesheet" href="/assets/comments.css?v=5">
+<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<meta name="google-adsense-account" content="ca-pub-1007904420767851">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
+<script src="/assets/toolbar.js?v=5" data-keys="sonandogu-unemp-v1" data-anchor="share"></script>
+</head>
+<body>
+<script>
+async function shareOut(t){ const touch=matchMedia('(pointer:coarse)').matches; if(navigator.share&&touch){ try{ await navigator.share({text:t}); return 'shared'; }catch(e){ if(e&&e.name==='AbortError') return 'abort'; } } await navigator.clipboard.writeText(t); return 'copied'; }
+document.addEventListener('DOMContentLoaded',()=>{ if(navigator.share&&matchMedia('(pointer:coarse)').matches){ document.querySelectorAll('[data-share]').forEach(b=>b.textContent=b.dataset.share); } });
+</script>
+<script>
+function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const img=e.querySelector('img'), src='/assets/endo/'+p+'.webp'; if(img.getAttribute('src')!==src) img.setAttribute('src',src); e.dataset.p=p; const s=e.querySelector('.say'); if(s.textContent!==m){ s.textContent=m; if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } } }
+</script>
+<header class="top"><div class="in"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF4A12"/></linearGradient><radialGradient id="lw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient><clipPath id="lc"><rect width="26" height="26" rx="8"/></clipPath></defs> <rect width="26" height="26" rx="8" fill="url(#lg)"/> <g clip-path="url(#lc)"> <circle cx="13.6" cy="9.4" r="6.4" fill="url(#lw)"/> <g stroke="#FFF1B8" stroke-width=".9" stroke-linecap="round" opacity=".9"><path d="M7.4 4.2l1 1.1M19.8 4.2l-1 1.1M5.6 9.6h1.5M20.1 9.6h1.5"/></g> <path transform="translate(13.6 9.3) scale(1.22) translate(-13.6 -9.3)" d="M13.6 4.6l1.45 3 3.3.45-2.4 2.3.6 3.25-2.95-1.6-2.95 1.6.6-3.25-2.4-2.3 3.3-.45z" fill="#FFE07A" stroke="#FFFFFF" stroke-width=".75" stroke-linejoin="round"/> <path d="M1.6 27C3.4 22.4 5.8 19.7 9.4 18.9l6.8-1.5c1.6-.35 3.1-1.4 4.3-2.8.9-1 2.5-.2 1.9 1.1-1.3 2.9-3.8 5.6-6.9 6.6l-4.4 1.2c-1.7.45-2.9 1.9-3.6 3.5z" fill="#FFFFFF"/> <path d="M10.6 20.6l5.2-1.1" stroke="#FFB48A" stroke-width=".7" stroke-linecap="round"/> </g></svg>손안의도구</a><nav style="display:flex;gap:18px"><a href="/blog/">블로그</a><a href="/"><span class="nw">전체 </span>도구</a><a href="/my/">MY</a></nav></div></header>
+<div class="container fin">
+
+  <section class="hero">
+    <div class="crumb"><a href="/">전체 도구</a> / <a href="/#work">급여·근로</a> / 실업급여 계산기</div>
+    <h1>실업급여 계산기</h1>
+    <p>퇴사일과 나이, 고용보험 가입 기간, 퇴사 전 월급을 넣으면 하루에 받는 실업급여와 받는 날수, 총 예상액을 알려드려요. 상한액·하한액이 어떻게 걸리는지도 같이 보여드려요.</p>
+    <p class="chk">2026년 12월 점검 · 고용보험법 제45~50조, 2026년 상한 68,100원 · 최저임금 10,320원 기준</p>
+  </section>
+  <div class="work">
+    <main>
+      <div class="card">
+        <h2><span class="n">1</span>퇴사 정보</h2>
+        <div class="box dbox"><label for="ld">마지막 근무일</label><input type="date" id="ld" min="2025-01-01" max="2027-12-31"></div>
+        <div class="quick2" id="dq"><button type="button">오늘 퇴사</button></div>
+        <span class="lb2">퇴사할 때 나이</span>
+        <div class="seg2" id="age"><button data-o="0" aria-pressed="true">50세 미만</button><button data-o="1" aria-pressed="false">50세 이상 · 장애인</button></div>
+        <span class="lb2">고용보험 가입 기간 (여러 회사 합산)</span>
+        <div class="seg2" id="period"><button data-p="0">1년 미만</button><button data-p="1">1~3년</button><button data-p="2">3~5년</button><button data-p="3">5~10년</button><button data-p="4">10년 이상</button></div>
+        <div class="qnet" id="qnet" aria-live="polite">마지막 근무일을 골라 주세요</div>
+      </div>
+      <div class="card">
+        <h2><span class="n">2</span>퇴사 전 월급<small>세전이에요</small></h2>
+        <div class="box"><label for="wg">퇴사 전 3개월 평균 월급 (기본급 + 수당)</label><div class="row"><input id="wg" inputmode="numeric" placeholder="3,000,000" autocomplete="off"><span class="unit">원</span></div></div>
+        <div class="quick2" id="wq"></div>
+        <div class="box" style="margin-top:12px"><label for="hours">하루 소정근로시간</label><select id="hours"><option value="8">8시간 (전일제)</option><option value="7">7시간</option><option value="6">6시간</option><option value="5">5시간</option><option value="4">4시간</option><option value="3">3시간</option><option value="2">2시간</option><option value="1">1시간</option></select></div>
+        <p class="hint">단시간 근로자는 하루 근로시간에 따라 하한액이 줄어요. 주 5일 하루 8시간이면 그대로 두세요.</p>
+      </div>
+    </main>
+    <aside class="res">
+      <div class="disp lite" aria-live="polite">
+        <div class="cap" id="cap">하루 실업급여 (구직급여일액)</div>
+        <div class="big" id="big">-</div>
+        <div class="sub" id="sub">퇴사일과 월급을 넣으면 계산해요</div>
+        <ul class="ms" id="ms" hidden></ul><p class="fn" id="fn" hidden></p>
+        <div class="endo" id="endo" data-p="abacus"><img src="/assets/endo/abacus.webp" width="64" height="64" alt="손안의도구 마스코트 엔도"><div class="say">퇴사일과 월급만 넣으면 바로 계산해 드릴게요!</div></div>
+        <div class="acts2"><button id="share" data-share="결과 공유" disabled>결과 복사</button><button class="sb" id="reset">초기화</button></div>
+      </div>
+    </aside>
+  </div>
+    <section class="nexttools" aria-label="이어서 쓰면 좋은 도구">
+    <h2>이어서 쓰면 좋은 도구</h2>
+    <div class="ntg"><a class="nt" href="/severance/" data-c="calc"><span class="nt-i" aria-hidden="true">퇴</span><span class="nt-t"><strong>퇴직금 계산기</strong><span>평균임금·퇴직소득세까지</span></span><span class="nt-a" aria-hidden="true">›</span></a><a class="nt" href="/leave/" data-c="calc"><span class="nt-i" aria-hidden="true">휴</span><span class="nt-t"><strong>연차 계산기</strong><span>남은 연차와 미사용 수당</span></span><span class="nt-a" aria-hidden="true">›</span></a><a class="nt" href="/salary/" data-c="calc"><span class="nt-i" aria-hidden="true">₩</span><span class="nt-t"><strong>연봉 실수령액 계산기</strong><span>다음 직장 월급 미리 보기</span></span><span class="nt-a" aria-hidden="true">›</span></a></div>
+  </section>
+  <section class="guide">
+    <div class="tip"><img src="/assets/endo/idea.webp" width="80" height="80" alt="" loading="lazy"><div><b>엔도의 팁</b><p>실업급여는 퇴사 다음 날부터 12개월이 지나면 남은 날수가 있어도 못 받아요. 퇴사하고 쉬다가 늦게 신청하면 받을 날이 잘려 나가니, 이직확인서가 처리되는 대로 바로 신청하세요.</p></div></div>
+    <h2>실업급여는 이렇게 계산해요</h2>
+    <div class="fgrid">
+      <div class="f"><h3>평균임금</h3><p>퇴사 전 3개월 동안 받은 세전 임금을 그 3개월의 달력 날수(89~92일)로 나눠요. 이걸 기초일액이라고 해요.</p></div>
+      <div class="f"><h3>60% 지급</h3><p>하루 실업급여(구직급여일액)는 평균임금의 60%예요. 월급 300만 원이면 하루 평균임금이 약 97,800원이고, 60%는 약 58,700원이에요. 이 값이 하한액보다 적으면 하한액을 받아요.</p></div>
+      <div class="f"><h3>하한액</h3><p>60%가 너무 적으면 하한액을 줘요. 하한액은 최저임금의 80%에 하루 근로시간을 곱한 값이라, 2026년 퇴사자는 8시간 기준 66,048원이에요.</p></div>
+      <div class="f"><h3>상한액</h3><p>월급이 많아도 하루 68,100원(2026년 퇴사 기준)을 넘지 않아요. 그래서 실업급여는 월급 차이보다 받는 날수 차이가 더 커요.</p></div>
+    </div>
+    <h2>받는 날수 (소정급여일수)</h2>
+    <div class="ptable"><table>
+      <thead><tr><th>고용보험 가입 기간</th><th>50세 미만</th><th>50세 이상·장애인</th></tr></thead>
+      <tbody><tr><td>1년 미만</td><td>120일</td><td>120일</td></tr><tr><td>1년 이상 ~ 3년 미만</td><td>150일</td><td>180일</td></tr><tr><td>3년 이상 ~ 5년 미만</td><td>180일</td><td>210일</td></tr><tr><td>5년 이상 ~ 10년 미만</td><td>210일</td><td>240일</td></tr><tr><td>10년 이상</td><td>240일</td><td>270일</td></tr></tbody>
+    </table></div>
+    <p class="pnote">퇴사할 때 나이와 고용보험에 가입한 기간(여러 회사를 다녔다면 합산)으로 정해져요.</p>
+    <h2>월급별 예상 실업급여 (2026년 퇴사, 하루 8시간)</h2>
+    <div class="ptable"><table>
+      <thead><tr><th>월급(세전)</th><th>하루 평균임금</th><th>하루 실업급여</th><th>180일 받으면</th></tr></thead>
+      <tbody><tr><td>220만원</td><td>71,739원</td><td><b>66,048원</b></td><td>11,888,640원</td></tr><tr><td>300만원</td><td>97,826원</td><td><b>66,048원</b></td><td>11,888,640원</td></tr><tr><td>350만원</td><td>114,130원</td><td><b>68,100원</b></td><td>12,258,000원</td></tr><tr><td>400만원</td><td>130,434원</td><td><b>68,100원</b></td><td>12,258,000원</td></tr><tr><td>500만원</td><td>163,043원</td><td><b>68,100원</b></td><td>12,258,000원</td></tr></tbody>
+    </table></div>
+    <p class="pnote">3개월이 92일인 경우예요. 월급이 약 338만 원보다 적으면 하한액을, 약 348만 원보다 많으면 상한액을 받아서 대부분의 사람이 하루 66,048~68,100원 사이를 받아요.</p>
+    <h2>받으려면 필요한 조건</h2>
+    <div class="fgrid">
+      <div class="f"><h3>가입 기간 180일</h3><p>퇴사 전 18개월 동안 고용보험에 가입해 일한 날(유급 휴일 포함)이 180일 이상이어야 해요. 달력 날수가 아니라 근무일 기준이라 보통 7~8개월쯤 일해야 채워져요.</p></div>
+      <div class="f"><h3>비자발적 퇴사</h3><p>권고사직, 계약 만료, 폐업, 경영상 해고처럼 본인 뜻이 아닌 퇴사여야 해요. 자진 퇴사라도 임금 체불, 통근 곤란, 질병처럼 정당한 사유가 인정되면 받을 수 있어요.</p></div>
+      <div class="f"><h3>구직 활동</h3><p>일할 의사와 능력이 있고, 실업 인정일마다 입사 지원이나 직업훈련 같은 재취업 활동을 했다는 걸 보여 줘야 해요.</p></div>
+      <div class="f"><h3>신청 순서</h3><p>회사가 이직확인서를 내면, 고용24에서 구직 등록과 수급자격 신청 교육을 마치고 가까운 고용센터에 수급자격을 신청해요.</p></div>
+    </div>
+    <div class="faq">
+      <h2>자주 묻는 질문</h2>
+      <details><summary>실업급여는 하루에 얼마나 받나요?</summary><p>퇴사 전 3개월 평균임금의 60%를 받아요. 다만 2026년 퇴사자 기준으로 하루 68,100원을 넘지 않고, 하루 8시간 일한 사람은 66,048원보다 적지 않아요.</p></details><details><summary>며칠 동안 받을 수 있나요?</summary><p>퇴사할 때 나이와 고용보험 가입 기간에 따라 120일에서 270일 사이로 정해져요. 50세 미만이 3년 이상 5년 미만 가입했다면 180일이에요.</p></details><details><summary>자진 퇴사해도 받을 수 있나요?</summary><p>원칙적으로는 안 돼요. 다만 임금 체불, 회사 이전으로 통근이 3시간 넘게 걸리는 경우, 질병이나 가족 간병, 직장 내 괴롭힘처럼 법에서 정한 정당한 사유가 있으면 받을 수 있어요.</p></details><details><summary>신청은 언제까지 해야 하나요?</summary><p>퇴사 다음 날부터 12개월 안에 다 받아야 해요. 늦게 신청하면 받을 날수가 남아 있어도 12개월이 지나는 순간 끝나니, 퇴사 후 바로 신청하는 게 좋아요.</p></details><details><summary>처음 7일은 왜 안 주나요?</summary><p>수급자격을 인정받은 뒤 처음 7일은 대기기간이라 실업급여가 나오지 않아요. 그다음 날부터 받는 날수가 세어져요.</p></details><details><summary>2027년에 퇴사하면 얼마인가요?</summary><p>2027년 최저임금이 시간당 10,700원으로 올라서 하루 8시간 기준 하한액이 68,480원이 돼요. 2027년 상한액은 아직 발표 전이라 이 계산기는 2026년 상한을 넣었고, 하한액이 상한보다 크면 하한액을 받는 것으로 계산해요.</p></details><details><summary>실업급여에도 세금이 붙나요?</summary><p>실업급여는 비과세라 소득세와 4대보험료를 떼지 않아요. 계산된 금액이 그대로 들어와요.</p></details><details><summary>입력한 값은 저장되나요?</summary><p>다음에 이어서 쓰기 편하도록 이 기기의 브라우저에만 저장돼요. 서버로는 보내지 않아요.</p></details>
+    </div>
+    <div class="rel"><b>함께 쓰면 좋은 도구와 글</b><a href="/severance/">퇴직금 계산기 →</a><a href="/leave/">연차 계산기 →</a><a href="/salary/">연봉 실수령액 계산기 →</a></div>
+  </section>
+  <div class="toast" id="toast"></div>
+<script>
+/* 실업급여(구직급여) 계산 엔진: 고용보험법 제45~46조·제50조, 시행령 기준 */
+const UE_dn=(y,m,d)=>Math.round(Date.UTC(y,m-1,d)/86400000);
+function ueParse(s){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); if(!m) return null; const y=+m[1],mo=+m[2],d=+m[3]; const t=new Date(Date.UTC(y,mo-1,d)); if(t.getUTCFullYear()!==y||t.getUTCMonth()!==mo-1||t.getUTCDate()!==d) return null; return UE_dn(y,mo,d); }
+function ueYmd(n){ const t=new Date(n*86400000); return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()}; }
+function ueAddMonths(n,k){ const a=ueYmd(n); let y=a.y,m=a.m-1+k; y+=Math.floor(m/12); m=((m%12)+12)%12; const last=new Date(Date.UTC(y,m+1,0)).getUTCDate(); return UE_dn(y,m+1,Math.min(a.d,last)); }
+/* 이직일(마지막 근무일)이 속한 해의 기준: 상한액(구직급여일액), 최저임금 */
+const UE_YEAR={
+  2025:{cap:66000,minWage:10030},
+  2026:{cap:68100,minWage:10320},
+  2027:{cap:68100,minWage:10700,capPending:true}
+};
+/* 소정급여일수: [50세 미만, 50세 이상·장애인] × 가입기간 5구간 */
+const UE_DAYS=[[120,150,180,210,240],[120,180,210,240,270]];
+const UE_PERIODS=['1년 미만','1년 이상 3년 미만','3년 이상 5년 미만','5년 이상 10년 미만','10년 이상'];
+function ueCalc(o){
+  const l=ueParse(o.last); if(l===null) return {err:'date'};
+  const Y=ueYmd(l).y, R=UE_YEAR[Y]; if(!R) return {err:'year',y:Y};
+  const retire=l+1, start3=ueAddMonths(retire,-3), days3=retire-start3;
+  const wages=Math.max(0,Math.floor(o.wages3m||0));
+  const hours=Math.min(8,Math.max(1,Math.floor(o.hours||8)));
+  const base=wages/days3;                                     // 기초일액(평균임금)
+  const baseCap=R.cap/0.6;                                     // 기초일액 상한 = 상한액 ÷ 60%
+  const floorDaily=Math.floor(R.minWage*0.8*hours);            // 최저구직급여일액 = 최저임금 × 80% × 소정근로시간
+  const raw=Math.floor(Math.min(base,baseCap)*0.6);
+  const capped=base>baseCap;
+  const daily=Math.max(raw,floorDaily);
+  const byFloor=daily===floorDaily&&raw<floorDaily;
+  const pi=Math.min(4,Math.max(0,o.period|0)), days=UE_DAYS[o.older?1:0][pi];
+  const total=daily*days;
+  return {retire,start3,days3,wages,hours,base,raw,floorDaily,cap:R.cap,capPending:!!R.capPending,capped,byFloor,daily,days,total,month:daily*30,
+          deadline:ueAddMonths(retire,12)-1,year:Y,period:pi,older:!!o.older};
+}
+
+const $=id=>document.getElementById(id);
+const KEY='sonandogu-unemp-v1';
+const DEF={ld:'',older:false,period:2,wg:'3,000,000',hours:8};
+let S=Object.assign({},DEF,(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}})());
+const num=v=>{const n=parseInt(String(v==null?'':v).replace(/[^0-9]/g,''),10);return isFinite(n)?n:0;};
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const comma=v=>{const n=String(v==null?'':v).replace(/[^0-9]/g,'').slice(0,12).replace(/^0+(?=\d)/,''); return n?Number(n).toLocaleString('ko-KR'):'';};
+S.ld=ueParse(typeof S.ld==='string'?S.ld:'')!==null?S.ld:''; S.older=!!S.older; S.period=Math.min(4,Math.max(0,parseInt(S.period,10)||0)); S.wg=comma(S.wg); S.hours=Math.min(8,Math.max(1,parseInt(S.hours,10)||8));
+const saveS=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const toast=$('toast'); function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),1600);}
+const WD=['일','월','화','수','목','금','토'], pad=n=>String(n).padStart(2,'0');
+const fd=n=>{const a=ueYmd(n); return `${a.y}.${pad(a.m)}.${pad(a.d)}(${WD[new Date(n*86400000).getUTCDay()]})`;};
+const toIso=n=>{const a=ueYmd(n); return `${a.y}-${pad(a.m)}-${pad(a.d)}`;};
+let last=null;
+const QW=[[2.1e6,'210만'],[2.5e6,'250만'],[3e6,'300만'],[3.5e6,'350만'],[4e6,'400만'],[5e6,'500만']];
+function drawQ(){ const q=$('wq'); q.innerHTML=''; QW.forEach(([v,l])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=l; b.onclick=()=>{ S.wg=comma(v); $('wg').value=S.wg; saveS(); run(); }; q.append(b); }); }
+function ui(){
+  $('ld').value=S.ld; $('wg').value=S.wg; $('hours').value=String(S.hours);
+  document.querySelectorAll('#age button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.o==='1')===S.older));
+  document.querySelectorAll('#period button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===S.period));
+  drawQ();
+}
+function row(b,s,e,cls){ const li=document.createElement('li'); if(cls) li.className=cls; li.innerHTML='<b></b><span></span><em></em>'; li.children[0].textContent=b; li.children[1].textContent=s; li.children[2].textContent=e; return li; }
+function reset0(msg,warn){ $('big').textContent='-'; $('sub').textContent=msg; $('ms').hidden=true; $('fn').hidden=true; $('share').disabled=true; last=null; const q=$('qnet'); q.className='qnet'+(warn?' warn':''); q.textContent=msg; }
+function run(){
+  if(!S.ld){ reset0('마지막 근무일을 골라 주세요'); endo('abacus','퇴사일과 월급만 넣으면 바로 계산해 드릴게요!'); return; }
+  const wages=num(S.wg)*3;
+  const r=ueCalc({last:S.ld,wages3m:wages,hours:S.hours,older:S.older,period:S.period});
+  if(r.err==='year'){ reset0(`${r.y}년 퇴사는 아직 계산할 수 없어요. 2025~2027년 퇴사만 계산해요.`,true); endo('surprised','2025년부터 2027년 사이 퇴사일로 골라 주세요'); return; }
+  if(r.err){ reset0('날짜를 다시 골라 주세요',true); return; }
+  if(!wages){ reset0('퇴사 전 월급을 넣어 주세요'); endo('abacus','월급을 넣으면 바로 계산해 드릴게요!'); return; }
+  last=r;
+  const q=$('qnet'); q.className='qnet'; q.innerHTML=`퇴사 다음 날 <b>${fd(r.retire)}</b>부터 12개월 안에 받아야 해요`;
+  $('cap').textContent='하루 실업급여 (구직급여일액)';
+  $('big').innerHTML=fmt(r.daily)+'<span class="u">원</span>';
+  $('sub').innerHTML=`최대 <b>${r.days}일</b> · 총 <b>${fmt(r.total)}원</b>`;
+  const ms=$('ms'); ms.innerHTML='';
+  ms.append(row('평균임금',`3개월 ${r.days3}일 기준`,fmt(Math.floor(r.base))+'원'));
+  ms.append(row('× 60%',r.capped?'상한 적용 전':'평균임금의 60%',fmt(Math.floor(r.base*0.6))+'원'));
+  ms.append(row('하한액',`최저임금 80% × ${r.hours}시간`,fmt(r.floorDaily)+'원'));
+  ms.append(row('상한액',r.capPending?`${r.year}년 발표 전 · 작년 기준`:`${r.year}년 퇴사 기준`,fmt(r.cap)+'원'));
+  ms.append(row('하루 금액',r.byFloor?'하한액 적용':r.capped?'상한액 적용':'60% 그대로',fmt(r.daily)+'원','next'));
+  ms.append(row('받는 날수',`${r.older?'50세 이상':'50세 미만'} · ${UE_PERIODS[r.period]}`,r.days+'일'));
+  ms.append(row('총 예상액',`${fmt(r.daily)}원 × ${r.days}일`,fmt(r.total)+'원'));
+  ms.append(row('한 달 환산','30일 기준',fmt(r.month)+'원'));
+  ms.append(row('받을 기한','퇴사 다음 날부터 12개월',fd(r.deadline)));
+  ms.hidden=false; $('fn').hidden=false; $('share').disabled=false;
+  $('fn').textContent=r.capPending?`${r.year}년 상한액은 아직 발표 전이라 2026년 상한(68,100원)으로 계산했어요. 최저임금이 올라서 하한액(${fmt(r.floorDaily)}원)이 상한보다 크면 하한액을 받아요. 실제 금액은 고용센터 결정에 따라요.`:'고용보험 가입 이력과 퇴사 사유를 고용센터가 확인한 뒤 확정돼요. 처음 7일은 대기기간이라 지급되지 않아요.';
+  if(r.byFloor) endo('detective','월급보다 하한액이 커서 하한액으로 받아요');
+  else if(r.capped) endo('detective','상한액에 걸려서 하루 최대 금액으로 받아요');
+  else endo('thumbs','계산 끝! 퇴사하면 바로 워크넷에서 신청하세요');
+}
+$('ld').addEventListener('input',()=>{ S.ld=$('ld').value; saveS(); run(); }); $('ld').addEventListener('change',()=>{ S.ld=$('ld').value; saveS(); run(); });
+$('wg').addEventListener('input',()=>{ S.wg=comma($('wg').value); $('wg').value=S.wg; saveS(); run(); });
+$('hours').addEventListener('change',()=>{ S.hours=parseInt($('hours').value,10)||8; saveS(); run(); });
+document.querySelectorAll('#age button').forEach(b=>b.onclick=()=>{ S.older=b.dataset.o==='1'; saveS(); ui(); run(); });
+document.querySelectorAll('#period button').forEach(b=>b.onclick=()=>{ S.period=+b.dataset.p; saveS(); ui(); run(); });
+document.querySelectorAll('#dq button').forEach(b=>b.onclick=()=>{ const t=new Date(); S.ld=toIso(UE_dn(t.getFullYear(),t.getMonth()+1,t.getDate())); saveS(); ui(); run(); });
+$('reset').onclick=()=>{ S=Object.assign({},DEF); try{localStorage.removeItem(KEY);}catch(e){} ui(); run(); say('처음 값으로 되돌렸어요'); };
+$('share').onclick=async()=>{ if(!last) return; const r=last; const t=`[실업급여 계산] 하루 ${fmt(r.daily)}원 × ${r.days}일 → 총 약 ${fmt(r.total)}원\n한 달 환산 ${fmt(r.month)}원 · 받을 기한 ${fd(r.deadline)}\n\n손안의도구 실업급여 계산기\nhttps://sonandogu.com/unemployment/`;
+  try{ const x=await shareOut(t); if(x==='copied') say('복사했어요'); }catch(e){ say('공유하지 못했어요'); } };
+window.__ue={ueCalc};
+ui(); run();
+</script>
+<section class="cmts" data-page="/unemployment/" data-kind="tool"></section>
+</div>
+<footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+<script src="/assets/firebase-config.js?v=6"></script>
+<script src="/assets/favorites.js?v=32"></script>
+<script type="module" src="/assets/comments.js?v=5"></script>
+<script src="/assets/analytics.js?v=3" defer></script>
+</body>
+</html>

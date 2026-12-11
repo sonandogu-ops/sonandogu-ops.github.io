@@ -350,10 +350,10 @@ footer .fl a:hover{color:var(--ink)}
 .disp .fn{margin:10px 0 0; font-size:12.5px; line-height:1.65; color:var(--muted)}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=30">
+<link rel="stylesheet" href="/assets/favorites.css?v=31">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<script src="/assets/toolbar.js?v=4" data-keys="sonandogu-severance-v1" data-anchor="share"></script>
+<script src="/assets/toolbar.js?v=5" data-keys="sonandogu-severance-v1" data-anchor="share"></script>
 </head>
 <body>
 <script>
@@ -405,6 +405,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
         <p class="fn" id="fn" hidden>법정 퇴직금 기준의 예상치예요. 회사 규정, 중간정산, DC형 퇴직연금, 2012년 이전 입사자의 세금 계산 방식은 반영하지 않았어요.</p>
         <div class="endo" id="endo" data-p="abacus"><img src="/assets/endo/abacus.webp" width="64" height="64" alt="손안의도구 마스코트 엔도"><div class="say">날짜와 월급을 넣으면 바로 계산해 드릴게요!</div></div>
         <div class="acts2"><button id="share" data-share="결과 공유" disabled>결과 복사</button><button class="sb" id="reset">초기화</button></div>
+        <div class="nextc" id="nextc" hidden><span>이 퇴사일로 이어서</span><a id="toUe" href="/unemployment/">실업급여 →</a></div>
       </div>
     </aside>
   </div>
@@ -548,13 +549,21 @@ $('reset').onclick=()=>{ S=Object.assign({},DEF); try{localStorage.removeItem(KE
 $('share').onclick=async()=>{ if(!last) return; const r=last; const txt=`[퇴직금 계산] 재직 ${r.ty}년 ${r.tm}개월 ${r.td}일 → 예상 퇴직금 ${fmt(r.sev)}원 (세후 약 ${fmt(r.net)}원)\n1일 평균임금 ${fmt(Math.round(r.daily))}원 · 지급기한 ${fd(r.deadline)}\n\n손안의도구 퇴직금 계산기\nhttps://sonandogu.com/severance/`; try{ const x=await shareOut(txt); if(x==='copied') say('복사했어요'); }catch(e){ say('공유하지 못했어요'); } };
 window.__sev={sevCalc,sevRetireTax};
 ui(); run();
+/* 이어서 계산: 퇴사일·월급·근속을 실업급여 계산기로 넘겨요 */
+(function(){
+  const box=$('nextc'), sh=$('share'); if(!box||!sh) return;
+  const sync=()=>{ box.hidden=sh.disabled; }; sync(); new MutationObserver(sync).observe(sh,{attributes:true,attributeFilter:['disabled']});
+  $('toUe').onclick=e=>{ if(!last||!window.SonShare||!SonShare.handoff) return; e.preventDefault();
+    const y=last.serviceDays/365, period=y<1?0:y<3?1:y<5?2:y<10?3:4, m=S.wmode==='even'?num(S.wg):Math.round(num(S.wg)/3);
+    location.href=SonShare.handoff('/unemployment/','sonandogu-unemp-v1',{ld:S.ld,wg:comma(m),period},'퇴직금 계산기'); };
+})();
 </script>
 <section class="cmts" data-page="/severance/" data-kind="tool"></section>
 </div>
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=31"></script>
+<script src="/assets/favorites.js?v=32"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=3" defer></script>
 </body>
