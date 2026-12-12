@@ -541,14 +541,17 @@ let last=null;
 const QW=[[2.1e6,'210만'],[2.5e6,'250만'],[3e6,'300만'],[3.5e6,'350만'],[4e6,'400만'],[5e6,'500만']];
 function drawQ(){ const q=$('wq'); q.innerHTML=''; QW.forEach(([v,l])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=l; b.onclick=()=>{ S.wg=comma(v); $('wg').value=S.wg; saveS(); run(); }; q.append(b); }); }
 function ui(){
-  $('ld').value=S.ld||exLd(); $('ldEx').hidden=!!S.ld; $('wg').value=S.wg; $('hours').value=String(S.hours);
+  $('ld').value=S.ld||exLd(); $('ldEx').hidden=!!S.ld; $('ldEx').textContent=exInfo().lb; $('wg').value=S.wg; $('hours').value=String(S.hours);
   document.querySelectorAll('#age button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.o==='1')===S.older));
   document.querySelectorAll('#period button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===S.period));
   drawQ();
 }
 function row(b,s,e,cls){ const li=document.createElement('li'); if(cls) li.className=cls; li.innerHTML='<b></b><span></span><em></em>'; li.children[0].textContent=b; li.children[1].textContent=s; li.children[2].textContent=e; return li; }
 function reset0(msg,warn){ $('big').textContent='-'; $('sub').textContent=msg; $('ms').hidden=true; $('fn').hidden=true; $('share').disabled=true; last=null; const q=$('qnet'); q.className='qnet'+(warn?' warn':''); q.textContent=msg; }
-const exLd=()=>{ const t=new Date(); return toIso(UE_dn(t.getFullYear(),t.getMonth()+1,t.getDate())); };
+/* 예시 날짜: 오늘. 다만 상한액이 확정된 해를 넘기면 그해 12월 31일로 묶어요 */
+const UE_LASTY=Math.max(...Object.keys(UE_YEAR).map(Number));
+const exInfo=()=>{ const t=new Date(); if(t.getFullYear()>UE_LASTY) return {iso:UE_LASTY+'-12-31',lb:UE_LASTY+'년 12월 31일 퇴사 기준 예시'}; return {iso:toIso(UE_dn(t.getFullYear(),t.getMonth()+1,t.getDate())),lb:'오늘 퇴사 기준 예시'}; };
+const exLd=()=>exInfo().iso;
 function run(){
   const LD=S.ld||exLd();
   if(!LD){ reset0('마지막 근무일을 골라 주세요'); endo('abacus','퇴사일과 월급만 넣으면 바로 계산해 드릴게요!'); return; }
