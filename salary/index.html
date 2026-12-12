@@ -49,7 +49,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -252,6 +252,8 @@ footer .fl a:hover{color:var(--ink)}
 .g2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
 .row3{display:grid; grid-template-columns:1fr 1.1fr; gap:8px; margin-top:8px}
 .quick2{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+/* 연봉 빠른 선택 8개: 글꼴이 늦게 와도 줄 수가 바뀌지 않게 휴대폰에선 4칸 격자 */
+@media (max-width:639px){ #quick.quick2{display:grid; grid-template-columns:repeat(4,minmax(0,1fr))} #quick.quick2 button{padding-left:4px; padding-right:4px; white-space:nowrap} }
 .quick2 button{font:inherit; font-size:13px; font-weight:700; color:var(--muted); background:none; border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer}
 .quick2 button:hover{color:var(--ink); border-color:var(--ink)}
 .optrow{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0 0; margin-top:12px; border-top:1px solid var(--line); font-size:14.5px; font-weight:700}
@@ -356,6 +358,7 @@ footer .fl a:hover{color:var(--ink)}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
 <script src="/assets/toolbar.js?v=5" data-keys="sonandogu-salary-v1" data-anchor="share"></script>

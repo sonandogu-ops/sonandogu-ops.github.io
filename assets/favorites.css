@@ -189,7 +189,7 @@ html{scroll-behavior:smooth}
   .hero:has(.crumb) h1{font-size:27px!important; line-height:1.2!important; margin-bottom:0!important}
   .hero:has(.crumb) > p:not(.chk):not(.cta):not(.slg){display:none}
   .hero:has(.crumb) > p.slg{font-size:20px!important; margin:6px 0 0!important}
-  .hero:has(.crumb) h1.hk{font-size:24px!important; word-break:keep-all}
+  .hero:has(.crumb) h1.hk{font-size:22px!important; word-break:keep-all}
   .hero .chk{margin:6px 0 0!important; font-size:12.5px!important}
 }
 /* 빠른 선택 버튼: 넘치면 잘리지 않고 다음 줄로 */
@@ -609,3 +609,27 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 .hx-use b{display:block; font-size:15.5px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-.02em}
 .hx-use p{margin:0; font-size:14px; color:var(--muted); line-height:1.7}
 @media (max-width:760px){ .hx-use{grid-template-columns:1fr} .hx-tbl td:nth-child(2){white-space:normal; min-width:7.5em} }
+
+/* ---------- 헤더 자리 미리 잡기 (CLS) ----------
+   메뉴 버튼·검색창·로그인 버튼은 favorites.js가 나중에 붙여요. 붙기 전에도 같은 크기를 차지하게 해 둬요. */
+.top .in{box-sizing:border-box}
+@media (max-width:639px){ .top .in{min-height:94px} }
+@media (min-width:640px){ .top .in{min-height:92px} }
+.top .in:not(:has(.sbtn))>.brand{margin-left:40px}
+@media (min-width:640px){ .top .in:not(:has(.sbtn))>.brand{margin-left:44px} }
+.top nav:not(:has(.acct))::after{content:""; flex:none; width:62px; height:30px}
+@media (max-width:379px){ .top nav{gap:10px!important} }
+/* 넓은 화면: 왼쪽 메뉴 자리를 처음부터 비워 둬요 (메뉴를 닫아 둔 사람은 head에서 sb-off를 먼저 붙여요) */
+@media (min-width:1200px){
+  html:not(.sb-off) body{padding-left:248px}
+  html:not(.sb-off) .top .in:not(:has(.sbtn))>.brand{margin-left:0}
+}
+/* Pretendard가 늦게 와도 글자 폭이 덜 흔들리게: 안드로이드 기본 글꼴(Noto Sans CJK)을 Pretendard 크기에 맞춤 */
+@font-face{font-family:"Pretendard Fallback"; src:local("Noto Sans CJK KR"),local("NotoSansCJKkr-Regular"),local("Noto Sans KR"),local("Source Han Sans KR"); size-adjust:93.9%; ascent-override:101.2%; descent-override:25.6%; line-gap-override:0%; unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7A3}
+/* 영문·숫자: Arial 계열을 Pretendard 폭에 맞춤 (영문은 Arial의 98.2%, 숫자는 102.4%) */
+@font-face{font-family:"Pretendard Fallback"; src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans"); size-adjust:98.2%; ascent-override:96.7%; descent-override:24.4%; line-gap-override:0%; unicode-range:U+0000-00FF,U+2000-206F,U+20A9}
+@font-face{font-family:"Pretendard Fallback"; src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans"); size-adjust:102.4%; ascent-override:92.8%; descent-override:23.4%; line-gap-override:0%; unicode-range:U+0025,U+002C,U+002E,U+0030-0039}
+/* 첫 줄(메뉴·로고·링크)이 글꼴 바뀌는 순간에도 두 줄로 넘어가지 않게: 로고가 남는 폭만 차지 */
+.top .in>.brand{flex:1 1 0; min-width:0; overflow:hidden; white-space:nowrap}
+.hero h1 .mb{display:none}
+@media (max-width:639px){ .hero h1 .mb{display:inline} }
