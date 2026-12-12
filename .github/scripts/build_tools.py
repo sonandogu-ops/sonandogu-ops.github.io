@@ -129,7 +129,7 @@ def build_board(d, cats):
     boxes = [
         ("news", "공지", "새 도구 · 새 글 · 업데이트", news, None, None),
         ("popT", "인기 도구", "즐겨찾기 많은 순", "".join(li(t["path"], t["name"], cats[t["cat"]]["name"], f' data-k="f{t["path"].replace("/", "_")}"') for t in pop_t), "/tools/", "모든 도구"),
-        ("popP", "인기 글", "좋아요 많은 순", "".join(li(p["path"], p["title"], p["tag"], f' data-k="l{p["path"].replace("/", "_")}"') for p in pop_p), "/blog/", "전체 보기"),
+        ("popP", "인기 글", "좋아요 많은 순", "".join(li(p["path"], p["title"], p["tag"], f' data-k="l{p["path"].replace("/", "_")}"') for p in pop_p), "/blog/", "블로그 글 전체 보기"),
     ]
     out = ['  <aside class="board" aria-label="공지와 인기">']
     for bid, title, sub, items, more, moretxt in boxes:

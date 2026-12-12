@@ -1,3 +1,6 @@
+/* 밝은 배경 위 작은 글자용 색 (명도 대비 4.5:1 이상). 주황 버튼·강조는 --orange 그대로 */
+:root{--orange-ink:#C2410C; --muted-ink:#63656B}
+@media (prefers-color-scheme:dark){ :root{--orange-ink:#FF5A1F; --muted-ink:#8E9097} }
 /* 손안의도구 즐겨찾기(마이 툴박스) · 로그인 UI */
 
 /* 도구 카드의 별 */
@@ -348,7 +351,7 @@ aside.board[hidden]{display:none}
 .bx .bh{display:flex; align-items:baseline; gap:8px; margin:0 0 4px}
 .bx h2{font-size:15px!important; font-weight:800; margin:0!important; letter-spacing:-.03em; display:block!important}
 .bx h2::before{display:none!important}
-.bx .bs{font-size:12px; font-weight:700; color:var(--faint)}
+.bx .bs{font-size:12px; font-weight:700; color:var(--muted-ink)}
 .bx .bm{margin-left:auto; font-size:12.5px; font-weight:700; color:var(--muted); text-decoration:none}
 .bx .bm:hover{color:var(--ink)}
 .bx ol{list-style:none; margin:0; padding:0; counter-reset:b}
@@ -596,7 +599,7 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 .hubx h2{font-size:clamp(20px,3.4vw,24px); font-weight:800; letter-spacing:-.035em; margin:34px 0 14px}
 .hubx h2:first-child{margin-top:0}
 .hubx>p{font-size:15px; color:var(--muted); line-height:1.8; margin:0 0 12px}
-.hubx>p a{color:var(--orange); font-weight:700; text-decoration:none}
+.hubx>p a{color:var(--orange-ink); font-weight:700; text-decoration:none}
 .hx-tbl{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line); border-radius:16px; background:var(--surface)}
 .hx-tbl table{width:100%; border-collapse:collapse; font-size:14.5px; line-height:1.55}
 .hx-tbl th,.hx-tbl td{padding:11px 14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
