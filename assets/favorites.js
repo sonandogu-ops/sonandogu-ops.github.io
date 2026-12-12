@@ -682,7 +682,9 @@ function drawCal(){
     /* 형광펜: 근무는 날짜 뒤를 근무 색으로, 일정은 아래 색 띠로 (여러 날 일정은 이어서) */
     var sf=shiftOf(k); if(sf){ b.classList.add('hsh'); b.style.setProperty('--sh',SHCM2[sf.k]); var sl=el('em','shl',sf.c); b.appendChild(sl); tip.unshift('근무: '+sf.n); }
     if(mk.length){ var eb=el('span','evbs'); mk.slice(0,2).forEach(function(x){ var bb=el('i'); bb.style.background=EVC[x.c]; var multi=!x.r&&x.e>x.s; if(multi&&k>x.s&&wd!==(calPref.mon?1:0)) bb.classList.add('jl'); if(multi&&k<x.e&&wd!==(calPref.mon?0:6)) bb.classList.add('jr'); if(x.k==='t'&&x.d) bb.classList.add('dn'); eb.appendChild(bb); }); b.appendChild(eb); if(mk.length>2) b.classList.add('evmore'); }
-    b.setAttribute('aria-label',kk[1]+'월 '+d+'일'+(tip.length?' · '+tip.join(' · '):'')); if(tip.length) b.title=tip.join('\n');
+    /* 읽어 주는 이름은 화면에 보이는 글자(날짜·음력·근무)로 시작해요 (label-content-name-mismatch) */
+    var vis=[].map.call(b.querySelectorAll(':scope>i,:scope>small,:scope>em.shl'),function(x){ return x.textContent; }).filter(Boolean).join(' ');
+    b.setAttribute('aria-label',vis+', '+kk[1]+'월 '+d+'일'+(tip.length?' · '+tip.join(' · '):'')); if(tip.length) b.title=tip.join('\n');
     b.onclick=function(){ calSel=(calSel===k)?null:k; calEdit=null; drawSidebar(); var ta=sb.querySelector('.caled input'); if(ta&&!mk.length) ta.focus(); };
     g.appendChild(b); })(); });
   /* 휴대폰에서 좌우로 밀어 달 넘기기 */

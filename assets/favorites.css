@@ -1,6 +1,6 @@
 /* 밝은 배경 위 작은 글자용 색 (명도 대비 4.5:1 이상). 주황 버튼·강조는 --orange 그대로 */
-:root{--orange-ink:#C2410C; --muted-ink:#63656B}
-@media (prefers-color-scheme:dark){ :root{--orange-ink:#FF5A1F; --muted-ink:#8E9097} }
+:root{--orange-ink:#C2410C; --muted-ink:#63656B; --hol-ink:#CC3248}
+@media (prefers-color-scheme:dark){ :root{--orange-ink:#FF5A1F; --muted-ink:#8E9097; --hol-ink:#E5485E} }
 /* 손안의도구 즐겨찾기(마이 툴박스) · 로그인 UI */
 
 /* 도구 카드의 별 */
@@ -288,7 +288,7 @@ html{scroll-behavior:smooth}
 .sbwho{display:flex; align-items:center; gap:10px}
 .sbwho img{width:34px; height:34px; object-fit:contain}
 .sbwho b{display:block; font-size:15.5px; font-weight:850; letter-spacing:-.04em; line-height:1.2}
-.sbwho span{display:block; font-size:12px; font-weight:700; color:var(--faint)}
+.sbwho span{display:block; font-size:12px; font-weight:700; color:var(--muted-ink)}
 .sbx{width:34px; height:34px; display:grid; place-items:center; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:50%; cursor:pointer}
 .sbx:hover{color:var(--ink); border-color:var(--ink)}
 .sbx svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
@@ -298,8 +298,8 @@ html{scroll-behavior:smooth}
 .sbtabs button small{font-size:11.5px; font-weight:800; opacity:.7}
 .sbtabs button[aria-pressed="true"]{color:var(--ink); background:var(--surface); box-shadow:0 2px 8px -4px rgba(0,0,0,.25)}
 .sbpane{padding:6px 2px 2px; max-height:240px; overflow:auto}
-.sbempty{margin:6px 8px 8px; font-size:12.5px; color:var(--faint); line-height:1.5}
-.sbt{margin:0 6px 6px; font-size:12px; font-weight:800; color:var(--faint); letter-spacing:.02em}
+.sbempty{margin:6px 8px 8px; font-size:12.5px; color:var(--muted-ink); line-height:1.5}
+.sbt{margin:0 6px 6px; font-size:12px; font-weight:800; color:var(--muted-ink); letter-spacing:.02em}
 .sbcat{margin:0 0 4px}
 .sbcat summary{display:flex; align-items:center; gap:10px; padding:7px 8px; border-radius:14px; cursor:pointer; list-style:none}
 .sbcat summary::-webkit-details-marker{display:none}
@@ -406,7 +406,7 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 .calg .sun{color:#E5485E} .calg .sat{color:#2F66F0}
 .cald{position:relative; height:28px; font:inherit; font-size:12px; font-weight:650; color:var(--ink); background:none; border:0; border-radius:8px; cursor:pointer; font-variant-numeric:tabular-nums}
 .cald:hover{background:var(--field)}
-.cald.hol{color:#E5485E} .cald.sat{color:#2F66F0}
+.cald.hol{color:var(--hol-ink)} .cald.sat{color:#2F66F0}
 .cald.today{box-shadow:0 0 0 1.5px var(--orange) inset; font-weight:850}
 .cald.sel{background:var(--ink); color:var(--bg)!important}
 .cald.hasd::after,.cald.hasm::before{content:""; position:absolute; bottom:3px; width:4px; height:4px; border-radius:50%}
@@ -423,7 +423,7 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 .caledb button{font:inherit; font-size:12px; font-weight:800; border-radius:8px; padding:5px 10px; cursor:pointer; border:1px solid var(--line); background:var(--surface); color:var(--muted)}
 .caledb .sv{color:#fff; background:var(--orange); border-color:var(--orange)}
 .caledb .cl{margin-left:auto}
-.calnote{margin:6px 2px 2px; font-size:11.5px; line-height:1.5; color:var(--faint)}
+.calnote{margin:6px 2px 2px; font-size:11.5px; line-height:1.5; color:var(--muted-ink)}
 .calup{list-style:none; margin:8px 0 2px; padding:6px 0 0; border-top:1px solid var(--line)}
 .calup li{display:flex; align-items:center; gap:8px; padding:4px 2px; font-size:12.5px; color:var(--ink); cursor:pointer; border-radius:8px}
 .calup li:hover{background:var(--field)}
@@ -450,7 +450,7 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 .cald.sel small{color:var(--bg); opacity:.75}
 .calg.lun .cald.hasd::after,.calg.lun .cald.hasm::before{bottom:2px}
 .calhol{display:flex; flex-wrap:wrap; gap:4px; margin:6px 0 0}
-.calhol button{font:inherit; font-size:11px; font-weight:750; color:#E5485E; background:rgba(229,72,94,.08); border:0; border-radius:999px; padding:3px 8px; cursor:pointer}
+.calhol button{font:inherit; font-size:11px; font-weight:750; color:var(--hol-ink); background:rgba(229,72,94,.08); border:0; border-radius:999px; padding:3px 8px; cursor:pointer}
 .caledh em{font-style:normal; font-size:11.5px; font-weight:700; color:var(--muted)}
 .calml{list-style:none; margin:0 0 6px; padding:0; display:flex; flex-direction:column; gap:4px}
 .calml li{display:flex; align-items:center; gap:6px; background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:5px 6px 5px 8px; font-size:12.5px}
@@ -528,8 +528,8 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 .sbage .ager{display:flex; gap:6px}
 .sbage .ager input{flex:1; min-width:0; font:inherit; font-size:13px; color:var(--ink); background:var(--field); border:1px solid var(--line); border-radius:9px; padding:6px 8px; color-scheme:light dark}
 .sbage .ager button{flex:none; font:inherit; font-size:12px; font-weight:800; border-radius:9px; padding:6px 10px; cursor:pointer; border:1px solid var(--line); background:var(--surface); color:var(--muted)}
-.sbage .ager .sv{color:#fff; background:var(--orange); border-color:var(--orange)}
-.sbage .agen{margin:6px 2px 0; font-size:11px; line-height:1.5; color:var(--faint)}
+.sbage .ager .sv{color:#fff; background:#C2410C; border-color:#C2410C}
+.sbage .agen{margin:6px 2px 0; font-size:11px; line-height:1.5; color:var(--muted-ink)}
 .sbage .aget{display:flex; align-items:center; gap:10px}
 .sbage .agem{display:flex; align-items:baseline; gap:2px; text-decoration:none; color:var(--ink)}
 .sbage .agem b{font-size:26px; font-weight:900; letter-spacing:-.04em; line-height:1}
