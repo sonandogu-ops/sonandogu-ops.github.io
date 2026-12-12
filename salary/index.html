@@ -408,7 +408,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
         <ul class="ms" id="ms" hidden></ul>
         <div class="endo" id="endo" data-p="abacus"><img src="/assets/endo/abacus.webp" width="64" height="64" alt="손안의도구 마스코트 엔도"><div class="say">연봉만 넣으면 바로 계산해 드릴게요!</div></div>
         <div class="acts2"><button id="share" data-share="결과 공유" disabled>결과 복사</button><button class="sb" id="reset">초기화</button></div>
-        <div class="nextc" id="nextc" hidden><span>이 연봉으로 이어서</span><a id="toYe" href="/year-end-tax/">연말정산 환급 →</a><a id="toSev" href="/severance/">퇴직금 →</a></div>
+        <div class="nextc" id="nextc" hidden><span>이 연봉으로 이어서</span><a id="toYe" href="/year-end-tax/">연말정산 환급 →</a><a id="toIns" href="/insurance/">4대보험 →</a><a id="toUe" href="/unemployment/">실업급여 →</a><a id="toSev" href="/severance/">퇴직금 →</a></div>
       </div>
     </aside>
   </div>
@@ -589,6 +589,8 @@ ui(); run();
   const go=(e,path,key,m)=>{ if(!window.SonShare||!SonShare.handoff) return; e.preventDefault(); location.href=SonShare.handoff(path,key,m,'연봉 계산기'); };
   $('toYe').onclick=e=>{ const g=Math.max(0, annual()-num(S.nt)*12); go(e,'/year-end-tax/','sonandogu-yearend-v1',{amt:comma(g),fam:S.family,kids:S.child,kids8:S.child,paid:''}); };
   $('toSev').onclick=e=>{ go(e,'/severance/','sonandogu-severance-v1',{wmode:'even',wg:comma(monthlyOf())}); };
+  $('toIns').onclick=e=>{ go(e,'/insurance/','sonandogu-ins-v1',{amount:comma(monthlyOf()),nt:comma(num(S.nt)),nop:!!S.nop}); };
+  $('toUe').onclick=e=>{ go(e,'/unemployment/','sonandogu-unemp-v1',{wg:comma(monthlyOf())}); };
 })();
 </script>
 <section class="cmts" data-page="/salary/" data-kind="tool"></section>
