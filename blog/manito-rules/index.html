@@ -47,7 +47,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -162,7 +162,8 @@ td:last-child,th:last-child{text-align:right}
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="손안의도구 블로그" href="/blog/rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://sonandogu.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "마니또, 종이 제비로 뽑으면 왜 자꾸 다시 뽑을까", "item": "https://sonandogu.com/blog/manito-rules/"}]}</script>
 </head>
@@ -172,6 +173,7 @@ td:last-child,th:last-child{text-align:right}
   <div class="crumb"><a href="/blog/">블로그</a> / 모임 놀이</div>
   <h1>마니또, 종이 제비로 뽑으면<br>왜 자꾸 다시 뽑을까</h1>
   <p class="meta pub"><time datetime="2026-11-09">2026년 11월 9일</time><span class="rt"> · 3분 읽기</span></p>
+  <div class="tcard"><span class="tc-k">이 글의 도구</span><a href="/party/manito/">마니또 뽑기</a><span class="tc-d">자기 이름 안 걸리게 몰래 확인</span></div>
 
   <figure class="ill" aria-label="여섯 사람이 원 모양으로 이어져 각자 정확히 한 명에게 선물하고 한 명에게 받는다">
     <svg viewBox="0 0 640 282">
@@ -198,6 +200,8 @@ td:last-child,th:last-child{text-align:right}
     <thead><tr><th>참가자</th><th>이름을 나누는 방법</th><th>자기 이름이 안 걸리는 경우</th><th>누군가 걸릴 확률</th></tr></thead>
     <tbody><tr><td>3명</td><td>6가지</td><td>2가지</td><td><b>66.7%</b></td></tr><tr><td>4명</td><td>24가지</td><td>9가지</td><td><b>62.5%</b></td></tr><tr><td>5명</td><td>120가지</td><td>44가지</td><td><b>63.3%</b></td></tr><tr><td>6명</td><td>720가지</td><td>265가지</td><td><b>63.2%</b></td></tr><tr><td>8명</td><td>40,320가지</td><td>14,833가지</td><td><b>63.2%</b></td></tr><tr><td>10명</td><td>3,628,800가지</td><td>1,334,961가지</td><td><b>63.2%</b></td></tr></tbody>
   </table></div>
+  <p class="icta">직접 해보기 <a href="/party/manito/">마니또 뽑기</a></p>
+  <div class="ad" data-slot="post-cta-below" data-unit="sonandogu-post-cta-below" style="min-height:250px" aria-hidden="true"></div>
 
   <h2 id="s2">다시 뽑으면 해결될까요</h2>
   <p>걸린 사람만 다시 뽑게 하면 되지 않을까 싶지만, 문제가 생겨요. 자기 이름을 뽑은 사람이 이미 이름을 공개해 버려서 다른 사람이 어떤 이름이 남았는지 추측할 수 있게 되고, 남은 사람들 사이의 확률도 처음과 달라져요. 마지막 한 장이 자기 이름이면 처음부터 전부 다시 해야 해요. 정체를 숨기는 게 핵심인 마니또에서는 매끄럽지 않은 방법이에요.</p>
@@ -246,7 +250,8 @@ td:last-child,th:last-child{text-align:right}
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+<script src="/assets/post-cta.js?v=1" defer></script>
 </body>
 </html>

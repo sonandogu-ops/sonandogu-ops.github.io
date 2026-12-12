@@ -46,7 +46,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -64,6 +64,9 @@ footer b{color:var(--ink); font-weight:800; letter-spacing:-.03em}
 .hero h1{font-size:clamp(40px,9vw,72px); font-weight:800; letter-spacing:-.055em; line-height:1.04; margin:0 0 18px}
 .hero h1 span{color:var(--faint)}
 .hero p{font-size:18px; color:var(--muted); margin:0; max-width:28em}
+.hero h1.hk{font-size:clamp(26px,5.2vw,40px); line-height:1.25; letter-spacing:-.045em; margin:0 0 10px}
+.hero p.slg{font-size:clamp(22px,4.6vw,32px); font-weight:800; color:var(--ink); letter-spacing:-.045em; line-height:1.2; margin:0 0 12px}
+.hero p.slg span{color:var(--faint)}
 .grid{display:grid; gap:12px; grid-template-columns:1fr}
 @media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -111,14 +114,16 @@ footer .fl a:hover{color:var(--ink)}
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "팀 나누기, 룰렛, 제비뽑기, 사다리타기 중 무엇을 고르면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "사람을 여러 팀으로 나눠야 하면 팀 나누기, 선택지 중 하나를 골라야 하면 룰렛, 여러 명 중 일부만 뽑아야 하면 제비뽑기, 사람마다 결과를 하나씩 짝지어야 하면 사다리타기, 서로에게 몰래 선물할 짝을 정해야 하면 마니또 뽑기가 잘 맞아요."}}, {"@type": "Question", "name": "결과를 미리 알거나 조작할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 결과는 브라우저의 보안 난수로 정해져서 미리 알 수도, 조작할 수도 없어요. 룰렛의 모든 칸과 제비뽑기의 모든 카드는 당첨 확률이 똑같아요."}}, {"@type": "Question", "name": "가입하거나 앱을 설치해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 휴대폰이나 컴퓨터 브라우저에서 바로 쓸 수 있고 회원가입은 필요 없어요. 자주 쓰는 도구는 별을 눌러 첫 화면에 고정해 둘 수 있고, 로그인하면 다른 기기에서도 같은 목록이 보여요."}}, {"@type": "Question", "name": "적어 넣은 이름은 서버로 전송되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 적어 넣은 이름과 항목은 이 기기의 브라우저 안에서만 쓰이고 서버로 보내지 않아요. 다음에 다시 쓰기 편하도록 이 기기에만 저장되는 항목도 있어요."}}, {"@type": "Question", "name": "점심 메뉴나 커피 내기는 어떤 도구가 좋을까요?", "acceptedAnswer": {"@type": "Answer", "text": "후보를 적고 한 번에 하나를 고르는 룰렛이 가장 잘 맞아요. 칸은 최대 16개이고, 결과가 나온 뒤 \"빼고 다시\"를 누르면 순서도 정할 수 있어요."}}]}</script>
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 </head>
 <body>
 <header class="top"><div class="in"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF4A12"/></linearGradient><radialGradient id="lw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient><clipPath id="lc"><rect width="26" height="26" rx="8"/></clipPath></defs> <rect width="26" height="26" rx="8" fill="url(#lg)"/> <g clip-path="url(#lc)"> <circle cx="13.6" cy="9.4" r="6.4" fill="url(#lw)"/> <g stroke="#FFF1B8" stroke-width=".9" stroke-linecap="round" opacity=".9"><path d="M7.4 4.2l1 1.1M19.8 4.2l-1 1.1M5.6 9.6h1.5M20.1 9.6h1.5"/></g> <path transform="translate(13.6 9.3) scale(1.22) translate(-13.6 -9.3)" d="M13.6 4.6l1.45 3 3.3.45-2.4 2.3.6 3.25-2.95-1.6-2.95 1.6.6-3.25-2.4-2.3 3.3-.45z" fill="#FFE07A" stroke="#FFFFFF" stroke-width=".75" stroke-linejoin="round"/> <path d="M1.6 27C3.4 22.4 5.8 19.7 9.4 18.9l6.8-1.5c1.6-.35 3.1-1.4 4.3-2.8.9-1 2.5-.2 1.9 1.1-1.3 2.9-3.8 5.6-6.9 6.6l-4.4 1.2c-1.7.45-2.9 1.9-3.6 3.5z" fill="#FFFFFF"/> <path d="M10.6 20.6l5.2-1.1" stroke="#FFB48A" stroke-width=".7" stroke-linecap="round"/> </g></svg>손안의도구</a><nav style="display:flex;gap:18px"><a href="/blog/">블로그</a><a href="/"><span class="nw">전체 </span>도구</a><a href="/my/">MY</a></nav></div></header>
 <div class="container">
   <section class="hero">
     <div class="crumb"><a href="/">전체 도구</a> / 모임 놀이</div>
-    <h1>정하기 어려울 땐,<br><span>폰 하나로.</span></h1>
+    <h1 class="hk">팀 나누기·<wbr>룰렛·<wbr>사다리·<br class="mb">제비뽑기·<wbr>마니또</h1>
+    <p class="slg">정하기 어려울 땐, <span>폰 하나로.</span></p>
     <p>편 가르기, 메뉴 고르기, 벌칙 정하기. 모인 자리에서 바로 꺼내 쓰는 놀이 도구.</p>
   </section>
   <main class="grid">
@@ -156,6 +161,28 @@ footer .fl a:hover{color:var(--ink)}
       <a href="/party/lots/"><b>제비뽑기</b><span>여럿 중 일부만 뽑아야 할 때 써요. 폰을 돌려가며 카드를 한 장씩 뒤집고, 몇 번째로 뽑아도 당첨 확률은 같아요.</span></a>
       <a href="/party/manito/"><b>마니또 뽑기</b><span>서로에게 몰래 선물할 짝을 정해야 할 때 써요. 자기 이름이 걸리지 않게 짝을 만들고, 폰을 돌려가며 각자 자기 마니또만 몰래 확인해요. 커플이나 같은 팀은 서로 안 걸리게 지정할 수 있어요.</span></a> <a href="/party/ladder/"><b>사다리타기</b><span>사람마다 결과를 하나씩 짝지어야 할 때 써요. 결과를 먼저 공평하게 섞은 뒤 사다리를 그려서, 어느 자리를 골라도 유불리가 없어요.</span></a>
     </div>
+    <h2>상황별로 뭘 고를까</h2>
+    <div class="hx-tbl"><table>
+      <thead><tr><th>이럴 때</th><th>이 도구</th><th>이렇게 써요</th></tr></thead>
+      <tbody>
+        <tr><td>조별과제, 동아리처럼 여럿을 팀으로 나눌 때</td><td>팀 나누기</td><td>팀 개수나 팀당 인원만 정하면 팀 사이 인원 차이가 한 명을 넘지 않게 나눠요</td></tr>
+        <tr><td>점심 메뉴, 커피 내기, 갈 곳 고르기</td><td>룰렛 돌리기</td><td>후보를 최대 16칸까지 적고 한 번 돌려요. "빼고 다시"로 순서도 정해요</td></tr>
+        <tr><td>청소 당번, 발표 순서처럼 사람마다 결과가 하나씩일 때</td><td>사다리타기</td><td>결과를 먼저 섞은 뒤 사다리를 그려서 어느 자리를 골라도 유불리가 없어요</td></tr>
+        <tr><td>여럿 중 몇 명만 뽑을 때</td><td>제비뽑기</td><td>폰을 돌려가며 카드를 한 장씩 뒤집어요. 몇 번째로 뽑아도 확률은 같아요</td></tr>
+        <tr><td>연말 선물 교환</td><td>마니또 뽑기</td><td>자기 이름이 걸리지 않게 짝을 만들고, 각자 자기 마니또만 몰래 확인해요</td></tr>
+        <tr><td>경품 추첨, 번호 뽑기</td><td>랜덤 숫자 뽑기</td><td>범위를 정하고 번호를 뽑거나 당첨자를 추첨해요</td></tr>
+      </tbody>
+    </table></div>
+    <p>모임에서 제일 오래 걸리는 건 정하는 시간이에요. 누가 어느 팀에 갈지, 뭘 먹을지, 누가 살지. 한 사람이 정하면 뒷말이 나오고, 다 같이 정하려면 끝이 안 나요. 이럴 때 폰을 꺼내 무작위로 정하면 결과에 다들 수긍하기 쉬워요.</p>
+    <p>여기 있는 도구는 누가 돌려도 같은 확률이에요. 제비뽑기에서 몇 번째로 뽑아도 당첨 확률이 같고, 룰렛의 모든 칸도 걸릴 확률이 똑같아요. 그래서 먼저 뽑겠다고 다툴 필요가 없어요.</p>
+    <p>조별과제라면 팀을 나눈 다음 조 이름까지 정해야 하죠. <a href="/blog/team-name-ideas/">조 이름 추천</a> 글에 공식 5가지와 예시를 정리해 두었어요. 후보가 여러 개면 룰렛에 넣고 한 번에 정하면 돼요.</p>
+    <p>모임이 끝나면 정산이 남아요. <a href="/dutch/">더치페이 계산기</a>에 금액과 인원을 넣으면 N빵 정산에 송금 메시지까지 만들어 줘요. 다음 모임 날짜를 잡았다면 <a href="/date/">날짜 계산기</a>로 D-day를 세어 둘 수도 있어요.</p>
+    <h2>이럴 때 씁니다</h2>
+    <div class="hx-use">
+      <div><b>조별과제 첫 모임</b><p>팀 나누기에 조원 이름을 적고 팀 개수를 정하면 바로 팀이 나와요. 결과를 복사해 단톡방에 올리면 끝이에요.</p></div>
+      <div><b>회식·점심 메뉴</b><p>후보 메뉴를 룰렛에 적고 한 번 돌려요. 결과가 나온 뒤 "빼고 다시"를 누르면 2순위, 3순위도 정할 수 있어요.</p></div>
+      <div><b>연말 선물 교환</b><p>마니또 뽑기로 짝을 정하고 폰을 돌려가며 각자 자기 마니또만 확인해요. 커플이나 같은 팀은 서로 안 걸리게 지정할 수 있어요.</p></div>
+    </div>
     <h2>모두 같은 원칙으로 만들었어요</h2>
     <p>결과는 브라우저의 보안 난수로 정해서 미리 알 수도, 조작할 수도 없어요. 적어 넣은 이름과 항목은 이 기기의 브라우저 안에서만 쓰이고 서버로 보내지 않아요.</p>
     <p>가입 없이 바로 쓸 수 있고, 자주 쓰는 도구는 별을 눌러 첫 화면의 내 툴박스에 고정해 둘 수 있어요. 결과는 복사해서 단톡방에 바로 붙여넣을 수 있고, 휴대폰 한 대만 있으면 모임 자리에서 충분히 돌아가요.</p>
@@ -172,7 +199,7 @@ footer .fl a:hover{color:var(--ink)}
 </div>
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 </body>

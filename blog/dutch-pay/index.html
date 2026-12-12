@@ -47,7 +47,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -160,7 +160,8 @@ td:last-child,th:last-child{text-align:right}
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="손안의도구 블로그" href="/blog/rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://sonandogu.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "N빵하면 왜 꼭 누군가 서운할까?", "item": "https://sonandogu.com/blog/dutch-pay/"}]}</script>
 </head>
@@ -170,6 +171,7 @@ td:last-child,th:last-child{text-align:right}
   <div class="crumb"><a href="/blog/">블로그</a> / 생활 계산</div>
   <h1>N빵하면 왜 꼭<br>누군가 서운할까?</h1>
   <p class="meta pub"><time datetime="2026-11-02">2026년 11월 2일</time><span class="rt"> · 4분 읽기</span></p>
+  <div class="tcard"><span class="tc-k">이 글의 계산기</span><a href="/dutch/">더치페이 계산기</a><span class="tc-d">N빵 정산, 송금 메시지까지</span></div>
 
   <figure class="ill" aria-label="네 명이 서로 주고받으면 송금이 여섯 번까지 생기지만, 정리하면 두세 번으로 줄어든다">
     <svg viewBox="0 0 640 300">
@@ -221,6 +223,8 @@ td:last-child,th:last-child{text-align:right}
       <tr><td>수진</td><td>0</td><td>30,000</td><td>−30,000 보내기</td></tr>
     </tbody>
   </table></div>
+  <p class="icta">내 숫자로 계산하기 <a href="/dutch/">더치페이 계산기</a></p>
+  <div class="ad" data-slot="post-cta-below" data-unit="sonandogu-post-cta-below" style="min-height:250px" aria-hidden="true"></div>
   <p>자기 몫은 고기 30,000원, 맥주 15,000원, 택시 8,000원을 각자 해당하는 만큼만 더한 거예요. 이제 민수가 영희에게 37,000원, 수진이가 영희에게 30,000원을 보내면 끝이에요. 철수는 낸 만큼 먹었으니 주고받을 게 없고요. 결제한 사람이 셋인데도 송금은 딱 두 번이면 돼요.</p>
   <p>이걸 그냥 N빵했다면 총액 181,000원을 넷이 나눠 한 사람당 45,250원이었을 거예요. 술 한 방울 안 마시고 택시도 안 탄 수진이가 15,250원을 더 내는 셈이죠. 서운함이 어디서 오는지 숫자로 보면 확실히 보여요.</p>
 
@@ -254,6 +258,7 @@ td:last-child,th:last-child{text-align:right}
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
+<script src="/assets/post-cta.js?v=1" defer></script>
 </body>
 </html>

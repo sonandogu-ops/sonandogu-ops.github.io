@@ -49,7 +49,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -418,7 +418,8 @@ footer .fl a:hover{color:var(--ink)}
 }
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
 <script src="/assets/toolbar.js?v=5" data-keys="sonandogu-gpa-v1" data-anchor="share"></script>
@@ -518,6 +519,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <div class="f"><h3>전공 평점</h3><p>과목에 전공을 표시하면 전공 과목만 모은 평점을 따로 보여드려요. 대학원이나 일부 장학금은 전공 평점을 봐요.</p></div>
       <div class="f"><h3>반올림과 버림</h3><p>대부분 소수점 셋째 자리에서 반올림하지만, 버림을 쓰는 학교도 있어요. 0.01 차이가 중요할 땐 학교 포털 값을 기준으로 하세요.</p></div>
     </div>
+    <div class="rel"><b>취업 서류 쓸 때</b><a href="/blog/resume-char-count/">자소서 글자수, 줄바꿈과 공백까지 세는 법 →</a></div>
     <div class="faq">
       <h2>자주 묻는 질문</h2>
       <details><summary>평점은 어떻게 계산하나요?</summary><p>과목마다 학점 수에 성적 점수를 곱해 모두 더한 뒤, 평점에 들어가는 학점 수로 나눠요. 3학점 A+(4.5)와 2학점 B0(3.0)이면 (13.5 + 6) ÷ 5 = 3.90이에요.</p></details><details><summary>4.5 만점과 4.3 만점은 무엇이 다른가요?</summary><p>4.5 만점은 A+, A0, B+처럼 플러스와 영(0)으로 나누고, 4.3 만점은 A+, A0, A-처럼 마이너스까지 써서 등급을 더 잘게 나눠요. 어느 쪽을 쓰는지는 학교마다 달라요.</p></details><details><summary>4.5 만점 평점을 4.3 만점으로 바꾸려면요?</summary><p>가장 흔한 방법은 비례 환산이에요. 내 평점 ÷ 4.5 × 4.3으로, 3.8이면 약 3.63이 돼요. 다만 기업이나 대학원마다 자체 환산표를 쓰는 곳도 있으니 지원 요강을 꼭 확인하세요.</p></details><details><summary>100점 만점으로는 어떻게 바꾸나요?</summary><p>이 계산기는 평점 ÷ 만점 × 100으로 비례 환산해요. 학교마다 성적증명서에 적는 백분위 환산식이 따로 있는 경우가 많으니, 제출용 점수는 학교 기준을 따르세요.</p></details><details><summary>F를 받은 과목도 평점에 들어가나요?</summary><p>네. F는 0점으로 평점에 들어가서 평균을 낮추고, 취득 학점에서는 빠져요. 재수강해서 성적을 바꾸면 이전 F는 대부분 평점 계산에서 빠지지만, 학교 규정을 한번 확인하세요.</p></details><details><summary>재수강하면 누적 평점은 어떻게 바뀌나요?</summary><p>이전 성적의 학점과 점수를 누적에서 빼고 새 성적으로 다시 계산해요. 과목을 재수강으로 표시하고 이전 성적을 고르면 그렇게 계산해 드려요. 학교마다 재수강 최고 성적을 A0나 B+로 제한하기도 해요.</p></details><details><summary>입력한 성적은 저장되나요?</summary><p>다음에 이어서 쓰기 편하도록 이 기기의 브라우저에만 저장돼요. 서버로는 보내지 않아요.</p></details>
@@ -665,6 +667,6 @@ ui(); run();
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
 </body>
 </html>

@@ -47,7 +47,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -160,7 +160,8 @@ td:last-child,th:last-child{text-align:right}
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="손안의도구 블로그" href="/blog/rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://sonandogu.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "3만 원 넘으면 간이영수증은 쓸모없을까?", "item": "https://sonandogu.com/blog/simple-receipt/"}]}</script>
 </head>
@@ -170,6 +171,7 @@ td:last-child,th:last-child{text-align:right}
   <div class="crumb"><a href="/blog/">블로그</a> / 세금 상식</div>
   <h1>3만 원 넘으면<br>간이영수증은 쓸모없을까?</h1>
   <p class="meta pub"><time datetime="2026-11-02">2026년 11월 2일</time><span class="rt"> · 4분 읽기</span></p>
+  <div class="tcard"><span class="tc-k">이 글의 도구</span><a href="/receipt/">간이영수증 작성기</a><span class="tc-d">한글 금액 자동, 이미지·PDF 저장</span></div>
 
   <figure class="ill" aria-label="3만 원 이하는 간이영수증으로 충분하고, 3만 원을 넘으면 적격증빙이 필요하다는 기준선 그림">
     <svg viewBox="0 0 640 280">
@@ -217,6 +219,8 @@ td:last-child,th:last-child{text-align:right}
   <h2 id="s3">4만 원을 2만 원씩 두 장으로 나누면?</h2>
   <p>한 번쯤 떠올려볼 만한 꼼수예요. 하지만 한 번의 거래를 쪼개서 영수증을 여러 장 받아도, 세법은 실제 거래 단위로 판단해요. 같은 날 같은 가게에서 한 번에 산 물건이라면 영수증 장수와 상관없이 한 건으로 봐요. 오히려 쪼갠 흔적이 남으면 의심만 사니 하지 않는 게 좋아요.</p>
 
+  <p class="icta">직접 해보기 <a href="/receipt/">간이영수증 작성기</a></p>
+  <div class="ad" data-slot="post-cta-below" data-unit="sonandogu-post-cta-below" style="min-height:250px" aria-hidden="true"></div>
   <h2 id="s4">그럼 3만 원이 넘을 땐 어떻게 해요?</h2>
   <p>가장 간단한 건 카드로 결제하는 거예요. 사업용 카드로 긁으면 그 자체로 적격증빙이 돼요. 현금을 내야 한다면 "지출증빙용 현금영수증"을 요청하세요. 휴대폰 번호 대신 사업자등록번호로 발급받는 거라 소득공제용과는 달라요.</p>
   <p>어쩔 수 없이 간이영수증만 받았다면 계좌이체 내역이나 거래명세서처럼 거래 사실을 보여줄 자료를 함께 보관해두세요. 가산세 2%를 내더라도 비용으로는 인정받을 수 있어서, 대부분은 그게 이득이에요.</p>
@@ -257,6 +261,7 @@ td:last-child,th:last-child{text-align:right}
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
+<script src="/assets/post-cta.js?v=1" defer></script>
 </body>
 </html>

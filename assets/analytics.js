@@ -16,4 +16,15 @@
   s.src='https://static.cloudflareinsights.com/beacon.min.js';
   s.setAttribute('data-cf-beacon',JSON.stringify({token:TOKEN}));
   document.head.appendChild(s);
+
+  // Google Analytics 4 (웹 스트림 '손안의도구 웹'). 위와 같은 조건(실제 주소·사람 방문·내 방문 제외)에서만 켠다.
+  // 페이지 조회(page_view)와 GA4 기본 향상된 측정만 쓰고, 광고·리마케팅 신호와 맞춤 이벤트는 쓰지 않는다.
+  var GA4='G-5KQKV1HT7S';
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=window.gtag||function(){ window.dataLayer.push(arguments); };
+  window.gtag('js',new Date());
+  window.gtag('config',GA4,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  var g=document.createElement('script'); g.async=true;
+  g.src='https://www.googletagmanager.com/gtag/js?id='+GA4;
+  document.head.appendChild(g);
 })();

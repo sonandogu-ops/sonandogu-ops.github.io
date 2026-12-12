@@ -47,7 +47,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -164,7 +164,8 @@ td:last-child,th:last-child{text-align:right}
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="손안의도구 블로그" href="/blog/rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://sonandogu.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "제비뽑기, 밋밋하다면 문구와 연출부터 바꿔 보세요", "item": "https://sonandogu.com/blog/lots-ideas/"}]}</script>
 </head>
@@ -174,6 +175,7 @@ td:last-child,th:last-child{text-align:right}
   <div class="crumb"><a href="/blog/">블로그</a> / 모임 놀이</div>
   <h1>제비뽑기, 밋밋하다면<br>문구와 연출부터 바꿔 보세요</h1>
   <p class="meta pub"><time datetime="2026-11-09">2026년 11월 9일</time><span class="rt"> · 4분 읽기</span></p>
+  <div class="tcard"><span class="tc-k">이 글의 도구</span><a href="/party/lots/">제비뽑기</a><span class="tc-d">한 장씩 뒤집는 두근두근 추첨</span></div>
 
   <figure class="ill" aria-label="제비뽑기 카드에 꽝 대신 미션 문구를 적은 세 장의 카드">
     <svg viewBox="0 0 640 250">
@@ -208,6 +210,8 @@ td:last-child,th:last-child{text-align:right}
   <p>벌칙이 걸린 제비뽑기는 선을 잘 지켜야 해요. 웃자고 한 일이 누군가에게는 부담이 될 수 있어서, 시작하기 전에 몇 가지만 약속해 두면 좋아요.</p>
   <p>첫째, 돈이나 몸에 부담이 가는 벌칙은 피해요. 술을 마시거나 비싼 것을 사는 벌칙은 빠지는 게 마음 편해요. 둘째, 놀림이 되지 않게 해요. 모두가 같이 웃을 수 있어야 벌칙이에요. 셋째, 뽑기 전에 규칙을 정해요. 결과를 본 뒤에 벌칙을 정하면 분위기가 어색해져요. 부담 없는 벌칙으로는 노래 한 소절 부르기, 옆 사람 칭찬 세 가지 하기, 단체 사진 찍어 주기, 다음 모임 장소 정하기, 커피 한 잔 심부름 정도가 무난해요.</p>
 
+  <p class="icta">직접 해보기 <a href="/party/lots/">제비뽑기</a></p>
+  <div class="ad" data-slot="post-cta-below" data-unit="sonandogu-post-cta-below" style="min-height:250px" aria-hidden="true"></div>
   <h2 id="s4">제비뽑기가 어울리는 상황</h2>
   <p>제비뽑기는 <strong>누가 걸려도 부담이 비슷한 일</strong>을 정할 때 가장 잘 맞아요. 발표 순서, 청소나 정리 당번, 간식 담당, 건배사 순서처럼요. 반대로 일정이나 맡을 역할처럼 사람마다 사정이 다른 일은 먼저 이야기로 조율하고, 조율하고 남은 부분만 제비뽑기로 정하는 게 좋아요. 사정이 있는 사람이 벌칙 카드를 뽑으면 재미가 아니라 불편함이 남기 때문이에요.</p>
 
@@ -230,7 +234,7 @@ td:last-child,th:last-child{text-align:right}
   <p>서로에게 몰래 선물할 짝을 정해야 한다면 제비뽑기보다 <a href="/party/manito/">마니또 뽑기</a>가 더 잘 맞아요. 종이로 뽑으면 자주 다시 뽑아야 하는 이유는 <a href="/blog/manito-rules/">마니또 글</a>에서 확률로 풀어 봤어요.</p>
 
   <!-- more:start -->
-  <nav class="more" aria-label="이 주제의 다른 글"><b>이 주제의 다른 글</b><a href="/blog/manito-rules/"><span>모임 놀이</span>마니또, 종이 제비로 뽑으면 왜 자꾸 다시 뽑을까</a><a href="/blog/team-picking/"><span>모임 놀이</span>팀 정하기, 왜 늘 누군가 서운할까</a><a href="/blog/team-name-ideas/"><span>모임 놀이</span>조 이름, 뭐로 할지 모르겠다면 공식부터 써 보세요</a></nav>
+  <nav class="more" aria-label="이 주제의 다른 글"><b>이 주제의 다른 글</b><a href="/blog/manito-rules/"><span>모임 놀이</span>마니또, 종이 제비로 뽑으면 왜 자꾸 다시 뽑을까</a><a href="/blog/team-picking/"><span>모임 놀이</span>팀 정하기, 왜 늘 누군가 서운할까</a><a href="/blog/team-name-ideas/"><span>모임 놀이</span>조 이름 추천: 조별과제 팀 이름, 공식 5가지로 바로 정하기</a></nav>
   <!-- more:end -->
   <nav class="next" aria-label="관련 글과 도구"><a href="/party/lots/"><span><strong>제비뽑기</strong><span>한 장씩 뒤집는 두근두근 추첨</span></span><i>→</i></a><a href="/party/ladder/"><span><strong>사다리타기</strong><span>이름을 누르면 길이 그려져요</span></span><i>→</i></a></nav>
   <div data-comments data-kind="comment" data-page="/blog/lots-ideas/"></div>
@@ -242,7 +246,8 @@ td:last-child,th:last-child{text-align:right}
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+<script src="/assets/post-cta.js?v=1" defer></script>
 </body>
 </html>

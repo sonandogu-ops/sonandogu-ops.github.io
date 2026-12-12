@@ -47,7 +47,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -160,7 +160,8 @@ td:last-child,th:last-child{text-align:right}
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="손안의도구 블로그" href="/blog/rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://sonandogu.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "윷놀이 하다 싸우는 이유, 집집마다 규칙이 달라서예요", "item": "https://sonandogu.com/blog/yut-rules/"}]}</script>
 </head>
@@ -170,6 +171,7 @@ td:last-child,th:last-child{text-align:right}
   <div class="crumb"><a href="/blog/">블로그</a> / 전통 놀이</div>
   <h1>윷놀이 하다 싸우는 이유,<br>집집마다 규칙이 달라서예요</h1>
   <p class="meta pub"><time datetime="2026-11-02">2026년 11월 2일</time><span class="rt"> · 6분 읽기</span></p>
+  <div class="tcard"><span class="tc-k">이 글의 도구</span><a href="/traditional/yut/">온라인 윷놀이</a><span class="tc-d">윷판, 십이지 말, 2~4팀 대결</span></div>
 
   <figure class="ill" aria-label="윷판 그림. 모서리에 멈추면 대각선 지름길로 간다">
     <svg viewBox="0 0 640 350">
@@ -233,6 +235,8 @@ td:last-child,th:last-child{text-align:right}
       <tr><td>모 (5칸)</td><td>1</td><td>6.25%</td></tr>
     </tbody>
   </table></div>
+  <p class="icta">직접 해보기 <a href="/traditional/yut/">온라인 윷놀이</a></p>
+  <div class="ad" data-slot="post-cta-below" data-unit="sonandogu-post-cta-below" style="min-height:250px" aria-hidden="true"></div>
   <p>도·개·걸이 합쳐서 87.5%예요. 한 번 던지면 열에 아홉 가까이는 1~3칸 안에서 끝난다는 얘기죠. 진짜 윷가락은 둥근 면과 평평한 면의 무게가 달라서 이 확률과 딱 맞지는 않지만, 판을 읽는 감은 충분히 잡을 수 있어요.</p>
   <p>이걸 알면 위험한 자리가 보여요. 상대 말 <strong>바로 앞 1~3칸</strong>은 다음 차례에 잡힐 가능성이 꽤 높은 자리예요. 특히 두 칸 앞은 개 하나로 잡히니 제일 조심해야 해요. 반대로 상대 말보다 네다섯 칸 앞에 있으면 윷이나 모가 나와야 잡히니까 비교적 안전해요.</p>
 
@@ -276,7 +280,7 @@ td:last-child,th:last-child{text-align:right}
   <p>윷가락이 어디 갔는지 모르겠거나, 멀리 사는 가족과 화면으로 같이 하고 싶다면 손안의도구의 온라인 윷놀이를 써보세요. 윷판 29칸 그대로에 지름길, 업기, 잡기가 자동으로 적용되고, 팀마다 십이지 띠 동물로 말을 고를 수 있어요. 빽도도 켜고 끌 수 있어서 우리 집 규칙에 맞추기 쉬워요.</p>
 
   <!-- more:start -->
-  <nav class="more" aria-label="이 주제의 다른 글"><b>이 주제의 다른 글</b><a href="/blog/fair-draw/"><span>모임 놀이</span>당첨자 추첨, 뒷말 없이 하는 법</a><a href="/blog/team-name-ideas/"><span>모임 놀이</span>조 이름, 뭐로 할지 모르겠다면 공식부터 써 보세요</a><a href="/blog/random-decision/"><span>모임 놀이</span>&quot;아무거나&quot;가 제일 어려운 이유</a></nav>
+  <nav class="more" aria-label="이 주제의 다른 글"><b>이 주제의 다른 글</b><a href="/blog/fair-draw/"><span>모임 놀이</span>당첨자 추첨, 뒷말 없이 하는 법</a><a href="/blog/team-name-ideas/"><span>모임 놀이</span>조 이름 추천: 조별과제 팀 이름, 공식 5가지로 바로 정하기</a><a href="/blog/random-decision/"><span>모임 놀이</span>&quot;아무거나&quot;가 제일 어려운 이유</a></nav>
   <!-- more:end -->
   <nav class="next" aria-label="관련 글과 도구"><a href="/traditional/yut/"><span><strong>온라인 윷놀이</strong><span>윷판, 십이지 말, 2~4팀 대결</span></span><i>→</i></a><a href="/traditional/"><span><strong>전통 놀이 모음</strong><span>명절에 폰 하나로 즐기는 놀이</span></span><i>→</i></a></nav>
   <div data-comments data-kind="comment" data-page="/blog/yut-rules/"></div>
@@ -288,6 +292,7 @@ td:last-child,th:last-child{text-align:right}
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
+<script src="/assets/post-cta.js?v=1" defer></script>
 </body>
 </html>

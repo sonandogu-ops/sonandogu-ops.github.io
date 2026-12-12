@@ -47,7 +47,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -167,7 +167,8 @@ td:last-child,th:last-child{text-align:right}
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="손안의도구 블로그" href="/blog/rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://sonandogu.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "2027년 나이표, 몇 년생이 몇 살일까", "item": "https://sonandogu.com/blog/age-table-2027/"}]}</script>
 </head>
@@ -177,6 +178,7 @@ td:last-child,th:last-child{text-align:right}
   <div class="crumb"><a href="/blog/">블로그</a> / 생활 계산</div>
   <h1>2027년 나이표,<br>몇 년생이 몇 살일까</h1>
   <p class="meta pub"><time datetime="2026-12-03">2026년 12월 3일</time><span class="rt"> · 4분 읽기</span></p>
+  <div class="tcard"><span class="tc-k">이 글의 계산기</span><a href="/age/">만 나이 계산기</a><span class="tc-d">생년월일로 만·연·세는 나이</span></div>
 
   <figure class="ill" aria-label="2000년 6월 15일생은 2027년에 연 나이 27세이고, 만 나이는 생일 전 26세, 생일부터 27세가 된다">
     <svg viewBox="0 0 640 250">
@@ -222,6 +224,7 @@ td:last-child,th:last-child{text-align:right}
   </table></div>
   <p class="pnote">띠는 양력 1월 1일을 기준으로 적었어요. 전통적으로는 설날이나 입춘(2027년은 2월 4일)부터 띠가 바뀐다고 봐서, 1월이나 2월 초에 태어났다면 앞 해의 띠로 보기도 해요.</p>
 
+  <div class="ad" data-slot="post-cta-below" data-unit="sonandogu-post-cta-below" style="min-height:250px" aria-hidden="true"></div>
   <h2 id="s3">띠별 출생연도</h2>
   <p>띠는 12년마다 돌아와요. 내 띠가 같은 사람이 몇 년생인지 찾을 때 쓰면 편해요.</p>
   <div class="tbl tti"><table>
@@ -266,7 +269,8 @@ td:last-child,th:last-child{text-align:right}
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+<script src="/assets/post-cta.js?v=1" defer></script>
 </body>
 </html>

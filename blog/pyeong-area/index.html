@@ -47,7 +47,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -165,7 +165,8 @@ td:last-child,th:last-child{text-align:right}
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="손안의도구 블로그" href="/blog/rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://sonandogu.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "84㎡는 왜 34평일까, 전용면적과 공급면적", "item": "https://sonandogu.com/blog/pyeong-area/"}]}</script>
 </head>
@@ -175,6 +176,7 @@ td:last-child,th:last-child{text-align:right}
   <div class="crumb"><a href="/blog/">블로그</a> / 생활 계산</div>
   <h1>84㎡는 왜 34평일까,<br>전용면적과 공급면적</h1>
   <p class="meta pub"><time datetime="2026-11-19">2026년 11월 19일</time><span class="rt"> · 4분 읽기</span></p>
+  <div class="tcard"><span class="tc-k">이 글의 계산기</span><a href="/pyeong/">평수 계산기</a><span class="tc-d">㎡ ↔ 평, 아파트 평형까지</span></div>
 
   <figure class="ill" aria-label="전용면적 84제곱미터는 25.4평, 공용 면적을 더한 공급면적은 약 112제곱미터로 34평형, 주차장 등을 더하면 계약면적">
     <svg viewBox="0 0 640 290">
@@ -221,6 +223,7 @@ td:last-child,th:last-child{text-align:right}
       <tr><td>서비스면적</td><td>발코니<br><small>어느 면적에도 들어가지 않음</small></td></tr>
     </tbody>
   </table></div>
+  <div class="ad" data-slot="post-cta-below" data-unit="sonandogu-post-cta-below" style="min-height:250px" aria-hidden="true"></div>
   <p>발코니는 면적에 들어가지 않는 덤이에요. 그래서 발코니를 넓게 확장한 집은 같은 전용면적이어도 실제로 훨씬 넓게 느껴져요. 반대로 확장하지 않은 집은 도면의 숫자보다 좁아 보일 수 있어요.</p>
 
   <h2 id="s3">84㎡가 국민평형이 된 이유</h2>
@@ -272,7 +275,8 @@ td:last-child,th:last-child{text-align:right}
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+<script src="/assets/post-cta.js?v=1" defer></script>
 </body>
 </html>

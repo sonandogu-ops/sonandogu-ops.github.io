@@ -49,7 +49,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -367,7 +367,8 @@ footer .fl a:hover{color:var(--ink)}
 .disp.lite .ms li{grid-template-columns:96px 1fr auto}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
 <script src="/assets/toolbar.js?v=5" data-keys="sonandogu-worktime-v1" data-anchor="copy"></script>
@@ -469,7 +470,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <details><summary>야간·연장 가산수당도 계산해 주나요?</summary><p>이 계산기는 근로시간만 구하고 가산수당은 계산하지 않아요. 22시부터 06시까지 일하거나 하루 8시간을 넘겨 일했다면 알바 급여 계산기에서 가산까지 포함해 계산해 보세요.</p></details>
       <details><summary>다음에 열면 입력한 시각이 남아 있나요?</summary><p>이 기기의 브라우저에만 저장돼서 다음에 열면 이어서 쓸 수 있어요. 서버로는 보내지 않고, 저장된 값은 브라우저 데이터를 지우면 사라져요.</p></details>
     </div>
-    <div class="rel"><b>함께 읽으면 좋은 글</b><a href="/blog/work-hours-calc/">근무시간 계산, 휴게시간과 자정 넘김에서 틀려요 →</a></div>
+    <div class="rel"><b>함께 읽으면 좋은 글</b><a href="/blog/work-hours-calc/">근무시간 계산, 휴게시간과 자정 넘김에서 틀려요 →</a><a href="/blog/minimum-wage-table/">최저임금 일급·월급 환산표 →</a></div>
   </section>
   <div class="toast" id="toast"></div>
 <script>
@@ -611,6 +612,6 @@ drawWeek(); calc();
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
 </body>
 </html>

@@ -47,7 +47,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -160,7 +160,8 @@ td:last-child,th:last-child{text-align:right}
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="손안의도구 블로그" href="/blog/rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://sonandogu.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "연봉 5% 인상, 진짜 얼마나 오른 걸까?", "item": "https://sonandogu.com/blog/salary-raise/"}]}</script>
 </head>
@@ -170,6 +171,7 @@ td:last-child,th:last-child{text-align:right}
   <div class="crumb"><a href="/blog/">블로그</a> / 생활 계산</div>
   <h1>연봉 5% 인상,<br>진짜 얼마나 오른 걸까?</h1>
   <p class="meta pub"><time datetime="2026-11-02">2026년 11월 2일</time><span class="rt"> · 4분 읽기</span></p>
+  <div class="tcard"><span class="tc-k">이 글의 계산기</span><a href="/percent/">퍼센트 계산기</a><span class="tc-d">할인가, 증감률, 비율, 원래 가격</span></div>
 
   <figure class="ill" aria-label="연봉 3천만 원이 매년 3% 오르면 10년 뒤 약 4,032만 원, 매년 5% 오르면 약 4,887만 원">
     <svg viewBox="0 -10 640 310">
@@ -213,6 +215,7 @@ td:last-child,th:last-child{text-align:right}
   <h2 id="s2">5% 올랐는데 왜 덜 오른 느낌일까</h2>
   <p>연봉이 5% 올랐어도 같은 해에 장바구니 물가가 3% 올랐다면, 실제로 살 수 있는 물건은 5%만큼 늘지 않아요. 물가를 감안한 인상률을 <strong>실질 인상률</strong>이라고 하는데, 대략 이렇게 구해요.</p>
   <div class="formula">실질 인상률 ≈ (1 + 인상률) ÷ (1 + 물가상승률) − 1</div>
+  <div class="ad" data-slot="post-cta-below" data-unit="sonandogu-post-cta-below" style="min-height:250px" aria-hidden="true"></div>
   <p>예를 들어 인상률 5%, 물가상승률 3%라고 가정하면 1.05 ÷ 1.03 − 1 ≈ 1.9%예요. 5%에서 3%를 빼서 2%라고 어림해도 크게 틀리진 않아요. 거꾸로 인상률이 물가상승률보다 낮으면, 월급 숫자는 올랐는데 실제로는 살림이 빠듯해진 거예요.</p>
   <p>여기에 세금과 4대보험이 연봉에 비례해서 같이 늘어나기 때문에, 통장에 찍히는 실수령액은 인상률만큼 체감되지 않을 때가 많아요.</p>
 
@@ -272,6 +275,7 @@ function run(){const a=num(A.value),b=num(B.value);
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
+<script src="/assets/post-cta.js?v=1" defer></script>
 </body>
 </html>

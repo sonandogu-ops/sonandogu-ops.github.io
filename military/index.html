@@ -49,7 +49,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -382,7 +382,8 @@ footer .fl a:hover{color:var(--ink)}
 .fin .ms li.past{opacity:.5}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
 <script src="/assets/toolbar.js?v=5" data-keys="sonandogu-military-v1" data-anchor="share"></script>
@@ -453,7 +454,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <h2>자주 묻는 질문</h2>
       <details><summary>전역일은 어떻게 계산하나요?</summary><p>입대일에 복무 기간 개월 수를 더한 날의 전날이 전역일이에요. 2026년 3월 10일에 육군으로 입대하면 18개월 뒤인 2027년 9월 10일의 전날, 2027년 9월 9일이 전역일이에요. 그 달에 같은 날짜가 없으면 그 달의 마지막 날이 전역일이에요.</p></details><details><summary>2026년 군별 복무 기간은 얼마인가요?</summary><p>육군과 해병대는 18개월, 해군은 20개월, 공군은 21개월이에요. 사회복무요원은 21개월, 상근예비역은 18개월이에요. 2018년부터 단계적으로 줄어든 기간이 지금까지 이어지고 있어요.</p></details><details><summary>진급 예정일은 정확한가요?</summary><p>현역 병사의 일반적인 기준으로 계산한 예정일이에요. 이병 2개월, 일병 6개월, 상병 6개월을 채우면 다음 달 1일에 진급하는 방식이에요. 진급 심사에서 누락되거나 조기 진급하면 실제 날짜가 달라질 수 있어요.</p></details><details><summary>휴가를 쓰면 전역이 빨라지나요?</summary><p>휴가 기간도 복무 기간에 포함돼서 전역일 자체는 바뀌지 않아요. 남은 휴가를 전역일 직전에 붙여 쓰면 부대에서 일찍 나오는 효과가 있어 흔히 "말년 휴가"라고 불러요.</p></details><details><summary>복무율은 어떻게 계산하나요?</summary><p>입대일부터 오늘까지 복무한 날을 전체 복무 일수로 나눈 비율이에요. 입대일을 1일째로 세요. 2026년 3월 10일 입대한 육군이라면 전체 549일 가운데 절반을 넘기는 반환점은 2026년 12월 9일이에요.</p></details><details><summary>입력한 날짜는 저장되나요?</summary><p>다음에 다시 쓰기 편하도록 이 기기의 브라우저에만 저장돼요. 서버로는 보내지 않아요.</p></details>
     </div>
-    <div class="rel"><b>함께 쓰면 좋은 도구와 글</b><a href="/blog/discharge-date/">전역일은 왜 입대일 하루 전일까 →</a><a href="/date/">날짜 계산기 →</a><a href="/blog/anniversary-count/">100일 기념일 계산법 →</a></div>
+    <div class="rel"><b>함께 쓰면 좋은 도구와 글</b><a href="/blog/discharge-date/">전역일 계산법, 입대일 하루 전인 이유 →</a><a href="/date/">날짜 계산기 →</a><a href="/blog/anniversary-count/">100일 기념일 계산법 →</a></div>
   </section>
   <div class="toast" id="toast"></div>
 <script>
@@ -546,6 +547,6 @@ ui(); run();
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
 </body>
 </html>

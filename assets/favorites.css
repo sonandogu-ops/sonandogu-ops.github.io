@@ -187,7 +187,9 @@ html{scroll-behavior:smooth}
   .hero:has(.crumb){padding-top:14px!important; padding-bottom:10px!important; gap:12px!important}
   .hero .crumb{margin-bottom:4px!important; font-size:13px!important}
   .hero:has(.crumb) h1{font-size:27px!important; line-height:1.2!important; margin-bottom:0!important}
-  .hero:has(.crumb) > p:not(.chk):not(.cta){display:none}
+  .hero:has(.crumb) > p:not(.chk):not(.cta):not(.slg){display:none}
+  .hero:has(.crumb) > p.slg{font-size:20px!important; margin:6px 0 0!important}
+  .hero:has(.crumb) h1.hk{font-size:22px!important; word-break:keep-all}
   .hero .chk{margin:6px 0 0!important; font-size:12.5px!important}
 }
 /* 빠른 선택 버튼: 넘치면 잘리지 않고 다음 줄로 */
@@ -558,3 +560,76 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 .sbage .agebt .agev svg{width:13px; height:13px}
 .sbage .agehid .agev{width:24px; height:24px}
 @media (pointer:coarse){ .sbage .agebt button{width:28px; height:22px} }
+
+/* ---------- 블로그 글: 이 글의 계산기 (카드 · 인라인 · 휴대폰 하단 고정) ---------- */
+.tcard{position:relative; display:flex; flex-direction:column; gap:2px; margin:14px 0 22px; padding:14px 44px 14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow)}
+.tcard .tc-k{font-size:12px; font-weight:800; color:var(--orange); letter-spacing:-.01em}
+.tcard a{font-size:17px; font-weight:800; letter-spacing:-.03em; color:var(--ink)!important; text-decoration:none!important}
+.tcard a::after{content:""; position:absolute; inset:0; border-radius:18px}
+.tcard .tc-d{font-size:14px; color:var(--muted)}
+.tcard::before{content:"→"; position:absolute; right:16px; top:50%; transform:translateY(-50%); font-weight:800; color:var(--muted)}
+.tcard:hover{border-color:var(--ink)}
+.icta{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:18px 0 24px; padding:12px 14px 12px 16px; border-radius:16px; background:rgba(255,90,31,.07); border:1px solid rgba(255,90,31,.25); font-size:14.5px; font-weight:700; color:var(--ink)}
+.icta a{display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:12px; background:linear-gradient(180deg,#FF8A3D,#FF5A1F); color:#141518!important; font-weight:800; text-decoration:none!important; white-space:nowrap}
+.scta{position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; align-items:center; gap:8px; padding:8px 8px calc(8px + env(safe-area-inset-bottom)) 16px; background:var(--surface); border-top:1px solid var(--line); box-shadow:0 -8px 24px -12px rgba(20,21,24,.25); font-size:14px; font-weight:700; color:var(--ink); transform:translateY(110%); transition:transform .25s ease}
+.scta.on{transform:none}
+.scta .sc-t{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.scta a{display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border-radius:12px; background:linear-gradient(180deg,#FF8A3D,#FF5A1F); color:#141518!important; font-weight:800; text-decoration:none!important; white-space:nowrap}
+.scta button{flex:none; width:44px; height:44px; border:0; border-radius:12px; background:transparent; color:var(--muted); font:inherit; font-size:20px; line-height:1; cursor:pointer}
+@media (min-width:761px){ .scta{display:none} }
+@media (prefers-reduced-motion:reduce){ .scta{transition:none} }
+
+/* ---------- 광고 자리 (애드센스 승인 전: 숨김) ---------- */
+.ad[data-slot]{display:none}
+.ad[data-slot]:empty{display:none!important; min-height:0!important}
+
+/* ---------- 계산기 첫 화면 요약 (연봉 #qnet 모양 재사용) ---------- */
+.qnet.qtop,.fin .qnet.qtop,.ye .qnet.qtop{margin:0 0 12px; padding:12px 14px; border-radius:14px; font-size:14.5px; font-weight:700; line-height:1.6; min-height:52px; box-sizing:border-box; font-variant-numeric:tabular-nums}
+.qnet.qtop b,.fin .qnet.qtop b{color:var(--ink); font-size:17px; letter-spacing:-.02em}
+.qnet.qfix{min-height:46px; box-sizing:border-box; font-variant-numeric:tabular-nums}
+@media (max-width:480px){ .qnet.qtop,.fin .qnet.qtop,.ye .qnet.qtop{min-height:79px} .qnet.qfix{min-height:66px} }
+.ldex{display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:rgba(255,90,31,.10); color:#C2410C; font-size:12px; font-weight:800; vertical-align:1px}
+.ldex[hidden]{display:none}
+
+/* ---------- 허브(홈·모임 놀이·전통 놀이): 상황별로 뭘 고를까 ---------- */
+.hubx{margin-top:44px}
+.hubx h2{font-size:clamp(20px,3.4vw,24px); font-weight:800; letter-spacing:-.035em; margin:34px 0 14px}
+.hubx h2:first-child{margin-top:0}
+.hubx>p{font-size:15px; color:var(--muted); line-height:1.8; margin:0 0 12px}
+.hubx>p a{color:var(--orange); font-weight:700; text-decoration:none}
+.hx-tbl{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line); border-radius:16px; background:var(--surface)}
+.hx-tbl table{width:100%; border-collapse:collapse; font-size:14.5px; line-height:1.55}
+.hx-tbl th,.hx-tbl td{padding:11px 14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+.hx-tbl tr:last-child td{border-bottom:0}
+.hx-tbl th{font-size:13px; font-weight:800; color:var(--muted); background:var(--field)}
+.hx-tbl td:nth-child(2){font-weight:800; color:var(--ink); white-space:nowrap}
+.hx-tbl td{color:var(--muted)}
+.hx-use{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 18px}
+.hx-use>div{padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--surface)}
+.hx-use b{display:block; font-size:15.5px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-.02em}
+.hx-use p{margin:0; font-size:14px; color:var(--muted); line-height:1.7}
+@media (max-width:760px){ .hx-use{grid-template-columns:1fr} .hx-tbl td:nth-child(2){white-space:normal; min-width:7.5em} }
+
+/* ---------- 헤더 자리 미리 잡기 (CLS) ----------
+   메뉴 버튼·검색창·로그인 버튼은 favorites.js가 나중에 붙여요. 붙기 전에도 같은 크기를 차지하게 해 둬요. */
+.top .in{box-sizing:border-box}
+@media (max-width:639px){ .top .in{min-height:94px} }
+@media (min-width:640px){ .top .in{min-height:92px} }
+.top .in:not(:has(.sbtn))>.brand{margin-left:40px}
+@media (min-width:640px){ .top .in:not(:has(.sbtn))>.brand{margin-left:44px} }
+.top nav:not(:has(.acct))::after{content:""; flex:none; width:62px; height:30px}
+@media (max-width:379px){ .top nav{gap:10px!important} }
+/* 넓은 화면: 왼쪽 메뉴 자리를 처음부터 비워 둬요 (메뉴를 닫아 둔 사람은 head에서 sb-off를 먼저 붙여요) */
+@media (min-width:1200px){
+  html:not(.sb-off) body{padding-left:248px}
+  html:not(.sb-off) .top .in:not(:has(.sbtn))>.brand{margin-left:0}
+}
+/* Pretendard가 늦게 와도 글자 폭이 덜 흔들리게: 안드로이드 기본 글꼴(Noto Sans CJK)을 Pretendard 크기에 맞춤 */
+@font-face{font-family:"Pretendard Fallback"; src:local("Noto Sans CJK KR"),local("NotoSansCJKkr-Regular"),local("Noto Sans KR"),local("Source Han Sans KR"); size-adjust:93.9%; ascent-override:101.2%; descent-override:25.6%; line-gap-override:0%; unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7A3}
+/* 영문·숫자: Arial 계열을 Pretendard 폭에 맞춤 (영문은 Arial의 98.2%, 숫자는 102.4%) */
+@font-face{font-family:"Pretendard Fallback"; src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans"); size-adjust:98.2%; ascent-override:96.7%; descent-override:24.4%; line-gap-override:0%; unicode-range:U+0000-00FF,U+2000-206F,U+20A9}
+@font-face{font-family:"Pretendard Fallback"; src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans"); size-adjust:102.4%; ascent-override:92.8%; descent-override:23.4%; line-gap-override:0%; unicode-range:U+0025,U+002C,U+002E,U+0030-0039}
+/* 첫 줄(메뉴·로고·링크)이 글꼴 바뀌는 순간에도 두 줄로 넘어가지 않게: 로고가 남는 폭만 차지 */
+.top .in>.brand{flex:1 1 0; min-width:0; overflow:hidden; white-space:nowrap}
+.hero h1 .mb{display:none}
+@media (max-width:639px){ .hero h1 .mb{display:inline} }

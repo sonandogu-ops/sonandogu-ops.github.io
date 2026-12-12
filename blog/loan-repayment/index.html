@@ -47,7 +47,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -162,7 +162,8 @@ td:last-child,th:last-child{text-align:right}
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="손안의도구 블로그" href="/blog/rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://sonandogu.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "원리금균등과 원금균등, 30년 이자는 얼마나 다를까", "item": "https://sonandogu.com/blog/loan-repayment/"}]}</script>
 </head>
@@ -172,6 +173,7 @@ td:last-child,th:last-child{text-align:right}
   <div class="crumb"><a href="/blog/">블로그</a> / 생활 계산</div>
   <h1>원리금균등과 원금균등,<br>30년 이자는 얼마나 다를까</h1>
   <p class="meta pub"><time datetime="2026-11-21">2026년 11월 21일</time><span class="rt"> · 5분 읽기</span></p>
+  <div class="tcard"><span class="tc-k">이 글의 계산기</span><a href="/loan/">대출 이자 계산기</a><span class="tc-d">월 상환액·총 이자, 상환 방식 비교</span></div>
 
   <figure class="ill" aria-label="1억 원을 연 4.5퍼센트로 30년 빌리면 총 이자는 원금균등 6,769만 원, 원리금균등 8,241만 원, 만기일시 1억 3,500만 원이다">
     <svg viewBox="0 0 640 250">
@@ -212,6 +214,7 @@ td:last-child,th:last-child{text-align:right}
       <tr><td>만기일시</td><td>375,000원</td><td>135,000,000원</td></tr>
     </tbody>
   </table></div>
+  <div class="ad" data-slot="post-cta-below" data-unit="sonandogu-post-cta-below" style="min-height:250px" aria-hidden="true"></div>
   <p>원금균등은 첫 달에 원리금균등보다 146,093원을 더 내지만, 30년 동안의 총 이자는 <strong>1,472만 원</strong> 적어요. 만기일시는 매달 부담이 가장 가볍지만 원금 1억 원이 끝까지 그대로라 이자가 1억 3,500만 원으로 가장 많아요. 만기일시가 주로 1~2년짜리 신용대출이나 전세자금대출에 쓰이는 이유예요.</p>
 
   <h2 id="s3">원리금균등은 왜 원금이 늦게 줄까</h2>
@@ -251,7 +254,8 @@ td:last-child,th:last-child{text-align:right}
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+<script src="/assets/post-cta.js?v=1" defer></script>
 </body>
 </html>

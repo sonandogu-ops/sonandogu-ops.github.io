@@ -47,7 +47,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -168,7 +168,8 @@ article h3+p{margin-top:0}
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="손안의도구 블로그" href="/blog/rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2027년 설 연휴는 언제예요?", "acceptedAnswer": {"@type": "Answer", "text": "2월 6일 토요일부터 2월 9일 화요일까지 4일이에요. 설날(2월 7일)이 일요일이라 2월 9일이 대체공휴일이 됐어요. 2월 10일부터 12일까지 연차 3일을 쓰면 14일 일요일까지 9일을 쉬어요."}}, {"@type": "Question", "name": "2027년 추석 연휴는 언제예요?", "acceptedAnswer": {"@type": "Answer", "text": "9월 14일 화요일부터 16일 목요일까지 3일이에요. 주말과 붙어 있지 않아서, 13일 월요일과 17일 금요일에 연차 2일을 쓰면 9월 11일 토요일부터 19일 일요일까지 9일을 쉴 수 있어요."}}, {"@type": "Question", "name": "2027년 대체공휴일은 며칠이에요?", "acceptedAnswer": {"@type": "Answer", "text": "7일이에요. 2월 9일(설날), 5월 3일(노동절), 7월 19일(제헌절), 8월 16일(광복절), 10월 4일(개천절), 10월 11일(한글날), 12월 27일(성탄절)이에요. 현충일(6월 6일, 일)은 대체공휴일이 없어요."}}, {"@type": "Question", "name": "2027년에 평일에 쉬는 공휴일은 며칠이에요?", "acceptedAnswer": {"@type": "Answer", "text": "15일이에요. 여기에 토요일과 일요일 104일을 더하면 주 5일 근무자가 쉬는 날은 119일이에요. 2026년보다 하루 적어요."}}, {"@type": "Question", "name": "5월에 연휴가 많은가요?", "acceptedAnswer": {"@type": "Answer", "text": "5월은 쉬는 날이 13일로 1년 중 가장 많아요. 노동절 대체공휴일(3일, 월), 어린이날(5일, 수), 부처님오신날(13일, 목)이 모두 평일이에요. 4일, 6일, 7일에 연차 3일을 쓰면 5월 1일부터 9일까지 9일을 쉬어요."}}, {"@type": "Question", "name": "임시공휴일이 생기면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "임시공휴일은 정부가 국무회의를 거쳐 따로 정해요. 지정되면 그날도 쉬는 날이 돼서 연휴가 더 길어질 수 있어요. 새로 정해지면 이 글과 연휴 계산기에 반영할게요."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://sonandogu.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "2027년 연휴 총정리 연차 3일로 9일 쉬는 법", "item": "https://sonandogu.com/blog/holiday-2027/"}]}</script>
@@ -179,6 +180,7 @@ article h3+p{margin-top:0}
   <div class="crumb"><a href="/blog/">블로그</a> / 생활 계산</div>
   <h1>2027년 연휴 총정리<br>연차 3일로 9일 쉬는 법</h1>
   <p class="meta pub"><time datetime="2026-11-12">2026년 11월 12일</time><span class="rt"> · 4분 읽기</span></p>
+  <div class="tcard"><span class="tc-k">이 글의 도구</span><a href="/holiday/">연휴 계산기</a><span class="tc-d">연차 붙여 쓰기·공휴일 달력</span></div>
 
   <figure class="ill" aria-label="2027년 설날 연휴 2월 6일부터 9일까지 4일을 쉬고 2월 10일부터 12일까지 연차 3일을 쓰면 2월 14일까지 9일을 쉰다">
     <svg viewBox="0 0 640 230">
@@ -215,6 +217,8 @@ article h3+p{margin-top:0}
     <thead><tr><th>공휴일</th><th>원래 날짜</th><th>대체공휴일</th></tr></thead>
     <tbody><tr><td>설날</td><td>2/7(일) 설날 연휴가 일요일과 겹침</td><td><b>2/9(화)</b></td></tr><tr><td>노동절</td><td>5/1(토)</td><td><b>5/3(월)</b></td></tr><tr><td>제헌절</td><td>7/17(토)</td><td><b>7/19(월)</b></td></tr><tr><td>광복절</td><td>8/15(일)</td><td><b>8/16(월)</b></td></tr><tr><td>개천절</td><td>10/3(일)</td><td><b>10/4(월)</b></td></tr><tr><td>한글날</td><td>10/9(토)</td><td><b>10/11(월)</b></td></tr><tr><td>성탄절</td><td>12/25(토)</td><td><b>12/27(월)</b></td></tr></tbody>
   </table></div>
+  <p class="icta">직접 해보기 <a href="/holiday/">연휴 계산기</a></p>
+  <div class="ad" data-slot="post-cta-below" data-unit="sonandogu-post-cta-below" style="min-height:250px" aria-hidden="true"></div>
   <p>그래서 2027년 관공서 공휴일은 일요일 52일을 포함해 76일이고, 일요일과 겹치는 4일을 빼면 실제로 쉬는 날은 72일이에요. 토요일 52일을 더하고 토요일과 겹치는 공휴일 5일(설 연휴 첫날, 노동절, 제헌절, 한글날, 성탄절)을 빼면 주 5일 근무자의 휴일은 <strong>119일</strong>이에요. 2026년의 120일보다 하루 적어요.</p>
 
   <h2 id="s2">월별로 보면 어느 달이 쉴까요</h2>
@@ -256,7 +260,8 @@ article h3+p{margin-top:0}
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+<script src="/assets/post-cta.js?v=1" defer></script>
 </body>
 </html>

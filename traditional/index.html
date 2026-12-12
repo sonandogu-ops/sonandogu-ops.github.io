@@ -46,7 +46,7 @@
 html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Pretendard Fallback",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
 }
 .top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
@@ -64,6 +64,9 @@ footer b{color:var(--ink); font-weight:800; letter-spacing:-.03em}
 .hero h1{font-size:clamp(40px,9vw,72px); font-weight:800; letter-spacing:-.055em; line-height:1.04; margin:0 0 18px}
 .hero h1 span{color:var(--faint)}
 .hero p{font-size:18px; color:var(--muted); margin:0; max-width:28em}
+.hero h1.hk{font-size:clamp(26px,5.2vw,40px); line-height:1.25; letter-spacing:-.045em; margin:0 0 10px}
+.hero p.slg{font-size:clamp(22px,4.6vw,32px); font-weight:800; color:var(--ink); letter-spacing:-.045em; line-height:1.2; margin:0 0 12px}
+.hero p.slg span{color:var(--faint)}
 .grid{display:grid; gap:12px; grid-template-columns:1fr}
 @media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -116,14 +119,16 @@ footer .fl a:hover{color:var(--ink)}
 {"@type": "Question", "name": "빽도 규칙도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 게임 설정에서 빽도를 켜면, 표시된 윷 하나만 평평한 면이 나왔을 때 한 칸 뒤로 가요. 판에 말이 없을 때 나온 빽도는 넘어가요."}},
 {"@type": "Question", "name": "어떤 결과가 가장 자주 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "윷가락이 앞뒤 반반으로 떨어진다고 하면 개가 37.5%로 가장 자주 나오고, 도와 걸이 각각 25%, 윷과 모는 각각 6.25%예요."}}
 ]}</script>
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
+<script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 </head>
 <body>
 <header class="top"><div class="in"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF4A12"/></linearGradient><radialGradient id="lw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient><clipPath id="lc"><rect width="26" height="26" rx="8"/></clipPath></defs> <rect width="26" height="26" rx="8" fill="url(#lg)"/> <g clip-path="url(#lc)"> <circle cx="13.6" cy="9.4" r="6.4" fill="url(#lw)"/> <g stroke="#FFF1B8" stroke-width=".9" stroke-linecap="round" opacity=".9"><path d="M7.4 4.2l1 1.1M19.8 4.2l-1 1.1M5.6 9.6h1.5M20.1 9.6h1.5"/></g> <path transform="translate(13.6 9.3) scale(1.22) translate(-13.6 -9.3)" d="M13.6 4.6l1.45 3 3.3.45-2.4 2.3.6 3.25-2.95-1.6-2.95 1.6.6-3.25-2.4-2.3 3.3-.45z" fill="#FFE07A" stroke="#FFFFFF" stroke-width=".75" stroke-linejoin="round"/> <path d="M1.6 27C3.4 22.4 5.8 19.7 9.4 18.9l6.8-1.5c1.6-.35 3.1-1.4 4.3-2.8.9-1 2.5-.2 1.9 1.1-1.3 2.9-3.8 5.6-6.9 6.6l-4.4 1.2c-1.7.45-2.9 1.9-3.6 3.5z" fill="#FFFFFF"/> <path d="M10.6 20.6l5.2-1.1" stroke="#FFB48A" stroke-width=".7" stroke-linecap="round"/> </g></svg>손안의도구</a><nav style="display:flex;gap:18px"><a href="/blog/">블로그</a><a href="/"><span class="nw">전체 </span>도구</a><a href="/my/">MY</a></nav></div></header>
 <div class="container">
   <section class="hero">
     <div class="crumb"><a href="/">전체 도구</a> / 전통 놀이</div>
-    <h1>모이면 한 판,<br><span>우리 놀이.</span></h1>
+    <h1 class="hk">전통 놀이 모음 — <wbr>윷놀이</h1>
+    <p class="slg">모이면 한 판, <span>우리 놀이.</span></p>
     <p>명절에도 평소에도, 도구 없이 폰 하나로 즐기는 전통 놀이.</p>
     <p class="cta"><a href="/traditional/yut/">온라인 윷놀이 게임 바로 하기 →</a></p>
   </section>
@@ -148,6 +153,28 @@ footer .fl a:hover{color:var(--ink)}
     <p>윷가락 네 개가 앞뒤 반반으로 떨어진다고 치면, 가장 잘 나오는 건 개(37.5%)예요. 도와 걸이 각각 25%, 윷과 모는 각각 6.25%밖에 안 돼요. 그래서 상대 말 바로 두 칸 앞은 잡히기 쉬운 자리고, 네다섯 칸 떨어져 있으면 비교적 안전해요. 이런 계산을 머릿속에 넣고 두면, 말을 업을지 따로 갈지 고르는 순간이 훨씬 짜릿해져요.</p>
     <h2>명절에 여럿이 할 때</h2>
     <p>사람이 많으면 두세 팀으로 나눠서 팀 안에서 번갈아 던지면 모두가 판에 참여할 수 있어요. 팀을 정하기 애매하면 <a href="/party/team/" style="color:var(--orange);font-weight:700">팀 나누기</a>로 무작위로 섞어보세요. 멀리 사는 가족과는 영상 통화를 켜고 한 사람이 화면을 비추며 진행해도 재밌어요.</p>
+    <h2>상황별로 뭘 고를까</h2>
+    <div class="hx-tbl"><table>
+      <thead><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr></thead>
+      <tbody>
+        <tr><td>명절 거실에 여럿이 모였을 때</td><td>두세 팀으로 나눠서 팀 안에서 번갈아 던지면 모두가 판에 참여할 수 있어요</td></tr>
+        <tr><td>윷가락이나 윷판이 없을 때</td><td>온라인 윷놀이에서 폰 하나로 바로 한 판 해요</td></tr>
+        <tr><td>집마다 규칙이 달라 다툼이 날 것 같을 때</td><td>시작 전에 빽도를 쓸지 정하고, 게임 설정에서 켜고 끄면 돼요</td></tr>
+        <tr><td>팀을 정하기 애매할 때</td><td>팀 나누기로 무작위로 섞어요</td></tr>
+        <tr><td>멀리 사는 가족과 하고 싶을 때</td><td>영상 통화를 켜고 한 사람이 화면을 비추며 진행해요</td></tr>
+        <tr><td>하다가 멈춰야 할 때</td><td>진행 중인 게임은 이 기기에 저장돼서 다시 열면 이어서 할 수 있어요</td></tr>
+      </tbody>
+    </table></div>
+    <p>전통 놀이는 규칙이 단순해서 할머니부터 초등학생까지 같은 판에 앉을 수 있어요. 대신 집집마다 규칙이 조금씩 달라서, 시작 전에 몇 가지만 맞춰 두면 끝까지 웃으면서 할 수 있어요.</p>
+    <p>지금 손안의도구에 있는 전통 놀이는 윷놀이예요. 윷판과 십이지 말을 갖췄고 2팀에서 4팀까지 겨룰 수 있어요. 말 옮기기와 규칙 계산은 알아서 해 줘서, 처음 하는 사람도 화면만 따라가면 돼요.</p>
+    <p>명절이 다가오면 일정부터 챙기게 되죠. <a href="/holiday/">연휴 계산기</a>로 공휴일 달력을 보고 연차를 붙여 쓸 날을 골라 보세요. 명절까지 며칠 남았는지는 <a href="/date/">날짜 계산기</a>로 D-day를 세어 둘 수 있어요.</p>
+    <p>판이 끝나고 꼴찌 팀 벌칙을 정할 때는 룰렛이 잘 맞아요. 벌칙 후보를 적고 한 번 돌리면, 누가 정했냐는 말이 나올 일이 없어요.</p>
+    <h2>이럴 때 씁니다</h2>
+    <div class="hx-use">
+      <div><b>설날·추석 거실에서</b><p>가족을 2~4팀으로 나누고 폰 하나를 가운데 두고 돌아가며 던져요. 말 옮기기는 화면이 알아서 해 줘요.</p></div>
+      <div><b>윷가락을 못 챙겼을 때</b><p>윷가락이나 윷판이 없어도 온라인 윷놀이에서 바로 한 판 할 수 있어요. 가입도, 설치도 필요 없어요.</p></div>
+      <div><b>아이에게 규칙을 알려줄 때</b><p>도 1칸부터 모 5칸까지, 화면에서 말이 움직이는 걸 보면 금방 익혀요. 빽도는 끄고 시작해도 돼요.</p></div>
+    </div>
     <div class="faq">
       <h2>자주 묻는 질문</h2>
       <details><summary>윷놀이는 몇 팀까지 할 수 있나요?</summary><p>2팀에서 4팀까지 겨룰 수 있어요. 윷판 위에서 십이지 동물 말을 골라 팀을 구분해요.</p></details>
@@ -164,7 +191,7 @@ footer .fl a:hover{color:var(--ink)}
 </div>
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script src="/assets/analytics.js?v=4" defer></script>
 <script src="/assets/firebase-config.js?v=6"></script>
 <script src="/assets/favorites.js?v=33"></script>
 </body>
