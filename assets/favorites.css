@@ -187,7 +187,9 @@ html{scroll-behavior:smooth}
   .hero:has(.crumb){padding-top:14px!important; padding-bottom:10px!important; gap:12px!important}
   .hero .crumb{margin-bottom:4px!important; font-size:13px!important}
   .hero:has(.crumb) h1{font-size:27px!important; line-height:1.2!important; margin-bottom:0!important}
-  .hero:has(.crumb) > p:not(.chk):not(.cta){display:none}
+  .hero:has(.crumb) > p:not(.chk):not(.cta):not(.slg){display:none}
+  .hero:has(.crumb) > p.slg{font-size:20px!important; margin:6px 0 0!important}
+  .hero:has(.crumb) h1.hk{font-size:24px!important; word-break:keep-all}
   .hero .chk{margin:6px 0 0!important; font-size:12.5px!important}
 }
 /* 빠른 선택 버튼: 넘치면 잘리지 않고 다음 줄로 */
@@ -588,3 +590,22 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 @media (max-width:480px){ .qnet.qtop,.fin .qnet.qtop,.ye .qnet.qtop{min-height:79px} .qnet.qfix{min-height:66px} }
 .ldex{display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:rgba(255,90,31,.10); color:#C2410C; font-size:12px; font-weight:800; vertical-align:1px}
 .ldex[hidden]{display:none}
+
+/* ---------- 허브(홈·모임 놀이·전통 놀이): 상황별로 뭘 고를까 ---------- */
+.hubx{margin-top:44px}
+.hubx h2{font-size:clamp(20px,3.4vw,24px); font-weight:800; letter-spacing:-.035em; margin:34px 0 14px}
+.hubx h2:first-child{margin-top:0}
+.hubx>p{font-size:15px; color:var(--muted); line-height:1.8; margin:0 0 12px}
+.hubx>p a{color:var(--orange); font-weight:700; text-decoration:none}
+.hx-tbl{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line); border-radius:16px; background:var(--surface)}
+.hx-tbl table{width:100%; border-collapse:collapse; font-size:14.5px; line-height:1.55}
+.hx-tbl th,.hx-tbl td{padding:11px 14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+.hx-tbl tr:last-child td{border-bottom:0}
+.hx-tbl th{font-size:13px; font-weight:800; color:var(--muted); background:var(--field)}
+.hx-tbl td:nth-child(2){font-weight:800; color:var(--ink); white-space:nowrap}
+.hx-tbl td{color:var(--muted)}
+.hx-use{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 18px}
+.hx-use>div{padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--surface)}
+.hx-use b{display:block; font-size:15.5px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-.02em}
+.hx-use p{margin:0; font-size:14px; color:var(--muted); line-height:1.7}
+@media (max-width:760px){ .hx-use{grid-template-columns:1fr} .hx-tbl td:nth-child(2){white-space:normal; min-width:7.5em} }
