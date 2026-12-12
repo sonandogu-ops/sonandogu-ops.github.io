@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;});</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="손안의도구">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F6F7F9">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sonandogu.com/blog/unemployment-benefit/">
+<meta property="og:image" content="https://sonandogu.com/assets/og-unemployment.jpg?v=20261121">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="월급 300만 원, 3년 일하고 그만두면 실업급여는 얼마일까">
+<meta name="twitter:card" content="summary_large_image">
+<title>실업급여 조건과 금액: 180일 기준, 하루 상한액 68,100원·하한액, 받는 기간 | 손안의도구</title>
+<meta name="description" content="실업급여 조건(고용보험 180일·비자발적 이직)과 하루 금액(2026년 상한 68,100원·하한 66,048원), 받는 날수 120~270일, 2027년 하한액까지 정리했어요.">
+<meta property="og:site_name" content="손안의도구">
+<meta property="og:title" content="월급 300만 원, 3년 일하고 그만두면 실업급여는 얼마일까">
+<meta property="og:description" content="수급 조건 180일, 하루 상한·하한액, 받는 날수 표.">
+<link rel="canonical" href="https://sonandogu.com/blog/unemployment-benefit/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "월급 300만 원, 3년 일하고 그만두면 실업급여는 얼마일까", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "손안의도구"}, "publisher": {"@type": "Organization", "name": "손안의도구"}, "mainEntityOfPage": "https://sonandogu.com/blog/unemployment-benefit/", "image": "https://sonandogu.com/assets/og-unemployment.jpg?v=20261121"}</script>
+<style>:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#141518; --muted:#6B6D73; --faint:#A3A5AA;
+  --line:rgba(20,21,24,.08); --field:#EFF1F4; --orange:#FF5A1F; --orange2:#FF8A3D;
+  --shadow:0 1px 2px rgba(20,21,24,.04), 0 18px 40px -18px rgba(20,21,24,.22);
+  --head:rgba(246,247,249,.8); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0E0F11; --surface:#17181B; --ink:#F2F2EF; --muted:#8E9097; --faint:#5E6066;
+    --line:rgba(255,255,255,.08); --field:#1F2024;
+    --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 24px 48px -20px rgba(0,0,0,.6);
+    --head:rgba(14,15,17,.72); color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.6; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
+}
+.top{position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line)}
+.top .in{max-width:1040px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between}
+.brand{display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink); font-weight:800; font-size:16px; letter-spacing:-.03em}
+.brand svg{display:block}
+.top nav a{color:var(--muted); text-decoration:none; font-size:14px; font-weight:600}
+.top nav a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--orange); outline-offset:3px; border-radius:8px}
+.container{max-width:1040px; margin:0 auto; padding:0 20px}
+footer{max-width:1040px; margin:72px auto 0; padding:28px 20px 48px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--muted)}
+footer b{color:var(--ink); font-weight:800; letter-spacing:-.03em}
+footer .fl{display:flex; gap:16px}
+footer .fl a{color:var(--muted); text-decoration:none; font-weight:600}
+footer .fl a:hover{color:var(--ink)}
+
+.post{max-width:700px; padding:36px 0 0}
+@media (min-width:920px){.post{padding-top:60px}}
+.crumb{font-size:14px; font-weight:600; color:var(--muted); margin-bottom:14px}
+.crumb a{color:var(--muted); text-decoration:none}
+.post h1{font-size:clamp(30px,6vw,46px); font-weight:800; letter-spacing:-.05em; line-height:1.15; margin:0 0 14px}
+.meta{font-size:14px; color:var(--muted); margin:0 0 30px}
+.post h2{font-size:clamp(21px,3.6vw,26px); font-weight:800; letter-spacing:-.04em; line-height:1.3; margin:52px 0 14px}
+.post p{font-size:16.5px; line-height:1.85; margin:0 0 16px}
+.post strong{font-weight:750}
+.formula{background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--orange); border-radius:14px; padding:16px 18px; font-size:17px; font-weight:750; margin:0 0 16px; font-variant-numeric:tabular-nums}
+.ex{background:rgba(255,90,31,.07); border-radius:14px; padding:14px 18px; font-size:15.5px; line-height:1.8; margin:0 0 16px; font-variant-numeric:tabular-nums}
+.ex b{color:var(--orange)}
+.tbl{overflow-x:auto; margin:0 0 16px}
+table{width:100%; border-collapse:collapse; font-size:15px; font-variant-numeric:tabular-nums}
+th,td{padding:11px 10px; border-bottom:1px solid var(--line); text-align:left}
+th{color:var(--muted); font-weight:700; font-size:13.5px}
+td:last-child,th:last-child{text-align:right}
+.mini{position:relative; overflow:hidden; border-radius:26px; padding:20px; color:#F4F4F1; margin:6px 0 34px;
+  background:radial-gradient(110% 140% at 100% 0%, rgba(255,106,51,.26) 0%, rgba(255,106,51,0) 50%), linear-gradient(160deg,#202126 0%,#121316 100%); box-shadow:var(--shadow)}
+.mini h3{margin:0 0 12px; font-size:15px; font-weight:800}
+.mini .row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.mini label{display:block; font-size:12px; font-weight:700; color:rgba(244,244,241,.55); margin:0 0 5px 2px}
+.mini input{width:100%; font:inherit; font-size:22px; font-weight:750; color:#F4F4F1; background:rgba(255,255,255,.07); border:1.5px solid rgba(255,255,255,.1); border-radius:14px; padding:10px 12px; outline:none; font-variant-numeric:tabular-nums}
+.mini input:focus{border-color:#FF6A33}
+.mini input::placeholder{color:rgba(244,244,241,.3)}
+.mini .out{margin-top:14px; font-size:15px; color:rgba(244,244,241,.6); min-height:1.5em}
+.mini .out b{font-size:30px; color:#fff; letter-spacing:-.04em; margin:0 4px}
+.mini .out em{font-style:normal; color:#FF8A3D; font-weight:700}
+.mini a{display:inline-block; margin-top:12px; color:#FF8A3D; font-weight:700; font-size:14px; text-decoration:none}
+.next{margin-top:56px; display:grid; gap:10px}
+.next a{display:flex; justify-content:space-between; align-items:center; gap:12px; text-decoration:none; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:18px 20px; box-shadow:var(--shadow)}
+.next a:hover{border-color:var(--ink)}
+.next strong{display:block; font-size:17px; font-weight:800; letter-spacing:-.03em}
+.next span{font-size:14px; color:var(--muted)}
+.next i{font-style:normal; font-size:20px; color:var(--muted)}
+
+.ill{margin:6px 0 26px; background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:16px 12px 12px; box-shadow:var(--shadow)}
+.ill svg{display:block; width:100%; height:auto}
+.ill figcaption{text-align:center; font-size:13.5px; color:var(--muted); margin-top:6px}
+.ill .tag{fill:var(--field); stroke:var(--line); stroke-width:2}
+.ill .hole{fill:var(--surface); stroke:var(--line); stroke-width:2}
+.ill .tp{font-size:20px; font-weight:700; fill:var(--muted)}
+.ill .tbig{font-size:46px; font-weight:800; fill:var(--ink); letter-spacing:-2px}
+.ill .strike{stroke:#FF5A1F; stroke-width:5; stroke-linecap:round}
+.ill .st{font-size:30px; font-weight:800; fill:#fff}
+.ill .st2{font-size:26px; font-weight:800; fill:#FF8A3D}
+.ill .q{font-size:80px; font-weight:800; fill:var(--faint)}
+.ill .lbl text{font-size:17px; font-weight:700; fill:var(--muted)}
+.ill .val text{font-size:20px; font-weight:800; fill:var(--ink)}
+.ill .bar0{fill:var(--field); stroke:var(--line); stroke-width:2}
+.ill .bar1{fill:#FFB48A}
+.ill .bar2{fill:#FF5A1F}
+.ill .ghost{stroke:var(--ink); stroke-width:2; stroke-dasharray:6 6; opacity:.5}
+.ill .arr{fill:none; stroke:var(--faint); stroke-width:3; stroke-linecap:round}
+.ill .arr2{fill:none; stroke:var(--ink); stroke-width:2; opacity:.5}
+.ill .note{font-size:15px; font-weight:700; fill:var(--muted)}
+.ill .btl{fill:var(--field); stroke:var(--line); stroke-width:2}
+.ill .cap{fill:var(--line)}
+.ill .btlf{fill:#FF5A1F}
+.ill .capf{fill:#FF8A3D}
+.ill .bp{font-size:30px; font-weight:800; fill:var(--muted)}
+.ill .free{font-size:22px; font-weight:800; fill:#fff}
+.ill .cap2{font-size:18px; font-weight:800; fill:var(--ink)}
+.quiz{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:20px 22px; margin:26px 0 8px; box-shadow:var(--shadow)}
+.quiz .qh{font-size:13px; font-weight:800; color:var(--orange); margin:0 0 6px}
+.quiz .qq{font-size:17px; font-weight:750; margin:0 0 12px; line-height:1.6}
+.quiz summary{display:inline-block; cursor:pointer; list-style:none; font-size:14.5px; font-weight:800; color:#141518; background:linear-gradient(180deg,#FF8A3D,#FF5A1F); padding:9px 16px; border-radius:12px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz details[open] summary{display:none}
+.quiz details p{margin:0; font-size:16px; line-height:1.75}
+.quiz details b{color:var(--orange)}
+.keys{display:grid; gap:10px; margin:0 0 18px}
+@media (min-width:640px){.keys{grid-template-columns:repeat(3,1fr)}}
+.keys div{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px}
+.keys b{display:block; font-size:16px; font-weight:800; color:var(--orange); margin-bottom:4px}
+.keys span{font-size:14.5px; color:var(--muted); line-height:1.6}
+
+.ill .ok{fill:#1FA968}.ill .okt{fill:#1FA968; font-size:16px; font-weight:800}
+.ill .warn{fill:#FF5A1F}.ill .warnt{fill:#FF5A1F; font-size:16px; font-weight:800}
+.ill .axis{stroke:var(--line); stroke-width:3}
+.ill .tick{font-size:15px; font-weight:700; fill:var(--muted)}
+.ill .paper{fill:var(--surface); stroke:var(--line); stroke-width:2}
+.ill .ln2{stroke:var(--line); stroke-width:3; stroke-linecap:round}
+.ill .red{fill:#B4232F; font-weight:800}
+.ill .node{fill:var(--field); stroke:var(--faint); stroke-width:2}
+.ill .nodeb{fill:var(--surface); stroke:var(--ink); stroke-width:3}
+.ill .path{stroke:var(--line); stroke-width:4; fill:none}
+.ill .hot{stroke:#FF5A1F; stroke-width:6; fill:none; stroke-linecap:round; stroke-dasharray:2 12}
+.ill .dot{fill:#FF5A1F}
+.ill .p3{stroke:var(--faint); stroke-width:4; fill:none; stroke-linecap:round}
+.ill .p5{stroke:#FF5A1F; stroke-width:5; fill:none; stroke-linecap:round}
+.ill .grid{stroke:var(--line); stroke-width:1.5}
+.tbl th,.tbl td{text-align:left!important}
+.tbl td:nth-child(n+2),.tbl th:nth-child(n+2){white-space:nowrap}
+</style>
+<link rel="stylesheet" href="/assets/comments.css?v=5">
+<meta name="google-adsense-account" content="ca-pub-1007904420767851">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="alternate" type="application/rss+xml" title="손안의도구 블로그" href="/blog/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://sonandogu.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "월급 300만 원, 3년 일하고 그만두면 실업급여는 얼마일까", "item": "https://sonandogu.com/blog/unemployment-benefit/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF4A12"/></linearGradient><radialGradient id="lw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient><clipPath id="lc"><rect width="26" height="26" rx="8"/></clipPath></defs> <rect width="26" height="26" rx="8" fill="url(#lg)"/> <g clip-path="url(#lc)"> <circle cx="13.6" cy="9.4" r="6.4" fill="url(#lw)"/> <g stroke="#FFF1B8" stroke-width=".9" stroke-linecap="round" opacity=".9"><path d="M7.4 4.2l1 1.1M19.8 4.2l-1 1.1M5.6 9.6h1.5M20.1 9.6h1.5"/></g> <path transform="translate(13.6 9.3) scale(1.22) translate(-13.6 -9.3)" d="M13.6 4.6l1.45 3 3.3.45-2.4 2.3.6 3.25-2.95-1.6-2.95 1.6.6-3.25-2.4-2.3 3.3-.45z" fill="#FFE07A" stroke="#FFFFFF" stroke-width=".75" stroke-linejoin="round"/> <path d="M1.6 27C3.4 22.4 5.8 19.7 9.4 18.9l6.8-1.5c1.6-.35 3.1-1.4 4.3-2.8.9-1 2.5-.2 1.9 1.1-1.3 2.9-3.8 5.6-6.9 6.6l-4.4 1.2c-1.7.45-2.9 1.9-3.6 3.5z" fill="#FFFFFF"/> <path d="M10.6 20.6l5.2-1.1" stroke="#FFB48A" stroke-width=".7" stroke-linecap="round"/> </g></svg>손안의도구</a><nav style="display:flex;gap:18px"><a href="/blog/">블로그</a><a href="/"><span class="nw">전체 </span>도구</a><a href="/my/">MY</a></nav></div></header>
+<div class="container"><article class="post">
+  <div class="crumb"><a href="/blog/">블로그</a> / 알바 상식</div>
+  <h1>월급 300만 원,<br>3년 일하고 그만두면<br>실업급여는 얼마일까</h1>
+  <p class="meta pub"><time datetime="2026-12-11">2026년 12월 11일</time><span class="rt"> · 6분 읽기</span></p>
+  <figure class="ill" aria-label="퇴직 전 3개월 임금 900만원을 92일로 나눈 평균임금 97,826원의 60%는 58,695원이지만 하한액 66,048원보다 낮아 하루 66,048원을 180일 동안 받는다">
+    <svg viewBox="0 0 640 250">
+      <g>
+        <rect x="10" y="18" width="190" height="72" rx="18" class="tag"/><text x="105" y="46" text-anchor="middle" class="note" style="font-size:18px">하루 평균임금</text><text x="105" y="76" text-anchor="middle" class="tbig" style="font-size:25px">97,826원</text><text x="216" y="64" text-anchor="middle" class="tbig" style="font-size:28px;fill:#7C8087">×</text><rect x="232" y="18" width="110" height="72" rx="18" class="tag"/><text x="287" y="46" text-anchor="middle" class="note" style="font-size:18px">비율</text><text x="287" y="76" text-anchor="middle" class="tbig" style="font-size:25px">60%</text><text x="358" y="64" text-anchor="middle" class="tbig" style="font-size:28px;fill:#7C8087">=</text><rect x="374" y="18" width="256" height="72" rx="18" class="tag"/><text x="502" y="46" text-anchor="middle" class="note" style="font-size:18px">계산한 하루 금액</text><text x="502" y="76" text-anchor="middle" class="tbig" style="font-size:25px;fill:#7C8087">58,695원</text>
+        <rect x="10" y="128" width="250" height="72" rx="18" class="tag" style="stroke:#FF5A1F;stroke-width:3"/><text x="135" y="156" text-anchor="middle" class="note" style="font-size:18px">하한액이 더 커서</text><text x="135" y="186" text-anchor="middle" class="tbig" style="fill:#FF5A1F;font-size:25px">하루 66,048원</text><text x="276" y="174" text-anchor="middle" class="tbig" style="font-size:28px;fill:#7C8087">×</text><rect x="292" y="128" width="110" height="72" rx="18" class="tag"/><text x="347" y="156" text-anchor="middle" class="note" style="font-size:18px">받는 날</text><text x="347" y="186" text-anchor="middle" class="tbig" style="font-size:25px">180일</text><text x="418" y="174" text-anchor="middle" class="tbig" style="font-size:28px;fill:#7C8087">=</text><rect x="434" y="128" width="196" height="72" rx="18" class="tag" style="stroke:#FF5A1F;stroke-width:3"/><text x="532" y="156" text-anchor="middle" class="note" style="font-size:18px">모두 합치면</text><text x="532" y="186" text-anchor="middle" class="tbig" style="fill:#FF5A1F;font-size:25px">11,888,640원</text>
+        <text x="320" y="238" text-anchor="middle" class="note" style="font-size:19px">월급 300만원 · 근속 3년 · 50세 미만 · 마지막 근무일 2026년 12월 31일</text>
+      </g>
+    </svg>
+    <figcaption>실업급여는 평균임금의 60%, 다만 하한액보다 적게 주지 않아요</figcaption>
+  </figure>
+
+  <p>회사를 그만두기로 마음먹으면 제일 먼저 드는 생각이 있어요. 실업급여, 나도 받을 수 있을까? 받는다면 한 달에 얼마쯤일까?</p>
+  <p>실업급여(정확한 이름은 구직급여)는 그만두기 전 3개월 월급으로 하루 금액을 정하고, 고용보험에 가입한 기간과 나이로 받는 날수를 정해요. 위 그림처럼 월급 300만 원을 받다가 3년 만에 그만둔 40대라면 <strong>하루 66,048원씩 180일, 모두 11,888,640원</strong>이에요. 이 숫자가 어떻게 나오는지 순서대로 볼게요.</p>
+
+  <div class="quiz">
+    <p class="qh">잠깐, 먼저 맞혀볼까요?</p>
+    <p class="qq">월급 300만 원을 받던 사람과 월급 500만 원을 받던 사람이 똑같이 3년 일하고 권고사직을 당했어요. 둘 다 50세 미만이에요. 하루 실업급여는 얼마나 차이 날까요? ① 약 4만 원 ② 약 1만 원 ③ 약 2천 원</p>
+    <details><summary>정답 보기</summary><p><b>③ 약 2천 원</b>이에요. 300만 원은 계산값이 하한액보다 낮아서 하한액 66,048원을, 500만 원은 계산값이 상한액을 넘어서 상한액 68,100원을 받아요. 하루 차이는 2,052원이에요. 실업급여는 월급에 비례하긴 하지만 위아래로 막혀 있어서, 대부분은 이 좁은 구간 안에서 정해져요.</p></details>
+  </div>
+  <nav class="toc" aria-label="이 글의 차례"><b>이 글의 차례</b><ol><li><a href="#s1">받으려면 먼저 이 네 가지</a></li><li><a href="#s2">하루 금액은 평균임금의 60%</a></li><li><a href="#s3">며칠 동안 받을까</a></li><li><a href="#s4">월급별로 계산해 보면</a></li><li><a href="#s5">스스로 그만뒀는데 받는 경우</a></li><li><a href="#s6">2027년에 그만둔다면</a></li><li><a href="#s7">내 실업급여, 직접 계산해 보세요</a></li></ol></nav>
+
+  <h2 id="s1">받으려면 먼저 이 네 가지</h2>
+  <div class="keys">
+    <div><b>180일</b><span>그만두기 전 18개월 동안 고용보험 가입 기간(피보험단위기간)이 180일 이상</span></div>
+    <div><b>비자발적 이직</b><span>권고사직, 계약 만료, 폐업처럼 본인 뜻이 아닌 이유로 그만둔 경우</span></div>
+    <div><b>재취업 노력</b><span>일할 뜻과 능력이 있고, 실제로 구직 활동을 하고 있어야 해요</span></div>
+    <div><b>12개월 안</b><span>그만둔 다음 날부터 12개월이 지나면 남은 날이 있어도 못 받아요</span></div>
+  </div>
+  <p>여기서 180일은 달력 날수가 아니에요. 월급을 받은 날, 즉 근무일과 유급휴일을 센 날수라서 주 5일 일했다면 대략 7~8개월은 다녀야 채워져요. 짧게 여러 곳을 다녔다면 18개월 안의 가입 기간을 모두 더해서 봐요.</p>
+  <p>신청은 고용24에서 구직 등록을 하고 수급자격 신청자 교육을 들은 뒤, 고용센터에 수급자격을 신청하는 순서예요. 그만둔 날 바로 받는 게 아니라 신청하고 7일의 대기기간이 지난 날부터 계산해서 줘요.</p>
+
+  <h2 id="s2">하루 금액은 평균임금의 60%</h2>
+  <p>하루 금액은 그만두기 전 3개월 동안 받은 임금을 그 3개월의 날수로 나눈 평균임금에 60%를 곱해서 정해요. 마지막 근무일이 2026년 12월 31일이면 3개월은 10월 1일부터 12월 31일까지 92일이에요. 월급 300만 원이면 900만 원을 92일로 나눈 97,826원의 60%, 58,695원이 계산값이에요.</p>
+  <p>그런데 이 계산값이 그대로 나오지 않는 경우가 많아요. 위아래에 선이 그어져 있거든요.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>2026년 퇴사</th><th>하루 금액</th><th>기준</th></tr></thead>
+    <tbody><tr><td>상한액</td><td>68,100원</td><td>계산값이 넘으면 여기서 멈춰요</td></tr><tr><td>하한액</td><td>66,048원</td><td>최저임금 10,320원 × 80% × 8시간</td></tr></tbody>
+  </table></div>
+  <p>2026년 상한액 68,100원은 고용노동부가 2026년 1월 1일부터 올린 금액이에요(2025년 66,000원). 하한액은 최저임금에 연동돼서, 하루 8시간 일했다면 66,048원이에요. 하루 4시간처럼 짧게 일했다면 하한액도 그 시간만큼 줄어서 33,024원이 돼요.</p>
+  <!-- more:start -->
+  <nav class="more" aria-label="이 주제의 다른 글"><b>이 주제의 다른 글</b><a href="/blog/year-end-schedule-2027/"><span>세금 상식</span>연말정산 일정 2027, 환급은 언제 들어올까</a><a href="/blog/year-end-refund-limit/"><span>세금 상식</span>연말정산 환급, 낸 세금보다 더 돌려받을 순 없어요</a><a href="/blog/insurance-2027/"><span>세금 상식</span>2027년 4대보험, 월급 300만 원이면 얼마나 더 빠질까</a></nav>
+  <!-- more:end -->
+  <nav class="next" style="margin:22px 0 26px" aria-label="계산기 바로가기"><a href="/unemployment/"><span><strong>실업급여 계산기</strong><span>마지막 근무일과 월급만 넣으면 하루 금액과 총액</span></span><i>→</i></a></nav>
+
+  <h2 id="s3">며칠 동안 받을까</h2>
+  <p>받는 날수(소정급여일수)는 고용보험에 가입한 전체 기간과 그만둘 때의 나이로 정해져요. 50세 이상이거나 장애인이면 같은 기간이라도 30일씩 더 받아요.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>가입 기간</th><th>50세 미만</th><th>50세 이상·장애인</th></tr></thead>
+    <tbody><tr><td>1년 미만</td><td>120일</td><td>120일</td></tr><tr><td>1년 이상 3년 미만</td><td>150일</td><td>180일</td></tr><tr><td>3년 이상 5년 미만</td><td>180일</td><td>210일</td></tr><tr><td>5년 이상 10년 미만</td><td>210일</td><td>240일</td></tr><tr><td>10년 이상</td><td>240일</td><td>270일</td></tr></tbody>
+  </table></div>
+  <p>가장 짧으면 120일, 길면 270일이에요. 여기서 가입 기간은 한 회사만이 아니라 이전 직장들까지 이어서 따져요. 다만 예전에 실업급여를 받았다면 그때까지의 기간은 빠지고 그 뒤부터 다시 세요.</p>
+
+  <h2 id="s4">월급별로 계산해 보면</h2>
+  <p>마지막 근무일 2026년 12월 31일, 근속 3년(3년 이상 5년 미만), 하루 8시간 근무로 맞춰서 월급만 바꿔 봤어요.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>월급</th><th>계산값</th><th>하루 금액</th><th>50세 미만 180일</th></tr></thead>
+    <tbody><tr><td>300만원</td><td>58,695원</td><td>66,048원 (하한액)</td><td>11,888,640원</td></tr><tr><td>342만원</td><td>66,913원</td><td>66,913원</td><td>12,044,340원</td></tr><tr><td>500만원</td><td>97,826원</td><td>68,100원 (상한액)</td><td>12,258,000원</td></tr></tbody>
+  </table></div>
+  <p>월급이 대략 338만 원보다 적으면 하한액을, 348만 원보다 많으면 상한액을 받아요. 그 사이에 있을 때만 월급에 따라 금액이 달라지는 셈이에요. 같은 500만 원이어도 50세 이상이면 210일을 받아서 14,301,000원이 돼요.</p>
+
+  <h2 id="s5">스스로 그만뒀는데 받는 경우</h2>
+  <p>원칙적으로 자발적으로 그만두면 실업급여를 받을 수 없어요. 그래도 그만둘 수밖에 없는 사정이 있었다면 예외로 인정돼요. 임금을 두 달 넘게 못 받았거나, 회사가 멀리 옮겨 출퇴근이 왕복 3시간 넘게 걸리게 됐거나, 직장 내 괴롭힘이나 질병 때문에 일을 계속하기 어려웠던 경우가 대표적이에요.</p>
+  <p>이런 경우는 상황을 보여 줄 자료가 중요해요. 임금 체불 확인서, 진단서, 회사 이전 공지처럼 사정을 증명할 서류를 미리 챙겨 두면 고용센터 상담이 훨씬 수월해요. 최종 판단은 고용센터가 하니까 애매하다면 신청 전에 먼저 물어보는 게 좋아요.</p>
+
+  <h2 id="s6">2027년에 그만둔다면</h2>
+  <p>2027년에는 최저임금이 시간당 10,700원으로 오르면서 하한액도 <strong>하루 68,480원</strong>(8시간 기준)으로 올라요. 이건 이미 확정된 숫자예요.</p>
+  <p>재미있는 건 이 하한액이 2026년 상한액 68,100원보다 높다는 점이에요. 그래서 상한액도 함께 손봐야 하는데, 2027년 상한액은 아직 입법예고 단계라 확정되지 않았어요. 고용보험료율을 1.8%에서 2.0%로 올리는 안도 시행령이 공포되기 전이에요. 손안의도구 실업급여 계산기는 확정된 숫자만 쓰고 있어서, 2027년 퇴사자에게는 지금 확정된 하한액만 안내하고 있어요. 상한액이 확정되면 계산기와 이 글에 바로 반영할게요.</p>
+
+  <h2 id="s7">내 실업급여, 직접 계산해 보세요</h2>
+  <p>손안의도구 실업급여 계산기에 마지막 근무일과 3개월 월급, 가입 기간, 나이를 넣으면 하루 금액과 받는 날수, 총액, 신청 기한까지 한 번에 보여줘요. 퇴직금 계산기에서 퇴사일을 정했다면 그 값을 그대로 넘겨받을 수도 있어요.</p>
+  <p class="meta" style="margin:8px 0 0">고용노동부 기준의 예상치예요. 실제 수급 자격과 금액은 고용센터 심사로 정해지니 신청 전에 고용24나 고용센터에서 꼭 확인하세요.</p>
+  <nav class="next" style="margin:22px 0 26px" aria-label="계산기 바로가기"><a href="/unemployment/"><span><strong>실업급여 계산기로 계산하기</strong><span>하루 금액·받는 날수·총액·신청 기한</span></span><i>→</i></a></nav>
+
+  <nav class="next" aria-label="관련 글과 도구"><a href="/unemployment/"><span><strong>실업급여 계산기</strong><span>하루 금액과 받는 기간</span></span><i>→</i></a><a href="/blog/severance-pay/"><span><strong>월급 300만 원으로 3년 일하면 퇴직금은 얼마일까</strong><span>평균임금 계산법과 퇴직소득세</span></span><i>→</i></a></nav>
+  <div data-comments data-kind="comment" data-page="/blog/unemployment-benefit/"></div>
+</article>
+<section class="cmts" data-page="/blog/unemployment-benefit/" data-kind="post"></section></div>
+
+<footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
+
+<script src="/assets/firebase-config.js?v=6"></script>
+<script src="/assets/favorites.js?v=32"></script>
+<script type="module" src="/assets/comments.js?v=5"></script>
+<script src="/assets/analytics.js?v=3" defer></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+</body>
+</html>
