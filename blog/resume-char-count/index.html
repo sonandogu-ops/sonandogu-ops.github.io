@@ -160,7 +160,7 @@ td:last-child,th:last-child{text-align:right}
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/favorites.css?v=31">
+<link rel="stylesheet" href="/assets/favorites.css?v=32">
 <link rel="alternate" type="application/rss+xml" title="손안의도구 블로그" href="/blog/rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://sonandogu.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "자소서 줄바꿈과 글자수, 입력창에서만 넘친 이유", "item": "https://sonandogu.com/blog/resume-char-count/"}]}</script>
 </head>
@@ -170,6 +170,7 @@ td:last-child,th:last-child{text-align:right}
   <div class="crumb"><a href="/blog/">블로그</a> / 생활 도구</div>
   <h1>자소서 줄바꿈과 글자수,<br>입력창에서만 넘친 이유</h1>
   <p class="meta pub"><time datetime="2026-11-08">2026년 11월 8일</time><span class="rt"> · 4분 읽기</span></p>
+  <div class="tcard"><span class="tc-k">이 글의 도구</span><a href="/charcount/">글자수 세기</a><span class="tc-d">공백 포함·제외, 바이트, 남은 글자</span></div>
 
   <figure class="ill" aria-label="안녕하세요 반갑습니다를 세면 공백 포함 11자, 공백 제외 10자, 한글 2바이트 기준 21바이트, UTF-8 기준 31바이트">
     <svg viewBox="0 0 640 270">
@@ -238,6 +239,8 @@ td:last-child,th:last-child{text-align:right}
   <p>일부 지원서나 게시판은 글자 수가 아니라 <strong>바이트</strong>로 제한을 둬요. 영문과 숫자는 1바이트인데 한글은 더 커서, 같은 글자 수라도 한글이 많을수록 바이트가 크게 나와요.</p>
   <p>세는 방식은 두 가지예요. 한글을 2바이트로 세는 방식은 예전 시스템에서 많이 쓰였고, 한글을 3바이트로 세는 UTF-8 방식은 요즘 웹에서 많이 써요. 같은 "안녕하세요 반갑습니다"가 21바이트와 31바이트로 갈리는 이유예요. "500바이트"라고 적힌 제한이라면 어느 방식인지부터 확인해야 해요.</p>
 
+  <p class="icta">직접 해보기 <a href="/charcount/">글자수 세기</a></p>
+  <div class="ad" data-slot="post-cta-below" data-unit="sonandogu-post-cta-below" style="min-height:250px" aria-hidden="true"></div>
   <h2 id="s4">특수문자와 이모지는 몇 글자일까</h2>
   <p>문서 프로그램에서 쓴 글을 붙여넣으면 눈에 잘 안 띄는 문자가 섞여 들어와요. 워드나 한글에서 자동으로 바뀐 둥근 따옴표(“ ”), 가운뎃점(·), 말줄임표(…) 같은 것들이에요. 글자 수로는 모두 1글자지만, 바이트로 세는 입력창에서는 한글처럼 2~3바이트를 차지해요.</p>
   <p>이모지는 더 헷갈려요. 눈에는 한 글자인데 많은 웹 입력창이 2글자로 세고, UTF-8 바이트로는 4바이트예요. 자소서에 이모지를 쓸 일은 드물지만, 메모장에 정리해 둔 글을 그대로 옮기다 섞이는 경우가 있어요. 숫자가 이상하게 안 맞으면 이런 문자부터 찾아보세요.</p>
@@ -282,5 +285,6 @@ td:last-child,th:last-child{text-align:right}
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=4" defer></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+<script src="/assets/post-cta.js?v=1" defer></script>
 </body>
 </html>
