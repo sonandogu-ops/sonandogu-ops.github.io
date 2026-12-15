@@ -97,7 +97,14 @@ const out=[]; const ok=(n,g,e)=>{const p=JSON.stringify(g)===JSON.stringify(e); 
    let bad=0; for(let x=1;x<200000;x+=37){ const y=F.fromNet(x); if(y.net<x||F.fromGross(y.g-1).net>=x) bad++; } return {g,n:[n.g,n.net,n.exact],n2:[n2.g,n2.exact],bad};});
  ok('3.3% 100만',r.g[0],[30000,3000,967000]); ok('3.3% 50만 (가이드 483,500)',r.g[1],[15000,1500,483500]); ok('3.3% 123,456 (10원 미만 버림)',r.g[2],[3700,370,119386]); ok('3.3% 333원',r.g[3],[0,0,333]);
  ok('3.3% 실수령 100만 역산 (가이드 1,034,120)',r.n,[1034120,1000000,true]); ok('3.3% 실수령 967,000 역산',r.n2,[999980,true]); ok('3.3% 역산 최소 지급액 5,400가지 검사',r.bad,0);
- await p.click('#a'); await p.keyboard.type('2000000'); await p.waitForTimeout(200); ok('3.3% 화면 200만',(await p.textContent('#res')).trim(),'1,934,000원');
+ r=await p.evaluate(()=>{const F=window.__ft; const g=F.fromGross(1000000,2), h=F.fromGross(500000,2), n=F.fromNet(1000000,2);
+   let bad=0; for(let x=1;x<200000;x+=37){ const y=F.fromNet(x,2); if(y.net<x||F.fromGross(y.g-1,2).net>=x) bad++; }
+   return {g:[g.it,g.lt,g.net],h:h.net,n:[n.g,n.net,n.exact],bad,rate:[F.rateFor('2026-12-31'),F.rateFor('2027-01-01'),F.rateFor('2027-06-30')]};});
+ ok('2.2% 100만',r.g,[20000,2000,978000]); ok('2.2% 50만 (가이드 489,000)',r.h,489000); ok('2.2% 실수령 100만 역산 (가이드 1,022,480)',r.n,[1022480,1000000,true]); ok('2.2% 역산 최소 지급액 5,400가지 검사',r.bad,0);
+ ok('지급일 기준 세율 (12/31·1/1·6/30)',r.rate,[3,2,2]);
+ await p.fill('#pd','2026-12-31'); await p.dispatchEvent('#pd','change');
+ await p.click('#a'); await p.keyboard.type('2000000'); await p.waitForTimeout(200); ok('3.3% 화면 200만 (2026-12-31 지급)',(await p.textContent('#res')).trim(),'1,934,000원');
+ await p.fill('#pd','2027-01-01'); await p.dispatchEvent('#pd','change'); await p.waitForTimeout(200); ok('2.2% 화면 200만 (2027-01-01 지급)',[(await p.textContent('#res')).trim(),(await p.textContent('#rate')).trim()],['1,956,000원','2.2% 적용']);
  await p.context().close();
  // 랜덤
  p=await page('/random/');

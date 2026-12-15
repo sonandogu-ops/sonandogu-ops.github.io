@@ -276,7 +276,7 @@ html{scroll-behavior:smooth}
 .tbpeek{position:fixed; z-index:65; left:50%; transform:translateX(-50%); max-width:calc(100vw - 24px); background:#141518; color:#F4F4F1; border-radius:999px; padding:8px 16px; font-size:14.5px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-shadow:0 10px 24px -10px rgba(0,0,0,.6); pointer-events:none}
 .tbpeek[hidden]{display:none}
 
-/* ===== 왼쪽 '손안의 서랍' ===== */
+/* ===== 왼쪽 사이드바 '손안의도구' ===== */
 .sbtn{flex:none; width:38px; height:38px; margin:0 2px 0 -8px; display:grid; place-items:center; color:var(--ink); background:none; border:0; border-radius:10px; cursor:pointer}
 .sbtn:hover{background:var(--field)}
 .sbtn svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round}
@@ -358,7 +358,7 @@ aside.board[hidden]{display:none}
 .bx li{counter-increment:b}
 .bx li a{position:relative; display:block; padding:9px 0 9px 0; border-top:1px solid var(--line); text-decoration:none; color:var(--ink)}
 .bx li:first-child a{border-top:0}
-.bx li a b{display:block; font-size:14px; font-weight:750; line-height:1.45; letter-spacing:-.02em; padding-right:44px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bx li a b{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; font-size:14px; font-weight:750; line-height:1.45; letter-spacing:-.02em; padding-right:44px; overflow:hidden; word-break:keep-all; overflow-wrap:anywhere}
 .bx li a span{display:block; font-size:12.5px; color:var(--muted); margin-top:1px}
 .bx li a:hover b{color:var(--orange)}
 .bx li a .cnt{position:absolute; right:0; top:10px; font-style:normal; font-size:12px; font-weight:800; color:var(--muted)}

@@ -125,7 +125,7 @@ def build_board(d, cats):
         link = n.get("link") or next((t["path"] for t in d["tools"] if n["text"].startswith(t["name"])), "/")
         ev.append((n["date"], 0, li(link, n["text"], md(n["date"]), tag=("tgU", "업데이트"))))
     ev.sort(key=lambda x: (x[0], -x[1]), reverse=True)
-    news = "".join(x[2] for x in ev[:7])
+    news = "".join(x[2] for x in ev[:3])  # 오른쪽 공지는 최근 3개만
     boxes = [
         ("news", "공지", "새 도구 · 새 글 · 업데이트", news, None, None),
         ("popT", "인기 도구", "즐겨찾기 많은 순", "".join(li(t["path"], t["name"], cats[t["cat"]]["name"], f' data-k="f{t["path"].replace("/", "_")}"') for t in pop_t), "/tools/", "모든 도구"),
@@ -144,7 +144,7 @@ INTRO = """  <section class="aintro">
     <h2>손안의도구는 이런 곳이에요</h2>
     <p>월급날 실수령액이 궁금할 때, 회식비를 나눠야 할 때, 모임에서 팀을 갈라야 할 때처럼 잠깐 필요한 계산을 바로 끝낼 수 있게 만든 도구 모음이에요. 가입도 설치도 없이 페이지를 열면 바로 쓸 수 있어요.</p>
     <p>급여·세금 계산기는 최저임금, 4대보험 요율, 간이세액표처럼 공식 기준이 바뀔 때마다 확인해서 고치고, 각 페이지에 언제 기준인지 적어 두었어요. 도구에 넣은 숫자와 내용은 이 기기의 브라우저 안에서만 계산하고 서버로 보내지 않아요.</p>
-    <p>자주 쓰는 도구는 도구 페이지 제목 옆 별을 눌러 즐겨찾기에 담아 두세요. 메뉴의 손안의 서랍과 MY에서 바로 열 수 있어요. 필요한 도구가 없거나 계산이 이상하면 <a href="/contact/">문의하기</a>로 알려 주세요.</p>
+    <p>자주 쓰는 도구는 도구 페이지 제목 옆 별을 눌러 즐겨찾기에 담아 두세요. 왼쪽 사이드바와 MY에서 바로 열 수 있어요. 필요한 도구가 없거나 계산이 이상하면 <a href="/contact/">문의하기</a>로 알려 주세요.</p>
   </section>
 """
 
@@ -206,8 +206,8 @@ def build_all(d, cats):
             f'  <div class="acols">\n' + "\n".join(cols) + "\n  </div>\n" + INTRO + "</main></div>")
     i = s.index('<div class="container"><main class="doc">'); j = s.index("</main></div>", i) + len("</main></div>")
     s = s[:i] + body + s[j:]
-    # NEW는 30일 지나면 숨김
-    s = s.replace("</body>", '<script>(function(){var n=Date.now();[].slice.call(document.querySelectorAll(".nb[data-new]")).forEach(function(b){var d=Date.parse(b.dataset.new);if(!(n-d<30*864e5))b.remove();});})();</script>\n</body>', 1)
+    # NEW는 14일(2주) 지나면 숨김
+    s = s.replace("</body>", '<script>(function(){var n=Date.now();[].slice.call(document.querySelectorAll(".nb[data-new]")).forEach(function(b){var d=Date.parse(b.dataset.new);if(!(n-d<14*864e5))b.remove();});})();</script>\n</body>', 1)
     return s
 
 
