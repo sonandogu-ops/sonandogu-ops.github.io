@@ -350,11 +350,11 @@ footer .fl a:hover{color:var(--ink)}
 .disp .fn{margin:10px 0 0; font-size:12.5px; line-height:1.65; color:var(--muted)}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=35">
+<link rel="stylesheet" href="/assets/favorites.css?v=36">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<script src="/assets/toolbar.js?v=5" data-keys="sonandogu-severance-v1" data-anchor="share"></script>
+<script src="/assets/toolbar.js?v=6" data-keys="sonandogu-severance-v1" data-anchor="share"></script>
 </head>
 <body>
 <script>
@@ -388,13 +388,13 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <div class="card">
         <h2><span class="n">2</span>퇴직 전 3개월 임금<small>세전 금액이에요</small></h2>
         <div class="seg2" id="wmode"><button data-m="even" aria-pressed="true">매달 같아요</button><button data-m="sum" aria-pressed="false">3개월 합계 입력</button></div>
-        <div class="box" style="margin-top:12px"><label for="wg" id="wgLb">세전 월급 (기본급 + 수당)</label><div class="row"><input id="wg" inputmode="numeric" placeholder="3,000,000" autocomplete="off"><span class="unit">원</span></div></div>
+        <div class="box" style="margin-top:12px"><label for="wg" id="wgLb">세전 월급 (기본급 + 수당)</label><div class="row"><input id="wg" inputmode="numeric" data-kor placeholder="3,000,000" autocomplete="off"><span class="unit">원</span></div></div>
         <div class="quick2" id="wq"></div>
         <div class="sgrid srow">
-          <div class="box"><label for="bn">연간 상여금 (선택)</label><div class="row"><input id="bn" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
-          <div class="box"><label for="an">연차수당 (선택)</label><div class="row"><input id="an" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
+          <div class="box"><label for="bn">연간 상여금 (선택)</label><div class="row"><input id="bn" inputmode="numeric" data-kor placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
+          <div class="box"><label for="an">연차수당 (선택)</label><div class="row"><input id="an" inputmode="numeric" data-kor placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
         </div>
-        <div class="box srow"><label for="od">월 통상임금 (선택, 주 40시간 기준)</label><div class="row"><input id="od" inputmode="numeric" placeholder="모르면 비워 두세요" autocomplete="off"><span class="unit">원</span></div></div>
+        <div class="box srow"><label for="od">월 통상임금 (선택, 주 40시간 기준)</label><div class="row"><input id="od" inputmode="numeric" data-kor placeholder="모르면 비워 두세요" autocomplete="off"><span class="unit">원</span></div></div>
       </div>
     </main>
     <aside class="res">
@@ -564,7 +564,7 @@ ui(); run();
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=35"></script>
+<script src="/assets/favorites.js?v=36"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=4" defer></script>
 </body>

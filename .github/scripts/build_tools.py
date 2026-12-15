@@ -75,6 +75,14 @@ def build_home(d, cats):
              + "".join(f'<a href="{t["path"]}" data-c="{t["cat"]}">{ic(t).replace(chr(34)+"ic"+chr(34), chr(34)+"ic qi"+chr(34), 1)}<span>{esc(t["quick"])}</span></a>' for t in qs)
              + "</nav>")
     s = block("tools:quick", "", s)  # 홈 많이 쓰는 도구 줄은 쓰지 않음 (quick 값은 남겨 둠)
+    # 홈 맨 위 '최근 쓴 도구' 칩 3개: 처음 그릴 때 바로 만들어 화면이 밀리지 않게 (처음 온 사람은 안 보임)
+    names = {t["path"]: t.get("quick") or t["name"] for t in tools}
+    recent = ('<div class="rtools" id="rtools" hidden></div>\n<script>(function(){try{var N=' + json.dumps(names, ensure_ascii=False, separators=(",", ":"))
+              + ',r=JSON.parse(localStorage.getItem("sd_my_recent")||"null");if(r&&!Array.isArray(r))r=[r];if(!Array.isArray(r))return;'
+              'var a=r.filter(function(x){return x&&N[x.path];}).slice(0,3);if(!a.length)return;var b=document.getElementById("rtools");'
+              'b.appendChild(Object.assign(document.createElement("span"),{textContent:"최근 쓴 도구"}));'
+              'a.forEach(function(x){var e=document.createElement("a");e.href=x.path;e.textContent=N[x.path];b.appendChild(e);});b.hidden=false;}catch(e){}})();</script>')
+    s = block("tools:recent", recent, s)
     # 분류별 카드
     secs = []
     for c in d["categories"]:

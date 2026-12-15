@@ -555,7 +555,7 @@ body.bcmodal{overflow:hidden}
 .imemo{margin:4px 0 0; font-size:13px; color:var(--muted); white-space:pre-line; text-align:left; line-height:1.45}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=35">
+<link rel="stylesheet" href="/assets/favorites.css?v=36">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
@@ -785,6 +785,7 @@ function item(x,k){
   const body=E('button','ib'); body.type='button'; body.appendChild(E('b',null,x.t));
   const sub=[]; if(x.e>x.s) sub.push(md(x.s)+' ~ '+md(x.e)); sub.push(x.tm?ampm(x.tm)+(x.te?' ~ '+ampm(x.te):''):'종일'); if(x.r) sub.push(C.rep[x.r]);
   body.appendChild(E('small',null,sub.join(' · '))); if(x.m) body.appendChild(E('p','imemo',x.m)); body.onclick=()=>openForm(x.id,null); li.appendChild(body);
+  if(C.calAdd){ const ca=E('button','caladd','캘린더에 추가'); ca.type='button'; ca.setAttribute('aria-label',x.t+' 캘린더에 추가'); ca.onclick=e=>{ e.stopPropagation(); C.calAdd(x,ca); }; li.appendChild(ca); }
   return li; }
 /* ---------- 고른 날 ---------- */
 function drawDay(){
@@ -795,7 +796,7 @@ function drawDay(){
   if(P.shift){ const sf=C.shift(sel), r=E('div','dsh'); r.appendChild(E('span',null,'근무'));
     C.shiftTypes().forEach(t=>{ const b=E('button',sf&&sf.c===t.c?'on':'',t.n); b.type='button'; b.style.setProperty('--c',SHC[t.k]); b.setAttribute('aria-pressed',!!(sf&&sf.c===t.c)); b.onclick=()=>C.setShifts([[sel,sf&&sf.c===t.c?null:t.c]]); r.appendChild(b); });
     p.appendChild(r); if(sf&&sf.s) p.appendChild(E('p','dshm',`${sf.n} ${ampm(sf.s)} ~ ${ampm(sf.e)}${mins(sf.e)<=mins(sf.s)?' (다음 날)':''}`)); }
-  const dd=C.dates().filter(x=>x.t==='dday'&&x.d===sel); dd.forEach(x=>{ const r=E('div','it dday'); r.appendChild(E('i','st')); const b=E('div','ib'); b.appendChild(E('b',null,x.n||'D-day')); b.appendChild(E('small',null,'날짜 계산기에서 저장한 D-day')); r.appendChild(b); p.appendChild(r); });
+  const dd=C.dates().filter(x=>x.t==='dday'&&x.d===sel); dd.forEach(x=>{ const r=E('div','it dday'); r.appendChild(E('i','st')); const b=E('div','ib'); b.appendChild(E('b',null,x.n||'D-day')); b.appendChild(E('small',null,'날짜 계산기에서 저장한 D-day')); r.appendChild(b); if(C.calAdd){ const ca=E('button','caladd','캘린더에 추가'); ca.type='button'; ca.onclick=()=>C.calAdd({t:x.n||'D-day',s:x.d},ca); r.appendChild(ca); } p.appendChild(r); });
   const evs=C.on(sel); evs.forEach(x=>p.appendChild(item(x,sel)));
   if(!evs.length&&!dd.length) p.appendChild(E('p','empty','이 날은 아직 일정이 없어요.'));
   const add=E('button','addd','+ 이 날 일정 추가'); add.type='button'; add.onclick=()=>openForm(null,{s:sel,e:sel}); p.appendChild(add);
@@ -929,7 +930,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=35"></script>
+<script src="/assets/favorites.js?v=36"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=4" defer></script>
 </body>

@@ -357,11 +357,11 @@ footer .fl a:hover{color:var(--ink)}
 .disp .tot{margin-top:6px}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=35">
+<link rel="stylesheet" href="/assets/favorites.css?v=36">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<script src="/assets/toolbar.js?v=5" data-keys="sonandogu-salary-v1" data-anchor="share"></script>
+<script src="/assets/toolbar.js?v=6" data-keys="sonandogu-salary-v1" data-anchor="share"></script>
 </head>
 <body>
 <script>
@@ -385,7 +385,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <div class="card">
         <h2><span class="n">1</span>연봉 또는 월급<small>세전 금액</small></h2>
         <div class="seg2" id="mode"><button data-m="annual" aria-pressed="true">연봉</button><button data-m="monthly" aria-pressed="false">월급</button></div>
-        <div class="box" style="margin-top:12px"><label for="amt" id="amtLb">세전 연봉</label><div class="row"><input id="amt" inputmode="numeric" placeholder="36,000,000" autocomplete="off"><span class="unit">원</span></div></div>
+        <div class="box" style="margin-top:12px"><label for="amt" id="amtLb">세전 연봉</label><div class="row"><input id="amt" inputmode="numeric" data-kor placeholder="36,000,000" autocomplete="off"><span class="unit">원</span></div></div>
         <div class="quick2" id="quick"></div>
         <div class="optrow" id="sevRow"><span>연봉에 퇴직금이 포함돼 있어요<small>연봉을 13등분해서 월급을 구해요</small></span><button class="sw" id="sev" role="switch" aria-checked="false" aria-label="연봉에 퇴직금 포함"></button></div>
         <div class="qnet" id="qnet" aria-live="polite">금액을 넣으면 월 실수령액이 바로 나와요</div>
@@ -393,7 +393,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <div class="card">
         <h2><span class="n">2</span>공제 조건<small>모르면 기본값 그대로 써도 돼요</small></h2>
         <div class="srow" style="margin-top:0"><span class="lb">4대보험 요율 기준</span><div class="seg2" id="year"><button data-y="2026" aria-pressed="false">2026년</button><button data-y="2027" aria-pressed="true">2027년</button></div><p class="ynote" id="yNote">2027년 1월부터 국민연금 5%, 장기요양 13.90%로 올라요</p></div>
-        <div class="box"><label for="nt">월 비과세 금액 (식대 등)</label><div class="row"><input id="nt" inputmode="numeric" placeholder="200,000" autocomplete="off"><span class="unit">원</span></div></div>
+        <div class="box"><label for="nt">월 비과세 금액 (식대 등)</label><div class="row"><input id="nt" inputmode="numeric" data-kor placeholder="200,000" autocomplete="off"><span class="unit">원</span></div></div>
         <div class="quick2" id="ntq"><button data-n="0">없음</button><button data-n="100000">10만</button><button data-n="200000">20만</button><button data-n="300000">30만</button></div>
         <div class="sgrid srow">
           <div><span class="lb" style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px">부양가족 (본인 포함)</span><div class="step"><button id="fMinus" aria-label="부양가족 한 명 줄이기">−</button><output id="fOut" aria-live="polite">1<small>명</small></output><button id="fPlus" aria-label="부양가족 한 명 늘리기">+</button></div></div>
@@ -603,7 +603,7 @@ ui(); run();
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=35"></script>
+<script src="/assets/favorites.js?v=36"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=4" defer></script>
 </body>

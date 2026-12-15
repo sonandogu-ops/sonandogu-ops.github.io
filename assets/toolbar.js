@@ -7,6 +7,9 @@
  *   주소의 # 뒤 내용은 서버로 가지 않아서, 입력값이 사이트 서버나 분석 도구에 남지 않아요.
  * - data-reset이 있으면 '초기화'가 생겨요. 그 저장값을 지우고 페이지를 다시 열어요.
  * - data-copyfn이 있으면 '결과 복사'가 생겨요. 함수가 돌려준 글을 복사해요.
+ * - 결과 버튼(data-anchor)이 있으면 'MY에 저장'과 '이미지로 저장'이 생겨요.
+ *   MY에 저장: 도구 이름·결과 한 줄·저장 시각·다시 여는 링크를 sd_my_results(최대 30개)에 넣어요.
+ *   결과는 window.__myResult()가 있으면 그 값을, 없으면 #res(+#cap)·#jrText·#big·#month 글을 써요.
  */
 (function(){
 'use strict';
@@ -127,6 +130,82 @@ function armLink(anchor){
   try{ var cb=navigator.clipboard; if(cb&&cb.writeText){ var w=cb.writeText.bind(cb); cb.writeText=function(t){ return w(add(t)); }; } }catch(e){}
   try{ if(navigator.share){ var sh=navigator.share.bind(navigator); navigator.share=function(d){ if(d&&typeof d.text==='string'){ d=Object.assign({},d,{text:add(d.text)}); } return sh(d); }; } }catch(e){}
 }
+/* ---------- MY에 저장 · 이미지로 저장 ---------- */
+var RESK='sd_my_results', RESMAX=30;
+function clip(s,n){ s=String(s==null?'':s).replace(/\s+/g,' ').trim(); return s.length>n?s.slice(0,n-1)+'…':s; }
+function toolName(){
+  var h=document.querySelector('main h1,.intro h1,h1'), t='';
+  if(h){ t=(h.firstChild&&h.firstChild.nodeType===3&&h.firstChild.textContent.trim())?h.firstChild.textContent:h.textContent; }
+  if(!t) t=document.title.split(/ [-|] /)[0];
+  return clip(t,24)||'손안의도구';
+}
+var EMPTYRE=/(넣으면|넣어 ?주세요|넣어 ?보세요|입력하면|고르면|골라 ?주|골라보|누르면|눌러|적고|정하고|여기에 표시|여기에 나와|아직 없어요)/;
+function txt(el){ return el&&el.offsetParent!==null&&!el.hidden&&!el.classList.contains('empty')?clip(el.innerText.replace(/\s*보기$/,''),80):''; }
+function okText(t){ return t&&!/^[-0\s원.,%]*$/.test(t)&&!EMPTYRE.test(t); }
+function resultText(){
+  try{ var f=window.__myResult; if(typeof f==='function'){ var v=f(); if(v&&typeof v==='object'&&v.val) return {cap:clip(v.cap||'',30),val:clip(v.val,60)}; if(typeof v==='string'&&v.trim()) return {cap:'',val:clip(v,60)}; } }catch(e){}
+  var cap=txt(document.getElementById('cap')); if(!okText(cap)) cap='';
+  var ids=['res','big','month'];
+  for(var i=0;i<ids.length;i++){ var t=txt(document.getElementById(ids[i])); if(okText(t)) return {cap:clip(cap,30),val:clip(t,60)}; }
+  /* 첫 화면 요약 줄(예: '월 실수령액 약 2,657,670원 · 세전 월급 3,000,000원') */
+  var q=txt(document.querySelector('.qnet')); if(okText(q)) return {cap:'',val:clip(q,60)};
+  if(D.copyfn){ try{ var g=window[D.copyfn], s2=typeof g==='function'?g():''; if(s2) return {cap:'',val:clip(String(s2).split('\n')[0],60)}; }catch(e){} }
+  var j=txt(document.getElementById('jrText')); if(okText(j)) return {cap:'',val:clip(j,60)};
+  return null;
+}
+function myLink(){
+  var L=(KEYS.length||IDS.length)?makeLink():location.href.split('#')[0];
+  try{ var u=new URL(L); L=u.pathname+u.hash; }catch(e){ L=location.pathname; }
+  return L.length>3000?location.pathname:L;
+}
+function saveToMy(b){
+  var r=resultText(); if(!r){ flash(b,'저장할 결과가 아직 없어요'); return; }
+  var list=[]; try{ list=JSON.parse(lsGet(RESK)||'[]'); }catch(e){} if(!Array.isArray(list)) list=[];
+  list.unshift({id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,4),label:toolName(),val:clip((r.cap?r.cap+' ':'')+r.val,60),at:Date.now(),link:myLink()});
+  if(list.length>RESMAX) list=list.slice(0,RESMAX); /* 넘치면 오래된 것부터 지워요 */
+  if(!lsSet(RESK,JSON.stringify(list))){ toast('저장 공간이 부족해서 저장하지 못했어요'); return; }
+  try{ window.dispatchEvent(new CustomEvent('sonandogu-my-changed',{detail:{k:RESK}})); }catch(e){}
+  toast('MY에 저장했어요');
+}
+/* 정사각형 결과 이미지 (외부 라이브러리 없이 canvas) */
+function wrapLines(ctx,text,maxW,maxLines){
+  var words=String(text).split(/(\s+)/), lines=[], cur='';
+  words.forEach(function(w){ var t=cur+w; if(ctx.measureText(t.trim()).width<=maxW||!cur.trim()){ cur=t; } else { lines.push(cur.trim()); cur=w.trim(); } });
+  if(cur.trim()) lines.push(cur.trim());
+  /* 띄어쓰기 없이 긴 줄은 글자 단위로 자르기 */
+  var out=[]; lines.forEach(function(l){ while(ctx.measureText(l).width>maxW&&l.length>1){ var k=l.length; while(k>1&&ctx.measureText(l.slice(0,k)).width>maxW) k--; out.push(l.slice(0,k)); l=l.slice(k); } out.push(l); });
+  if(out.length>maxLines){ out=out.slice(0,maxLines); out[maxLines-1]=out[maxLines-1].replace(/.$/,'…'); }
+  return out;
+}
+function makeImage(r){
+  var S=1080, c=document.createElement('canvas'); c.width=S; c.height=S; var x=c.getContext('2d'); if(!x) return null;
+  var F=(getComputedStyle(document.body).fontFamily||'')+', "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  var g=x.createLinearGradient(0,0,S,S); g.addColorStop(0,'#FFF6F0'); g.addColorStop(1,'#FFFFFF'); x.fillStyle=g; x.fillRect(0,0,S,S);
+  x.fillStyle='#FF5A1F'; x.fillRect(0,0,S,14);
+  var M=90; x.textBaseline='alphabetic'; x.fillStyle='#C2410C'; x.font='800 44px '+F; x.fillText(toolName(),M,170);
+  var y=330;
+  if(r.cap){ x.fillStyle='#63656B'; x.font='700 42px '+F; wrapLines(x,r.cap,S-M*2,2).forEach(function(l){ x.fillText(l,M,y); y+=60; }); y+=30; }
+  x.fillStyle='#141518'; var fs=r.val.length>24?72:(r.val.length>14?92:118); x.font='850 '+fs+'px '+F;
+  wrapLines(x,r.val,S-M*2,4).forEach(function(l){ x.fillText(l,M,y+fs*.4); y+=fs*1.22; });
+  var d=new Date(), ds=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
+  x.fillStyle='#63656B'; x.font='600 36px '+F; x.fillText(ds+' 계산',M,S-190);
+  x.strokeStyle='#E7E8EB'; x.lineWidth=2; x.beginPath(); x.moveTo(M,S-140); x.lineTo(S-M,S-140); x.stroke();
+  x.fillStyle='#141518'; x.font='800 40px '+F; x.fillText('손안의도구',M,S-80);
+  x.fillStyle='#C2410C'; x.font='700 36px '+F; x.textAlign='right'; x.fillText('sonandogu.com',S-M,S-80);
+  return c;
+}
+function saveImage(b){
+  var r=resultText(); if(!r){ flash(b,'저장할 결과가 아직 없어요'); return; }
+  var c=makeImage(r); if(!c){ flash(b,'이미지를 만들지 못했어요'); return; }
+  var name='sonandogu-'+(location.pathname.replace(/^\/|\/$/g,'').replace(/\//g,'-')||'result')+'.png';
+  c.toBlob(async function(blob){
+    if(!blob){ flash(b,'이미지를 만들지 못했어요'); return; }
+    var touch=matchMedia('(pointer:coarse)').matches;
+    if(touch&&window.File&&navigator.canShare){ try{ var file=new File([blob],name,{type:'image/png'}); if(navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:toolName()}); return; } }catch(e){ if(e&&e.name==='AbortError') return; } }
+    var a=document.createElement('a'), u=URL.createObjectURL(blob); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(u);},4000);
+    flash(b,'이미지를 저장했어요');
+  },'image/png');
+}
 function init(){
   /* 공유 링크로 받은 입력칸 값 채우기 (저장값을 쓰지 않는 도구용) */
   if(pendingIds) IDS.forEach(function(id){ var el=document.getElementById(id), v=pendingIds[id];
@@ -137,7 +216,7 @@ function init(){
 
   var anchor=D.anchor?document.getElementById(D.anchor):null;
   if((KEYS.length||IDS.length)&&anchor) armLink(anchor);
-  var host=D.place?document.querySelector(D.place):(anchor&&anchor.closest('.acts2,.acts,.dfoot,.wacts'));
+  var host=D.place?document.querySelector(D.place):(anchor&&(anchor.closest('.acts2,.acts,.dfoot,.wacts')||anchor.parentNode));
   if(!host) return;
   var bar=document.createElement('div'); bar.className='tbar';
 
@@ -150,6 +229,10 @@ function init(){
     var r=btn('초기화','treset');
     r.addEventListener('click',function(){ RESET.forEach(lsDel); location.reload(); });
     bar.appendChild(r);
+  }
+  if(anchor){
+    var my=btn('MY에 저장','tmy'); my.addEventListener('click',function(){ saveToMy(my); }); bar.appendChild(my);
+    var im=btn('이미지로 저장','timg'); im.addEventListener('click',function(){ saveImage(im); }); bar.appendChild(im);
   }
   if(bar.children.length) host.parentNode.insertBefore(bar,host.nextSibling);
 }
@@ -175,5 +258,5 @@ function peek(){
 }
 function start(){ init(); peek(); }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
-window.SonShare={link:makeLink, handoff:function(path,key,fields,from){ return path+'#p='+b64e(JSON.stringify({k:key,m:fields,f:from})); }};
+window.SonShare={link:makeLink, result:resultText, saveToMy:function(){ var b=document.querySelector('.tbar .tmy'); if(b) saveToMy(b); }, handoff:function(path,key,fields,from){ return path+'#p='+b64e(JSON.stringify({k:key,m:fields,f:from})); }};
 })();

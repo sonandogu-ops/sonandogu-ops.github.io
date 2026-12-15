@@ -378,11 +378,11 @@ footer .fl a:hover{color:var(--ink)}
 .ye details.more2 .g2{margin-top:8px}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=35">
+<link rel="stylesheet" href="/assets/favorites.css?v=36">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<script src="/assets/toolbar.js?v=5" data-keys="sonandogu-yearend-v1" data-anchor="share"></script>
+<script src="/assets/toolbar.js?v=6" data-keys="sonandogu-yearend-v1" data-anchor="share"></script>
 </head>
 <body>
 <script>
@@ -406,7 +406,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <div class="qnet qtop" id="qnet" aria-live="polite">돌려받을 돈 <b>18,676원</b> (2026년 예상)</div>
       <div class="card">
         <h2><span class="n">1</span>급여와 가족<small>원천징수영수증 기준</small></h2>
-        <div class="box"><label for="amt">총급여 (1년 급여·상여 − 비과세)</label><div class="row"><input id="amt" inputmode="numeric" placeholder="40,000,000" autocomplete="off"><span class="unit">원</span></div></div>
+        <div class="box"><label for="amt">총급여 (1년 급여·상여 − 비과세)</label><div class="row"><input id="amt" inputmode="numeric" data-kor placeholder="40,000,000" autocomplete="off"><span class="unit">원</span></div></div>
         <div class="quick2" id="quick"></div>
         <p class="hint">연봉에서 식대 같은 비과세 수당을 뺀 금액이에요. 식대 월 20만 원이면 1년 240만 원을 빼세요.</p>
         <div class="sgrid srow">
@@ -423,11 +423,11 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <div class="card">
         <h2><span class="n">2</span>카드 사용액<small>1~12월 합계 (예상 포함)</small></h2>
         <div class="g2">
-          <div class="box"><label for="credit">신용카드</label><div class="row"><input id="credit" inputmode="numeric" placeholder="12,000,000" autocomplete="off"><span class="unit">원</span></div></div>
-          <div class="box"><label for="check">체크카드·현금영수증</label><div class="row"><input id="check" inputmode="numeric" placeholder="6,000,000" autocomplete="off"><span class="unit">원</span></div></div>
+          <div class="box"><label for="credit">신용카드</label><div class="row"><input id="credit" inputmode="numeric" data-kor placeholder="12,000,000" autocomplete="off"><span class="unit">원</span></div></div>
+          <div class="box"><label for="check">체크카드·현금영수증</label><div class="row"><input id="check" inputmode="numeric" data-kor placeholder="6,000,000" autocomplete="off"><span class="unit">원</span></div></div>
         </div>
         <div class="g2" style="margin-top:10px">
-          <div class="box"><label for="market">전통시장·대중교통</label><div class="row"><input id="market" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
+          <div class="box"><label for="market">전통시장·대중교통</label><div class="row"><input id="market" inputmode="numeric" data-kor placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
           <div></div>
         </div>
         <div class="qnet" id="cardq" aria-live="polite">총급여를 넣으면 카드 공제 문턱이 나와요</div>
@@ -435,21 +435,21 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <div class="card">
         <h2><span class="n">3</span>세금을 줄이는 지출<small>없으면 비워 두세요</small></h2>
         <div class="g2">
-          <div class="box"><label for="psav">연금저축 납입액</label><div class="row"><input id="psav" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
-          <div class="box"><label for="irp">IRP 납입액</label><div class="row"><input id="irp" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
+          <div class="box"><label for="psav">연금저축 납입액</label><div class="row"><input id="psav" inputmode="numeric" data-kor placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
+          <div class="box"><label for="irp">IRP 납입액</label><div class="row"><input id="irp" inputmode="numeric" data-kor placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
         </div>
         <div class="g2" style="margin-top:10px">
-          <div class="box"><label for="rent">월세 (1년 합계)</label><div class="row"><input id="rent" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
-          <div class="box"><label for="insur">보장성 보험료</label><div class="row"><input id="insur" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
+          <div class="box"><label for="rent">월세 (1년 합계)</label><div class="row"><input id="rent" inputmode="numeric" data-kor placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
+          <div class="box"><label for="insur">보장성 보험료</label><div class="row"><input id="insur" inputmode="numeric" data-kor placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
         </div>
         <p class="hint">월세 공제는 총급여 8,000만 원 이하 무주택 세대주가 받을 수 있어요.</p>
         <details class="more2" id="moreSp"><summary>의료비 · 교육비 · 기부금</summary>
           <div class="g2">
-            <div class="box"><label for="med">의료비 (가족 합계)</label><div class="row"><input id="med" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
-            <div class="box"><label for="edu">교육비 (공제 대상)</label><div class="row"><input id="edu" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
+            <div class="box"><label for="med">의료비 (가족 합계)</label><div class="row"><input id="med" inputmode="numeric" data-kor placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
+            <div class="box"><label for="edu">교육비 (공제 대상)</label><div class="row"><input id="edu" inputmode="numeric" data-kor placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
           </div>
           <div class="g2" style="margin-top:10px">
-            <div class="box"><label for="don">기부금</label><div class="row"><input id="don" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
+            <div class="box"><label for="don">기부금</label><div class="row"><input id="don" inputmode="numeric" data-kor placeholder="0" autocomplete="off"><span class="unit">원</span></div></div>
             <div></div>
           </div>
           <p class="hint">의료비는 총급여의 3%를 넘는 부분만 공제돼요. 교육비는 대학생 900만 원, 초·중·고 300만 원처럼 1명당 한도 안의 금액을 넣으세요.</p>
@@ -457,7 +457,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       </div>
       <div class="card">
         <h2><span class="n">4</span>이미 낸 소득세<small>모르면 비워 두세요</small></h2>
-        <div class="box"><label for="paid">1년 동안 낸 소득세 (지방세 빼고)</label><div class="row"><input id="paid" inputmode="numeric" placeholder="자동으로 어림해요" autocomplete="off"><span class="unit">원</span></div></div>
+        <div class="box"><label for="paid">1년 동안 낸 소득세 (지방세 빼고)</label><div class="row"><input id="paid" inputmode="numeric" data-kor placeholder="자동으로 어림해요" autocomplete="off"><span class="unit">원</span></div></div>
         <p class="hint" id="paidHint">비워 두면 간이세액표 100% 기준으로 1년치를 어림해요.</p>
       </div>
     </main>
@@ -726,7 +726,7 @@ ui(); run();
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=35"></script>
+<script src="/assets/favorites.js?v=36"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=4" defer></script>
 </body>

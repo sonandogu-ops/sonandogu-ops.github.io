@@ -333,11 +333,11 @@ footer .fl a:hover{color:var(--ink)}
 .ms li b{white-space:nowrap}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=35">
+<link rel="stylesheet" href="/assets/favorites.css?v=36">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<script src="/assets/toolbar.js?v=5" data-ids="bd rd" data-anchor="share"></script>
+<script src="/assets/toolbar.js?v=6" data-ids="bd rd" data-anchor="share"></script>
 </head>
 <body>
 <script>
@@ -378,6 +378,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
         <p class="fn" id="fn" hidden>초등 입학과 술·담배 구매는 연 나이를 쓰는 제도이고, 성년과 만 65세는 만 나이 기준이에요. 실제 신청은 해당 기관의 기준을 꼭 확인하세요.</p>
         <div class="endo" id="endo" data-p="wave"><img src="/assets/endo/wave.webp" width="64" height="64" alt="손안의도구 마스코트 엔도"><div class="say">생년월일만 고르면 바로 알려드려요!</div></div>
         <div class="acts2"><button id="share" disabled data-share="결과 공유">결과 복사</button><button class="sb" id="reset">다시 입력</button></div>
+        <div class="nextc" id="nextc" hidden><span>이어서 보기</span><a id="toMil" href="/military/">전역일 계산 →</a></div>
       </div>
     </aside>
   </div>
@@ -496,6 +497,11 @@ $('reset').onclick=()=>{ $('bd').value=''; $('rd').value=toStr(todayN()); calc()
 $('share').onclick=async()=>{ if(!shareText) return; try{ const r=await shareOut(shareText); if(r==='copied') say('복사했어요'); }catch(e){ say('공유하지 못했어요'); } };
 const toast=$('toast'); function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),1600);}
 calc();
+/* 이어서 보기: 전역일 계산기는 입대일 기준이라 생년월일은 넘기지 않고, 저장해 둔 입대일을 그대로 열어요 */
+(function(){
+  const box=document.getElementById('nextc'), sh=document.getElementById('share'); if(!box||!sh) return;
+  const sync=()=>{ box.hidden=sh.disabled; }; sync(); new MutationObserver(sync).observe(sh,{attributes:true,attributeFilter:['disabled']});
+})();
 </script>
 <section class="cmts" data-page="/age/" data-kind="tool"></section>
 </div>
@@ -513,7 +519,7 @@ calc();
 })();
 </script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=35"></script>
+<script src="/assets/favorites.js?v=36"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=4" defer></script>
 </body>
