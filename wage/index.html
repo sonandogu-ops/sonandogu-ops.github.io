@@ -249,11 +249,11 @@ footer .fl a:hover{color:var(--ink)}
 .wacts button:disabled{opacity:.4; cursor:default}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=35">
+<link rel="stylesheet" href="/assets/favorites.css?v=36">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<script src="/assets/toolbar.js?v=5" data-keys="sonandogu-wage-v1" data-anchor="wcopy" data-reset="sonandogu-wage-v1"></script>
+<script src="/assets/toolbar.js?v=6" data-keys="sonandogu-wage-v1" data-anchor="wcopy" data-reset="sonandogu-wage-v1"></script>
 </head>
 <body>
 <script>
@@ -306,6 +306,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
         <div class="lines" id="lines"></div>
         <div class="sub" id="note" style="margin-top:12px;font-size:12.5px"></div>
         <div class="wacts"><button id="wcopy" type="button" disabled>결과 복사</button></div>
+        <div class="nextc" id="nextc" hidden><span>이 시급으로 이어서</span><a id="toWt" href="/worktime/">근무시간 계산 →</a></div>
         <div class="src">2026년 11월 기준 · 근거: <a href="https://www.minimumwage.go.kr" target="_blank" rel="noopener">최저임금위원회</a> 최저임금 고시, 근로기준법(주휴일·가산수당) · <a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부</a></div>
         <div class="endo" id="endo" data-p="wave"><img src="/assets/endo/wave.webp" width="64" height="64" alt="손안의도구 마스코트 엔도"><div class="say">시급과 일하는 시간을 넣으면 주휴수당까지 계산해드려요!</div></div>
       </div>
@@ -420,6 +421,13 @@ function paint(){
   calc();
 }
 paint();
+/* 이어서 계산: 시급을 근무시간 계산기의 시급 칸으로 넘겨요 */
+(function(){
+  const box=document.getElementById('nextc'), sh=document.getElementById('wcopy'); if(!box||!sh) return;
+  const sync=()=>{ box.hidden=sh.disabled; }; sync(); new MutationObserver(sync).observe(sh,{attributes:true,attributeFilter:['disabled']});
+  document.getElementById('toWt').onclick=e=>{ if(!window.SonShare||!SonShare.handoff) return; const w=toInt(S.wage); if(!w) return; e.preventDefault();
+    location.href=SonShare.handoff('/worktime/','sonandogu-worktime-v1',{kw:w.toLocaleString('ko-KR')},'시급 계산기'); };
+})();
 </script>
 <button class="jumpres" id="jumpres" hidden aria-label="결과로 이동"><img src="/assets/endo/lookback.webp" width="30" height="30" alt=""><span id="jrText"></span><b>↓</b></button>
 <script>
@@ -434,7 +442,7 @@ paint();
 </script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=35"></script>
+<script src="/assets/favorites.js?v=36"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=4" defer></script>
 

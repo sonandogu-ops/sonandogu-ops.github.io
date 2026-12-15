@@ -393,11 +393,11 @@ footer .fl a:hover{color:var(--ink)}
 .fin .optrow small{display:block; font-size:12px; color:var(--muted); font-weight:500}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=35">
+<link rel="stylesheet" href="/assets/favorites.css?v=36">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<script src="/assets/toolbar.js?v=5" data-keys="sonandogu-ins-v1" data-anchor="share"></script>
+<script src="/assets/toolbar.js?v=6" data-keys="sonandogu-ins-v1" data-anchor="share"></script>
 </head>
 <body>
 <script>
@@ -425,9 +425,9 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
         <div class="seg2" id="year"><button data-y="2026">2026년</button><button data-y="2027">2027년</button></div>
         <p class="hint" id="yNote"></p>
         <div style="margin-top:12px"></div>
-        <div class="box"><label for="amt">세전 월급 (비과세 포함)</label><div class="row"><input id="amt" inputmode="numeric" placeholder="3,000,000" autocomplete="off"><span class="unit">원</span></div></div>
+        <div class="box"><label for="amt">세전 월급 (비과세 포함)</label><div class="row"><input id="amt" inputmode="numeric" data-kor placeholder="3,000,000" autocomplete="off"><span class="unit">원</span></div></div>
         <div class="quick" id="quick"></div>
-        <div style="margin-top:12px"><div class="box"><label for="nt">월 비과세 금액 (식대 등)</label><div class="row"><input id="nt" inputmode="numeric" placeholder="200,000" autocomplete="off"><span class="unit">원</span></div></div></div>
+        <div style="margin-top:12px"><div class="box"><label for="nt">월 비과세 금액 (식대 등)</label><div class="row"><input id="nt" inputmode="numeric" data-kor placeholder="200,000" autocomplete="off"><span class="unit">원</span></div></div></div>
         <p class="hint">식대 월 20만 원까지는 비과세라 보험료를 매기지 않아요. 모르면 20만 원으로 두세요.</p>
         <div class="optrow"><span>국민연금 적용 안 함<small>만 60세 이상처럼 연금을 내지 않을 때</small></span><button class="sw" id="nop" role="switch" aria-checked="false" aria-label="국민연금 적용 안 함"></button></div>
       </div>
@@ -588,7 +588,7 @@ ui(); run();
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=35"></script>
+<script src="/assets/favorites.js?v=36"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=4" defer></script>
 </body>

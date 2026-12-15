@@ -331,6 +331,13 @@ footer .fl a:hover{color:var(--ink)}
 .alllink{display:block; margin:18px 0 0; text-align:center; font-size:14.5px; font-weight:800; color:var(--ink); text-decoration:none; padding:13px; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
 .alllink:hover{border-color:var(--ink)}
 @media (max-width:639px){ .tabs2{margin-right:-20px; padding-right:20px} }
+/* 맨 위 '최근 쓴 도구' 칩 (다시 온 사람만) */
+.rtools{display:flex; align-items:center; gap:6px; margin:0 0 10px; overflow-x:auto; scrollbar-width:none; white-space:nowrap}
+.rtools::-webkit-scrollbar{display:none}
+.rtools[hidden]{display:none}
+.rtools span{flex:none; font-size:12px; font-weight:800; color:var(--muted-ink)}
+.rtools a{flex:none; font-size:12.5px; font-weight:750; color:var(--ink); text-decoration:none; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:4px 10px}
+.rtools a:hover{border-color:var(--ink)}
 /* 휴대폰 홈: 검색창은 가로 꽉 차게, 분류 칩은 오른쪽 끝에 '더 있어요' 그라데이션 */
 @media (max-width:639px){
   html body .top .in .hsrch{flex:1 0 100%; max-width:none; margin:7px 0 0}
@@ -352,7 +359,7 @@ footer .fl a:hover{color:var(--ink)}
 #game{--c1:#2CC5C5; --c2:#0E9494; --tint:#2CC5C51a} .quick a[data-c="game"] .qi{background:linear-gradient(145deg,#2CC5C5,#0E9494)}
 </style>
 <!-- tools:css:end -->
-<link rel="stylesheet" href="/assets/favorites.css?v=35">
+<link rel="stylesheet" href="/assets/favorites.css?v=36">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
@@ -361,6 +368,10 @@ footer .fl a:hover{color:var(--ink)}
 <header class="top"><div class="in"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF4A12"/></linearGradient><radialGradient id="lw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient><clipPath id="lc"><rect width="26" height="26" rx="8"/></clipPath></defs> <rect width="26" height="26" rx="8" fill="url(#lg)"/> <g clip-path="url(#lc)"> <circle cx="13.6" cy="9.4" r="6.4" fill="url(#lw)"/> <g stroke="#FFF1B8" stroke-width=".9" stroke-linecap="round" opacity=".9"><path d="M7.4 4.2l1 1.1M19.8 4.2l-1 1.1M5.6 9.6h1.5M20.1 9.6h1.5"/></g> <path transform="translate(13.6 9.3) scale(1.22) translate(-13.6 -9.3)" d="M13.6 4.6l1.45 3 3.3.45-2.4 2.3.6 3.25-2.95-1.6-2.95 1.6.6-3.25-2.4-2.3 3.3-.45z" fill="#FFE07A" stroke="#FFFFFF" stroke-width=".75" stroke-linejoin="round"/> <path d="M1.6 27C3.4 22.4 5.8 19.7 9.4 18.9l6.8-1.5c1.6-.35 3.1-1.4 4.3-2.8.9-1 2.5-.2 1.9 1.1-1.3 2.9-3.8 5.6-6.9 6.6l-4.4 1.2c-1.7.45-2.9 1.9-3.6 3.5z" fill="#FFFFFF"/> <path d="M10.6 20.6l5.2-1.1" stroke="#FFB48A" stroke-width=".7" stroke-linecap="round"/> </g></svg>손안의도구</a><label class="hsrch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="도구·글 검색" aria-label="도구 검색 (예: 할인, 정산, 사다리)" autocomplete="off"><kbd aria-hidden="true">/</kbd></label><nav style="display:flex;gap:18px"><a href="/blog/">블로그</a><a href="/"><span class="nw">전체 </span>도구</a><a href="/my/">MY</a></nav></div></header>
 <div class="container">
   <section class="hero">
+<!-- tools:recent:start -->
+<div class="rtools" id="rtools" hidden></div>
+<script>(function(){try{var N={"/wage/":"알바 급여","/salary/":"연봉 실수령액","/freelance-tax/":"3.3% 계산","/severance/":"퇴직금 계산기","/unemployment/":"실업급여 계산기","/insurance/":"4대보험 계산기","/leave/":"연차 계산기","/worktime/":"근무시간 계산기","/year-end-tax/":"연말정산 계산기","/vat/":"부가세 계산기","/loan/":"대출 이자 계산기","/savings/":"적금·예금 이자 계산기","/rent-convert/":"전월세 전환 계산기","/date/":"날짜·D-day","/calendar/":"일정 달력","/age/":"만 나이 계산기","/holiday/":"연휴 계산기","/military/":"전역일 계산기","/dutch/":"더치페이","/percent/":"퍼센트 계산기","/pyeong/":"평수","/bmi/":"BMI 계산기","/gpa/":"학점 계산기","/charcount/":"글자수 세기","/receipt/":"간이영수증 작성기","/party/team/":"팀 나누기","/party/roulette/":"룰렛","/party/ladder/":"사다리타기","/party/manito/":"마니또 뽑기","/party/lots/":"제비뽑기","/random/":"랜덤 숫자 뽑기","/traditional/yut/":"온라인 윷놀이"},r=JSON.parse(localStorage.getItem("sd_my_recent")||"null");if(r&&!Array.isArray(r))r=[r];if(!Array.isArray(r))return;var a=r.filter(function(x){return x&&N[x.path];}).slice(0,3);if(!a.length)return;var b=document.getElementById("rtools");b.appendChild(Object.assign(document.createElement("span"),{textContent:"최근 쓴 도구"}));a.forEach(function(x){var e=document.createElement("a");e.href=x.path;e.textContent=N[x.path];b.appendChild(e);});b.hidden=false;}catch(e){}})();</script>
+<!-- tools:recent:end -->
     <h1>필요할 때 꺼내 쓰는 무료 계산기·생활 도구</h1>
     <p><b class="slg">꺼내서 쓰고, 바로 닫으세요.</b> 계산기부터 생활 도구, 함께 즐기는 놀이까지. 가입 없이 필요한 순간 바로 꺼내 쓰세요.</p>
     <div class="finder">
@@ -448,7 +459,7 @@ footer .fl a:hover{color:var(--ink)}
   <a class="alllink" href="/tools/">모든 도구 한눈에 보기 →</a>
 <!-- tools:board:start -->
   <aside class="board" aria-label="공지와 인기">
-    <div class="bx" id="news"><div class="bh"><h2>공지</h2><span class="bs">새 도구 · 새 글 · 업데이트</span></div><ol><li><a href="/freelance-tax/"><b><i class="tg tgU">업데이트</i>3.3%·2.2% 계산기: 지급일을 고르면 2027년 1월 1일 지급분부터 2.2%로 계산해요</b><span>12월 15일</span></a></li><li><a href="/insurance/"><b><i class="tg tgU">업데이트</i>4대보험·연말정산 계산기: 첫 화면에서 바로 금액이 보이고, 급여 계산기끼리 숫자를 이어서 넘겨요</b><span>12월 12일</span></a></li><li><a href="/blog/"><b><i class="tg tgU">업데이트</i>블로그 글: 글마다 그 글의 계산기를 위·중간·아래에서 바로 열 수 있어요</b><span>12월 12일</span></a></li></ol></div>
+    <div class="bx" id="news"><div class="bh"><h2>공지</h2><span class="bs">새 도구 · 새 글 · 업데이트</span></div><ol><li><a href="/my/"><b><i class="tg tgU">업데이트</i>MY: 계산 결과를 MY에 저장하고 이미지로 받을 수 있어요. 최근 쓴 도구와 일정 캘린더 추가도 생겼어요</b><span>12월 15일</span></a></li><li><a href="/freelance-tax/"><b><i class="tg tgU">업데이트</i>3.3%·2.2% 계산기: 지급일을 고르면 2027년 1월 1일 지급분부터 2.2%로 계산해요</b><span>12월 15일</span></a></li><li><a href="/insurance/"><b><i class="tg tgU">업데이트</i>4대보험·연말정산 계산기: 첫 화면에서 바로 금액이 보이고, 급여 계산기끼리 숫자를 이어서 넘겨요</b><span>12월 12일</span></a></li></ol></div>
     <div class="bx" id="popT"><div class="bh"><h2>인기 도구</h2><span class="bs">즐겨찾기 많은 순</span><a class="bm" href="/tools/">모든 도구</a></div><ol><li><a href="/party/team/" data-k="f_party_team_"><b>팀 나누기</b><span>모임·뽑기</span></a></li><li><a href="/wage/" data-k="f_wage_"><b>알바 급여 계산기</b><span>급여·근로</span></a></li><li><a href="/freelance-tax/" data-k="f_freelance-tax_"><b>3.3%·2.2% 계산기</b><span>급여·근로</span></a></li><li><a href="/dutch/" data-k="f_dutch_"><b>더치페이 계산기</b><span>생활 계산</span></a></li><li><a href="/party/manito/" data-k="f_party_manito_"><b>마니또 뽑기</b><span>모임·뽑기</span></a></li></ol></div>
     <div class="bx" id="popP"><div class="bh"><h2>인기 글</h2><span class="bs">좋아요 많은 순</span><a class="bm" href="/blog/">블로그 글 전체 보기</a></div><ol><li><a href="/blog/resume-char-count/" data-k="l_blog_resume-char-count_"><b>자소서 줄바꿈과 글자수, 입력창에서만 넘친 이유</b><span>생활 도구</span></a></li><li><a href="/blog/team-name-ideas/" data-k="l_blog_team-name-ideas_"><b>조 이름 추천: 조별과제 팀 이름, 공식 5가지로 바로 정하기</b><span>모임 놀이</span></a></li><li><a href="/blog/minimum-wage-table/" data-k="l_blog_minimum-wage-table_"><b>최저임금 하루치와 한 달치, 환산표로 한 번에 보기</b><span>생활 계산</span></a></li><li><a href="/blog/discharge-date/" data-k="l_blog_discharge-date_"><b>전역일은 왜 입대일 하루 전일까</b><span>생활 계산</span></a></li><li><a href="/blog/changes-2027/" data-k="l_blog_changes-2027_"><b>2027년 달라지는 것, 월급과 달력부터 바뀌어요</b><span>생활 계산</span></a></li></ol></div>
   </aside>
@@ -516,7 +527,7 @@ footer .fl a:hover{color:var(--ink)}
 </div>
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=35"></script>
+<script src="/assets/favorites.js?v=36"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script>
 (function(){

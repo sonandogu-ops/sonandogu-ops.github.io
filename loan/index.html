@@ -373,11 +373,11 @@ footer .fl a:hover{color:var(--ink)}
 .fin .sch th:first-child,.fin .sch td:first-child{text-align:left}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=35">
+<link rel="stylesheet" href="/assets/favorites.css?v=36">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<script src="/assets/toolbar.js?v=5" data-keys="sonandogu-loan-v1" data-anchor="share"></script>
+<script src="/assets/toolbar.js?v=6" data-keys="sonandogu-loan-v1" data-anchor="share"></script>
 </head>
 <body>
 <script>
@@ -400,7 +400,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
     <main>
       <div class="card">
         <h2><span class="n">1</span>대출 조건</h2>
-        <div class="box"><label for="amt">대출금</label><div class="row"><input id="amt" inputmode="numeric" placeholder="100,000,000" autocomplete="off"><span class="unit">원</span></div></div>
+        <div class="box"><label for="amt">대출금</label><div class="row"><input id="amt" inputmode="numeric" data-kor placeholder="100,000,000" autocomplete="off"><span class="unit">원</span></div></div>
         <div class="quick2" id="qa"></div>
         <div class="g2" style="margin-top:10px">
           <div class="box"><label for="rate">연 이자율</label><div class="row"><input id="rate" inputmode="decimal" placeholder="4.5" autocomplete="off"><span class="unit">%</span></div></div>
@@ -433,6 +433,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
         <ul class="ms" id="ms" hidden></ul><div class="cmp" id="cmp" hidden></div>
         <div class="endo" id="endo" data-p="abacus"><img src="/assets/endo/abacus.webp" width="64" height="64" alt="손안의도구 마스코트 엔도"><div class="say">대출금과 이자율, 기간만 넣어 주세요!</div></div>
         <div class="acts2"><button id="share" data-share="결과 공유" disabled>결과 복사</button><button class="sb" id="reset">초기화</button></div>
+        <div class="nextc" id="nextc" hidden><span>이 금액으로 이어서</span><a id="toSv" href="/savings/">같은 돈을 적금으로 →</a></div>
       </div>
     </aside>
   </div>
@@ -572,13 +573,21 @@ $('reset').onclick=()=>{ S=Object.assign({},DEF); try{localStorage.removeItem(KE
 $('share').onclick=async()=>{ if(!last) return; const r=last; const txt=`[대출 이자] ${fmt(r.P)}원 · 연 ${r.rate}% · ${r.n/12}년 · ${HOW[r.how]}\n${S.how==='bullet'?'매달 이자':'매달 갚을 돈'} ${fmt(r.firstPay)}원 · 총 이자 ${fmt(r.totI)}원\n\n손안의도구 대출 이자 계산기\nhttps://sonandogu.com/loan/`; try{ const x=await shareOut(txt); if(x==='copied') say('복사했어요'); }catch(e){ say('공유하지 못했어요'); } };
 window.__loan={loanCalc};
 ui(); run();
+/* 이어서 계산: 매달 갚을 돈을 같은 기간 적금에 넣으면 얼마가 모이는지 적금 계산기로 넘겨요 */
+(function(){
+  const box=document.getElementById('nextc'), sh=document.getElementById('share'); if(!box||!sh) return;
+  const sync=()=>{ box.hidden=sh.disabled; }; sync(); new MutationObserver(sync).observe(sh,{attributes:true,attributeFilter:['disabled']});
+  $('toSv').onclick=e=>{ if(!last||!window.SonShare||!SonShare.handoff) return; e.preventDefault();
+    const m=Math.round(last.firstPay), n=Math.min(120,last.n);
+    location.href=SonShare.handoff('/savings/','sonandogu-savings-v1',{kind:'saving',amt:m.toLocaleString('ko-KR'),months:String(n)},'대출 이자 계산기'); };
+})();
 </script>
 <section class="cmts" data-page="/loan/" data-kind="tool"></section>
 </div>
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=35"></script>
+<script src="/assets/favorites.js?v=36"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=4" defer></script>
 </body>

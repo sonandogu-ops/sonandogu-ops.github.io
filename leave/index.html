@@ -357,11 +357,11 @@ footer .fl a:hover{color:var(--ink)}
 @media (prefers-color-scheme:dark){.hl{background:rgba(255,90,31,.16); color:#FF8A3D}}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=35">
+<link rel="stylesheet" href="/assets/favorites.css?v=36">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<script src="/assets/toolbar.js?v=5" data-keys="sonandogu-leave-v1" data-anchor="share"></script>
+<script src="/assets/toolbar.js?v=6" data-keys="sonandogu-leave-v1" data-anchor="share"></script>
 </head>
 <body>
 <script>
@@ -399,7 +399,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
         <div class="srow" id="wdRow" hidden><span class="lb">일주일에 일하는 날</span><div class="seg2" id="wd"><button data-v="5" aria-pressed="true">5일</button><button data-v="4" aria-pressed="false">4일</button><button data-v="3" aria-pressed="false">3일</button><button data-v="2" aria-pressed="false">2일</button></div></div>
         <div class="box srow"><label for="used">이번 연차 기간에 사용한 연차</label><div class="row"><input id="used" inputmode="decimal" placeholder="0" autocomplete="off"><span class="unit">일</span></div></div>
         <div class="srow"><span class="lb">통상임금 (선택 · 미사용 수당 계산용)</span><div class="seg2" id="pm"><button data-m="month" aria-pressed="true">월급</button><button data-m="hour" aria-pressed="false">시급</button></div></div>
-        <div class="box" style="margin-top:10px"><label for="pay" id="payLb">월 통상임금 (기본급 + 고정수당)</label><div class="row"><input id="pay" inputmode="numeric" placeholder="3,000,000" autocomplete="off"><span class="unit">원</span></div></div>
+        <div class="box" style="margin-top:10px"><label for="pay" id="payLb">월 통상임금 (기본급 + 고정수당)</label><div class="row"><input id="pay" inputmode="numeric" data-kor placeholder="3,000,000" autocomplete="off"><span class="unit">원</span></div></div>
         <div class="quick2" id="payq"></div>
       </div>
     </main>
@@ -576,7 +576,7 @@ ui(); run();
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=35"></script>
+<script src="/assets/favorites.js?v=36"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=4" defer></script>
 </body>

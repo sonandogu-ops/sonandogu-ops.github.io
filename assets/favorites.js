@@ -27,14 +27,20 @@ var isHome=cards.length>0;
 var valid={}; TOOLS.forEach(function(h){valid[h]=1;}); cards.forEach(function(c){valid[c.getAttribute('href')]=1;});
 var byHref={}; cards.forEach(function(c){byHref[c.getAttribute('href')]=c;});
 var here=(function(){var p=location.pathname.replace(/index\.html$/,''); return /\/$/.test(p)?p:p+'/';})();
-/* MY 대시보드(/my/)의 '최근 사용' 칸 — 도구를 열면 마지막으로 연 도구를 이 기기에 남긴다 */
+/* 최근 쓴 도구 — 도구를 열면 최근 6개를 이 기기에 남긴다 (MY '최근 사용', 홈 맨 위 칩)
+ * 형식: [{path:'/salary/', at:시각}, ...] 최근 것이 앞. 예전 한 개짜리 {path,at} 값은 배열로 옮긴다 */
+var RK='sd_my_recent', RMAX=6;
+function loadRecent(){
+  var r=null; try{ r=JSON.parse(ls(RK)||'null'); }catch(e0){}
+  if(r&&!Array.isArray(r)&&typeof r==='object') r=[r];
+  var seen={}, out=[];
+  (Array.isArray(r)?r:[]).forEach(function(x){ if(x&&typeof x.path==='string'&&TOOLS.indexOf(x.path)>=0&&!seen[x.path]){ seen[x.path]=1; out.push({path:x.path,at:(+x.at>0?+x.at:Date.now())}); } });
+  return out.slice(0,RMAX);
+}
 try{
-  if(TOOLS.indexOf(here)>=0){
-    var RK='sd_my_recent', prevRecent=null;
-    try{ prevRecent=JSON.parse(ls(RK)||'null'); }catch(e0){}
-    if(!prevRecent||prevRecent.path!==here||!(Math.abs(Date.now()-(+prevRecent.at||0))<6e4))
-      ls(RK,JSON.stringify({path:here,at:Date.now()}));
-  }
+  var rl=loadRecent();
+  if(TOOLS.indexOf(here)>=0) rl=[{path:here,at:Date.now()}].concat(rl.filter(function(x){ return x.path!==here; })).slice(0,RMAX);
+  var rs=JSON.stringify(rl); if(rl.length&&ls(RK)!==rs) ls(RK,rs);
 }catch(e9){}
 
 function clean(a){var seen={},o=[]; (a||[]).forEach(function(h){ if(typeof h==='string'&&valid[h]&&!seen[h]){seen[h]=1; o.push(h);} }); return o.slice(0,MAX);}
@@ -170,6 +176,30 @@ function setFavs(next){favs=clean(next); persistLocal(); emit();}
 function labelOf(h){var s=byHref[h]&&byHref[h].querySelector('strong'); return s?s.textContent:(h===here&&document.querySelector('h1')?document.querySelector('h1').firstChild.textContent.trim():h);}
 function datesChanged(){try{window.dispatchEvent(new CustomEvent('sonandogu-dates-updated'));}catch(e){}}
 
+/* ---------- MY 값(계산 결과·메모·생년월일)도 계정에 ----------
+ * sd_my_results·sd_my_memos는 id로 합치고, 생년월일은 한 칸이에요. 합치는 규칙은 즐겨찾기와 같아요:
+ * 로그인 직후·이 기기에서 바꾼 뒤·계정에 처음 저장할 때는 합치고, 그 밖에는 계정 값을 따라가요.
+ * 예전 계정 문서에 이 칸이 아직 없으면 이 기기 값을 지우지 않고 합쳐요. */
+var MYR='sd_my_results', MYM='sd_my_memos', MYB='sonandogu-birth', myOK=true;
+function jsonArr(v){ try{ var a=JSON.parse(v||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function byIdUnion(a,b,max){ var seen={}, out=[]; (a||[]).concat(b||[]).forEach(function(x){ if(x&&typeof x==='object'&&typeof x.id==='string'&&!seen[x.id]){ seen[x.id]=1; out.push(x); } }); return out.slice(0,max); }
+function cleanRes(a){ return byIdUnion(a,[],30).filter(function(x){ return typeof x.label==='string'&&typeof x.val==='string'; })
+  .map(function(x){ var o={id:x.id,label:x.label.slice(0,24),val:x.val.slice(0,60)}; if(+x.at>0) o.at=+x.at; if(typeof x.link==='string'&&x.link.charAt(0)==='/'&&x.link.length<=3000) o.link=x.link; return o; }); }
+function cleanMyMemos(a){ return byIdUnion(a,[],30).filter(function(x){ return typeof x.text==='string'; })
+  .map(function(x){ return {id:x.id,text:x.text.slice(0,80),pinned:!!x.pinned,isTodo:!!x.isTodo,done:!!(x.isTodo&&x.done)}; }); }
+function okBirth(v){ return typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:''; }
+function myLocal(){ return {r:cleanRes(jsonArr(ls(MYR))), m:cleanMyMemos(jsonArr(ls(MYM))), b:okBirth(ls(MYB))}; }
+function mySet(v){
+  var cr=JSON.stringify(v.r), cm=JSON.stringify(v.m), changed=false;
+  if((ls(MYR)||'[]')!==cr){ if(v.r.length) ls(MYR,cr); else ls(MYR,null); changed=true; }
+  if((ls(MYM)||'[]')!==cm){ if(v.m.length) ls(MYM,cm); else ls(MYM,null); changed=true; }
+  if((ls(MYB)||'')!==v.b){ ls(MYB,v.b||null); try{ window.dispatchEvent(new CustomEvent('sonandogu-birth-updated',{detail:{from:'cloud'}})); }catch(e){} changed=true; }
+  if(changed){ try{ window.dispatchEvent(new CustomEvent('sonandogu-my-synced')); }catch(e){} }
+}
+function myDirty(){ if(!pulled) touched=true; if(user) pushCloud(); }
+window.addEventListener('sonandogu-my-changed',myDirty);
+window.addEventListener('sonandogu-birth-updated',function(e){ if(e.detail&&e.detail.from==='cloud') return; myDirty(); });
+
 /* ---------- 클라우드 ---------- */
 function pushCloud(){
   clearTimeout(wt);
@@ -179,15 +209,22 @@ function pushCloud(){
     var data={favs:favs.slice(),dates:JSON.stringify(loadDates()),updated:fb.fs.serverTimestamp()};
     if(likesOK) data.likes=JSON.stringify(likes);
     if(memosOK) data.memos=JSON.stringify(memos);
+    if(myOK){ var my=myLocal(); data.myResults=JSON.stringify(my.r); data.myMemos=JSON.stringify(my.m); data.birth=my.b; }
     fb.fs.setDoc(ref,data,{merge:true}).catch(function(e){
-      /* 보안 규칙이 likes 필드를 아직 모르면 즐겨찾기만이라도 저장한다 */
-      if((likesOK||memosOK)&&e&&e.code==='permission-denied'){ var had=('memos' in data)?'달력 메모':'좋아요'; likesOK=false; memosOK=false; delete data.likes; delete data.memos; fb.fs.setDoc(ref,data,{merge:true}).catch(function(){}); note(had+'를 계정에 저장하지 못했어요. 즐겨찾기는 저장됐어요.'); return; }
-      note('클라우드 저장이 늦어지고 있어요. 이 기기에는 저장됐어요.');
+      /* 보안 규칙이 새 칸(MY 값)을 아직 모르면 그 칸만 빼고 다시 저장한다 */
+      if(myOK&&e&&e.code==='permission-denied'){ myOK=false; delete data.myResults; delete data.myMemos; delete data.birth;
+        fb.fs.setDoc(ref,data,{merge:true}).then(function(){ note('MY 계산 결과·메모는 아직 이 기기에만 저장돼요.'); }).catch(function(e2){ failSave(e2,data,ref); }); return; }
+      failSave(e,data,ref);
     });
   },500);
 }
+function failSave(e,data,ref){
+      /* 보안 규칙이 likes 필드를 아직 모르면 즐겨찾기만이라도 저장한다 */
+      if((likesOK||memosOK)&&e&&e.code==='permission-denied'){ var had=('memos' in data)?'달력 메모':'좋아요'; likesOK=false; memosOK=false; delete data.likes; delete data.memos; fb.fs.setDoc(ref,data,{merge:true}).catch(function(){}); note(had+'를 계정에 저장하지 못했어요. 즐겨찾기는 저장됐어요.'); return; }
+      note('클라우드 저장이 늦어지고 있어요. 이 기기에는 저장됐어요.');
+}
 async function pull(u){
-  var ref=fb.fs.doc(fb.db,'users',u.uid), cloud=[], cloudD=[], cloudL=[], cloudM=cleanMemos({}), exists=false;
+  var ref=fb.fs.doc(fb.db,'users',u.uid), cloud=[], cloudD=[], cloudL=[], cloudM=cleanMemos({}), exists=false, cMy={r:null,m:null,b:null};
   try{
     var snap=await fb.fs.getDoc(ref); exists=snap.exists();
     if(exists){
@@ -195,6 +232,9 @@ async function pull(u){
       try{cloudD=cleanDates(JSON.parse(d.dates||'[]'));}catch(e){}
       try{cloudL=cleanLikes(JSON.parse(d.likes||'[]'));}catch(e){}
       try{cloudM=cleanMemos(JSON.parse(d.memos||'{}'));}catch(e){}
+      if(typeof d.myResults==='string') cMy.r=cleanRes(jsonArr(d.myResults));
+      if(typeof d.myMemos==='string') cMy.m=cleanMyMemos(jsonArr(d.myMemos));
+      if(typeof d.birth==='string') cMy.b=okBirth(d.birth);
     }
   }catch(e){ note('즐겨찾기를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.'); return; }
   if(user!==u) return;
@@ -206,7 +246,14 @@ async function pull(u){
   var nm=merge?mergeMemos(cloudM,memos):cloudM; memos=cleanMemos(nm); ls(MKEY,JSON.stringify(memos)); calSubs.forEach(function(f){ try{f();}catch(e){} });
   setFavs(next);
   if(!sameDates(nextD,localD)){ ls(DKEY,JSON.stringify(nextD)); datesChanged(); }
-  if(merge&&(!same(next,cloud)||!sameDates(nextD,cloudD))) pushCloud();
+  /* MY 값: 계산 결과는 최근 저장 순으로 30개까지 */
+  var lm=myLocal(), nmy={
+    r:(merge||cMy.r===null)?byIdUnion(cMy.r||[],lm.r,60).sort(function(a,b){ return (b.at||0)-(a.at||0); }).slice(0,30):cMy.r,
+    m:(merge||cMy.m===null)?byIdUnion(cMy.m||[],lm.m,30):cMy.m,
+    b:(merge||cMy.b===null)?(lm.b||cMy.b||''):cMy.b };
+  mySet(nmy);
+  var myDiff=JSON.stringify(nmy.r)!==JSON.stringify(cMy.r)||JSON.stringify(nmy.m)!==JSON.stringify(cMy.m)||nmy.b!==cMy.b;
+  if((merge&&(!same(next,cloud)||!sameDates(nextD,cloudD)))||(myOK&&myDiff)) pushCloud();
 }
 function boot(){
   if(bootP) return bootP;
@@ -226,7 +273,7 @@ function onAuth(u){
   if(user){ wasUser=true; ls(HINT,'1'); drawAcct(); closeModal(); pull(user); }
   else{
     ls(HINT,null); drawAcct(); closePanel();
-    if(wasUser){ wasUser=false; touched=false; favs=[]; persistLocal(); ls(DKEY,null); setLikes([]); memos=cleanMemos({}); ls(MKEY,null); calSubs.forEach(function(f){ try{f();}catch(e){} }); emit(); datesChanged(); }
+    if(wasUser){ wasUser=false; touched=false; favs=[]; persistLocal(); ls(DKEY,null); setLikes([]); memos=cleanMemos({}); ls(MKEY,null); mySet({r:[],m:[],b:''}); calSubs.forEach(function(f){ try{f();}catch(e){} }); emit(); datesChanged(); }
   }
 }
 
@@ -741,7 +788,70 @@ function drawCal(){
   if(location.pathname!=='/calendar/'){ var big=el('a','calopen'); big.href='/calendar/'+(calSel?'?d='+calSel:''); big.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>일정 달력 크게 보기</span><i aria-hidden="true">›</i>'; wrap.appendChild(big); }
   return wrap;
 }
-window.SonCal={shift:shiftOf,setShifts:setShifts,shiftTypes:function(){ return memos.sh.t.map(function(x){ return Object.assign({},x); }); },setShiftTypes:setShiftTypes,shiftDefault:function(){ return SH_DEF.map(function(x){ return Object.assign({},x); }); },events:function(){ return memos.ev.slice(); },reload:function(){ memos=loadMemos(); if(user&&pulled) pushCloud(); },on:eventsOn,save:saveEvent,remove:removeEvent,toggle:toggleTodo,lunar:lunar,lunKey:lunKey,holi:function(){ return HOLI; },colors:EVC,rep:REPN,sub:function(f){ calSubs.push(f); },dates:function(){ return loadDates(); }};
+/* ---------- 캘린더에 추가: 구글 캘린더 링크 · .ics 파일 ----------
+ * ev: {t 제목, s 시작, e 끝, tm·te 시간, r 반복 ''|W|M|Y|L, l 음력 MM-DD, m 메모}
+ * 반복은 RRULE(매주·매달·매년)로 넣어요. 음력 반복은 표준 달력이 몰라서, .ics에는 앞으로 10년 날짜를 하나씩 넣고
+ * 구글 캘린더 링크는 다가오는 날짜 하나만 넣어요. 시간은 한국 시간(UTC+9)으로 계산해요. */
+function c8(k){ return k.replace(/-/g,''); }
+function cAdd(k,n){ return evIso(evDay(k)+n); }
+function cUtc(k,tm){ var a=k.split('-').map(Number), h=tm.split(':').map(Number), d=new Date(Date.UTC(a[0],a[1]-1,a[2],h[0]-9,h[1])); return d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'; }
+function cPlus1h(tm){ var h=+tm.slice(0,2)+1; return h>23?null:String(h).padStart(2,'0')+tm.slice(2); }
+function cSpan(x,k){ /* k: 이 날짜로 시작 (음력 반복용) */
+  var s=k||x.s, e=k?k:(x.e||x.s);
+  if(x.tm){ var te=x.te||cPlus1h(x.tm)||'23:59'; return {timed:true,a:cUtc(s,x.tm),b:cUtc(e,te)}; }
+  return {timed:false,a:c8(s),b:c8(cAdd(e,1))};
+}
+function cRule(r){ return r==='W'?'FREQ=WEEKLY':r==='M'?'FREQ=MONTHLY':r==='Y'?'FREQ=YEARLY':''; }
+function lunarDates(l,from,n){ /* 음력 MM-DD가 되는 양력 날짜를 from부터 n개 */
+  var out=[], d=evDay(from), end=d+366*(n+1);
+  for(;d<end&&out.length<n;d++){ var k=evIso(d); if(lunKey(k)===l){ out.push(k); d+=300; } }
+  return out;
+}
+function cNote(x){ var t=x.m||''; if(x.r==='L') t=(t?t+'\n':'')+'매년 음력 '+(+x.l.slice(0,2))+'월 '+(+x.l.slice(3))+'일'; return (t?t+'\n\n':'')+'손안의도구 달력에서 보냄 · https://sonandogu.com/calendar/'; }
+function googleCalUrl(x){
+  var k=null; if(x.r==='L'){ k=lunarDates(x.l,todayIso(),1)[0]; if(!k) return null; }
+  var sp=cSpan(x,k), q=['action=TEMPLATE','text='+encodeURIComponent(x.t),'dates='+sp.a+'/'+sp.b,'details='+encodeURIComponent(cNote(x))];
+  if(sp.timed) q.push('ctz=Asia%2FSeoul');
+  var rr=cRule(x.r); if(rr) q.push('recur='+encodeURIComponent('RRULE:'+rr));
+  return 'https://calendar.google.com/calendar/render?'+q.join('&');
+}
+function icsEsc(t){ return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n'); }
+function icsFold(line){ var out=[], b=''; for(var i=0;i<line.length;i++){ var ch=line[i]; if(unescape(encodeURIComponent(b+ch)).length>73){ out.push(b); b=' '+ch; } else b+=ch; } out.push(b); return out.join('\r\n'); }
+function icsText(x){
+  var now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z', uid=(x.id||evId())+'@sonandogu.com', L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sonandogu.com//calendar//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  var starts=x.r==='L'?lunarDates(x.l,todayIso(),10):[null];
+  starts.forEach(function(k,i){
+    var sp=cSpan(x,k); L.push('BEGIN:VEVENT','UID:'+(i?i+'-':'')+uid,'DTSTAMP:'+now);
+    if(sp.timed){ L.push('DTSTART:'+sp.a,'DTEND:'+sp.b); } else { L.push('DTSTART;VALUE=DATE:'+sp.a,'DTEND;VALUE=DATE:'+sp.b); }
+    var rr=cRule(x.r); if(rr) L.push('RRULE:'+rr);
+    L.push('SUMMARY:'+icsEsc(x.t),'DESCRIPTION:'+icsEsc(cNote(x)),'END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.map(icsFold).join('\r\n')+'\r\n';
+}
+function downloadIcs(x){
+  var blob=new Blob([icsText(x)],{type:'text/calendar;charset=utf-8'}), u=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=u; a.download=(String(x.t).replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,30)||'일정')+'.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000);
+}
+var calMenu=null;
+function closeCalMenu(){ if(calMenu){ calMenu.remove(); calMenu=null; document.removeEventListener('click',calOutside,true); } }
+function calOutside(e){ if(calMenu&&!calMenu.contains(e.target)) closeCalMenu(); }
+function calAdd(x,anchor){
+  if(!x||!x.t||!ISO_RE.test(x.s)) return;
+  if(calMenu&&calMenu._for===anchor){ closeCalMenu(); return; } closeCalMenu();
+  var m=el('div','calmenu'); m.setAttribute('role','menu'); m._for=anchor;
+  var g=googleCalUrl(x);
+  if(g){ var a=el('a',null,'구글 캘린더에 추가'); a.href=g; a.target='_blank'; a.rel='noopener'; a.setAttribute('role','menuitem'); a.onclick=function(){ setTimeout(closeCalMenu,50); }; m.appendChild(a); }
+  var b=el('button',null,'.ics 파일 받기 (아이폰·아웃룩)'); b.type='button'; b.setAttribute('role','menuitem'); b.onclick=function(){ downloadIcs(x); closeCalMenu(); note('.ics 파일을 받았어요. 열면 캘린더에 들어가요.'); }; m.appendChild(b);
+  if(x.r) m.appendChild(el('small',null,x.r==='L'?'음력 반복은 .ics에 앞으로 10년 날짜를 넣어요':'반복('+REPN[x.r]+')도 같이 들어가요'));
+  document.body.appendChild(m); calMenu=m;
+  var r=anchor.getBoundingClientRect(), w=Math.min(260,innerWidth-16), left=Math.max(8,Math.min(r.right-w,innerWidth-w-8));
+  m.style.width=w+'px'; m.style.left=(left+scrollX)+'px'; m.style.top=(r.bottom+scrollY+6)+'px';
+  setTimeout(function(){ document.addEventListener('click',calOutside,true); },0);
+  var f=m.querySelector('a,button'); if(f) f.focus();
+}
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeCalMenu(); });
+window.SonCal={calAdd:calAdd,googleUrl:googleCalUrl,ics:icsText,shift:shiftOf,setShifts:setShifts,shiftTypes:function(){ return memos.sh.t.map(function(x){ return Object.assign({},x); }); },setShiftTypes:setShiftTypes,shiftDefault:function(){ return SH_DEF.map(function(x){ return Object.assign({},x); }); },events:function(){ return memos.ev.slice(); },reload:function(){ memos=loadMemos(); if(user&&pulled) pushCloud(); },on:eventsOn,save:saveEvent,remove:removeEvent,toggle:toggleTodo,lunar:lunar,lunKey:lunKey,holi:function(){ return HOLI; },colors:EVC,rep:REPN,sub:function(f){ calSubs.push(f); },dates:function(){ return loadDates(); }};
 window.addEventListener('sonandogu-dates-updated',function(){ if(sb.isConnected) drawSidebar(); });
 /* 다른 탭에서 바꾼 내용을 이 탭에도 바로 반영 (같은 기기, 같은 브라우저) */
 window.addEventListener('storage',function(e){
@@ -860,6 +970,21 @@ drawAcct(); render(); paintInstall();
 [].slice.call(document.querySelectorAll('.top nav a')).forEach(function(a){
   var h=a.getAttribute('href'); if((h==='/blog/'&&/^\/blog\//.test(here))||(h==='/'&&here==='/')||(h==='/my/'&&here==='/my/')) a.setAttribute('aria-current','page');
 });
+/* 한글 금액: data-kor가 붙은 금액 칸 아래에 "1억 2,500만 원"처럼 읽기 쉬운 금액을 보여줘요 */
+(function(){
+  var ins=[].slice.call(document.querySelectorAll('input[data-kor]')); if(!ins.length) return;
+  var c3=function(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','); };
+  function kor(v){ var n=parseInt(String(v).replace(/\D/g,''),10); if(!isFinite(n)||n<10000) return '';
+    var jo=Math.floor(n/1e12), eok=Math.floor(n%1e12/1e8), man=Math.floor(n%1e8/1e4), won=n%1e4, out=[];
+    if(jo) out.push(c3(jo)+'조'); if(eok) out.push(c3(eok)+'억'); if(man) out.push(c3(man)+'만');
+    return out.join(' ')+(won?' '+c3(won)+'원':' 원'); }
+  var outs=ins.map(function(el){ var o=document.createElement('div'); o.className='koramt'; o.setAttribute('aria-hidden','true');
+    var row=el.parentNode&&el.parentNode.classList&&el.parentNode.classList.contains('row')?el.parentNode:el; row.parentNode.insertBefore(o,row.nextSibling); return o; });
+  function upd(){ ins.forEach(function(el,i){ var t=el.isConnected?kor(el.value):''; if(outs[i].textContent!==t) outs[i].textContent=t; }); }
+  var q=0; function soon(){ if(q) return; q=1; setTimeout(function(){ q=0; upd(); },0); }
+  ['input','change','click','keyup'].forEach(function(t){ document.addEventListener(t,soon,true); });
+  addEventListener('pageshow',soon); upd(); setTimeout(upd,300);
+})();
 if(ls(RKEY)==='1'){ ls(RKEY,null); loginFlag=true;
   boot().then(function(){ return fb.authM.getRedirectResult(fb.auth); }).catch(function(e){ loginFlag=false; var t=errMsg(e); if(t) note(t); });
 }else if(ls(HINT)==='1'){ setTimeout(function(){boot().catch(function(){});},700); }

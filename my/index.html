@@ -328,6 +328,13 @@ body[data-myf="day"] .bento:not([data-blk="age"]):not([data-blk="cal"]){display:
 /* 계산 결과 · 메모 줄 */
 .rmain{flex:1; min-width:0; display:flex; align-items:baseline; background:none; border:0; font:inherit;
   color:inherit; text-align:left; cursor:pointer; padding:0; overflow:hidden; -webkit-tap-highlight-color:transparent}
+.rtl{margin:2px 0 8px}
+.rtl>b{display:block; font-size:11.5px; font-weight:800; color:var(--muted); margin-bottom:6px}
+.rtchips{display:flex; flex-wrap:wrap; gap:6px}
+.rtchips a{font-size:12px; font-weight:750; color:var(--ink); text-decoration:none; background:var(--field); border:1px solid var(--line); border-radius:999px; padding:5px 10px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.rtchips a:hover{border-color:var(--ink)}
+.rmain .rwhen{flex:none; margin-left:6px; font-size:10.5px; font-weight:700; color:var(--muted)}
+a.rmain{color:inherit; text-decoration:none}
 .rmain b{min-width:0; font-size:12px; font-weight:800; letter-spacing:-.025em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .mcopy{flex:1; min-width:0; display:flex; align-items:center; gap:7px; background:none; border:0;
   font:inherit; color:inherit; text-align:left; cursor:pointer; padding:6px 0; -webkit-tap-highlight-color:transparent}
@@ -459,7 +466,7 @@ body[data-myf="day"] .bento:not([data-blk="age"]):not([data-blk="cal"]){display:
   *,*::before,*::after{animation:none!important; transition:none!important; scroll-behavior:auto!important}
 }
 </style>
-<link rel="stylesheet" href="/assets/favorites.css?v=35">
+<link rel="stylesheet" href="/assets/favorites.css?v=36">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 </head>
 <body data-myf="all">
@@ -526,6 +533,7 @@ body[data-myf="day"] .bento:not([data-blk="age"]):not([data-blk="cal"]){display:
         <div class="mini-b"><b id="mFav">0</b><span>담아둔 도구</span></div>
         <div class="mini-b"><b id="mRecent">—</b><span>최근 사용</span></div>
       </div>
+      <div class="rtl" id="recentWrap" hidden><b>최근 쓴 도구</b><div class="rtchips" id="recentList"></div></div>
       <ul class="blist" id="favList"></ul>
       <button type="button" class="lmore" id="favMore" hidden></button>
       <div class="ctas">
@@ -539,7 +547,7 @@ body[data-myf="day"] .bento:not([data-blk="age"]):not([data-blk="cal"]){display:
         <div class="bt"><b>내 계산 결과</b><span id="resSub">도구로 계산한 값을 모아둬요</span></div>
         <span class="bpill gold" id="resBadge" hidden>0개</span>
       </div>
-      <p class="bdesc">도구로 계산한 값을 여기 모아둬요. 눌러서 고치거나 지울 수 있어요.</p>
+      <p class="bdesc">도구 결과 아래 'MY에 저장'을 누르면 여기 모여요. 누르면 그때 넣은 값으로 다시 열려요.</p>
       <div class="minis">
         <div class="mini-b"><b id="mResCnt">0</b><span>저장한 결과</span></div>
         <div class="mini-b"><b id="mResLast">—</b><span>최근 값</span></div>
@@ -723,7 +731,7 @@ body[data-myf="day"] .bento:not([data-blk="age"]):not([data-blk="cal"]){display:
 <div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="toastBtn" type="button" hidden></button></div>
 
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=35"></script>
+<script src="/assets/favorites.js?v=36"></script>
 <!-- my:data:start -->
 <script>var DATA={"cats":[{"id":"work","name":"급여·근로","c1":"#FF8A3D","c2":"#FF4A12"},{"id":"tax","name":"세금·금융","c1":"#F7B32B","c2":"#E08600"},{"id":"date","name":"날짜·시간","c1":"#5E9BFF","c2":"#2F66F0"},{"id":"life","name":"생활 계산","c1":"#FF7A8A","c2":"#E5485E"},{"id":"doc","name":"글·문서","c1":"#9B8AFB","c2":"#6A4FE8"},{"id":"party","name":"모임·뽑기","c1":"#3DCB8C","c2":"#12985B"},{"id":"game","name":"게임·놀이","c1":"#2CC5C5","c2":"#0E9494"}],"tools":[{"path":"/wage/","name":"알바 급여 계산기","desc":"주휴수당 포함 주급·월급","cat":"work","icon":"₩"},{"path":"/salary/","name":"연봉 실수령액 계산기","desc":"4대보험·소득세 빼고 월 실수령액","cat":"work","icon":"연"},{"path":"/freelance-tax/","name":"3.3%·2.2% 계산기","desc":"프리랜서 세금 떼고 실수령액","cat":"work","icon":"3.3","iconStyle":"font-size:13px;letter-spacing:-.04em"},{"path":"/severance/","name":"퇴직금 계산기","desc":"평균임금·퇴직소득세까지 한 번에","cat":"work","icon":"퇴"},{"path":"/unemployment/","name":"실업급여 계산기","desc":"하루 금액·받는 기간·총액","cat":"work","icon":"실"},{"path":"/insurance/","name":"4대보험 계산기","desc":"국민연금·건강·고용보험 내 몫과 회사 몫","cat":"work","icon":"보"},{"path":"/leave/","name":"연차 계산기","desc":"입사일로 연차 일수·미사용 수당","cat":"work","icon":"휴"},{"path":"/worktime/","name":"근무시간 계산기","desc":"출퇴근 시각으로 근로시간·월 환산","cat":"work","icon":"시"},{"path":"/year-end-tax/","name":"연말정산 계산기","desc":"환급액·추가 납부액 미리 계산","cat":"tax","icon":"정"},{"path":"/vat/","name":"부가세 계산기","desc":"공급가액·부가세 10%·합계 한 번에","cat":"tax","icon":"부"},{"path":"/loan/","name":"대출 이자 계산기","desc":"월 상환액·총 이자, 상환 방식 비교","cat":"tax","icon":"대"},{"path":"/savings/","name":"적금·예금 이자 계산기","desc":"세후 이자와 만기 수령액","cat":"tax","icon":"적"},{"path":"/rent-convert/","name":"전월세 전환 계산기","desc":"전세↔월세 전환, 법정 상한 확인","cat":"tax","icon":"전"},{"path":"/date/","name":"날짜 계산기","desc":"D-day, 100일 기념일, 며칠 뒤 요일","cat":"date","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"5.5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M4 10.5h18M9 3.5v4M17 3.5v4\"/><path d=\"M9.5 15.5l2.2 2.2 4.3-4.4\"/></svg>"},{"path":"/calendar/","name":"일정 달력","desc":"색·시간·기간 일정, 음력 반복까지","cat":"date","icon":"달"},{"path":"/age/","name":"만 나이 계산기","desc":"생년월일로 만·연·세는 나이","cat":"date","icon":"만"},{"path":"/holiday/","name":"연휴 계산기","desc":"연차 붙여 쓰기·공휴일 달력","cat":"date","icon":"공"},{"path":"/military/","name":"전역일 계산기","desc":"전역 D-day·복무율·진급일","cat":"date","icon":"군"},{"path":"/dutch/","name":"더치페이 계산기","desc":"N빵 정산, 송금 메시지까지","cat":"life","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"><circle cx=\"8\" cy=\"8\" r=\"3.2\"/><circle cx=\"18\" cy=\"8\" r=\"3.2\"/><path d=\"M3 21c0-3 2.2-5 5-5s5 2 5 5M13 21c0-3 2.2-5 5-5s5 2 5 5\"/></svg>"},{"path":"/percent/","name":"퍼센트 계산기","desc":"할인가, 증감률, 비율, 원래 가격","cat":"life","icon":"%"},{"path":"/pyeong/","name":"평수 계산기","desc":"㎡ ↔ 평, 아파트 평형까지","cat":"life","icon":"평"},{"path":"/bmi/","name":"BMI 계산기","desc":"비만도·적정 체중·표준 체중","cat":"life","icon":"체"},{"path":"/gpa/","name":"학점 계산기","desc":"평점·누적 학점·4.3/4.5 환산","cat":"life","icon":"학"},{"path":"/charcount/","name":"글자수 세기","desc":"공백 포함·제외, 바이트, 남은 글자","cat":"doc","icon":"가"},{"path":"/receipt/","name":"간이영수증 작성기","desc":"한글 금액 자동, 이미지·PDF 저장","cat":"doc","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h14v20l-3.5-2-3.5 2-3.5-2L6 23z\"/><path d=\"M10 9h6M10 13h6\"/></svg>"},{"path":"/party/team/","name":"팀 나누기","desc":"이름만 적으면 공평하게 랜덤","cat":"party","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"><circle cx=\"7\" cy=\"8\" r=\"2.6\"/><circle cx=\"19\" cy=\"8\" r=\"2.6\"/><path d=\"M2.5 19c0-2.6 2-4.4 4.5-4.4s4.5 1.8 4.5 4.4M14.5 19c0-2.6 2-4.4 4.5-4.4s4.5 1.8 4.5 4.4\"/><path d=\"M13 4v18\" stroke-dasharray=\"2 3\"/></svg>"},{"path":"/party/roulette/","name":"룰렛 돌리기","desc":"점심 메뉴부터 커피 내기까지","cat":"party","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\"><circle cx=\"13\" cy=\"14\" r=\"9\"/><path d=\"M13 5v18M4 14h18M6.6 7.6l12.8 12.8M19.4 7.6L6.6 20.4\" stroke-width=\"1.4\"/><path d=\"M10.5 1.8h5L13 5z\" fill=\"#fff\" stroke=\"none\"/></svg>"},{"path":"/party/ladder/","name":"사다리타기","desc":"이름을 누르면 길이 그려져요","cat":"party","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 3v20M13 3v20M20 3v20M6 8h7M13 13h7M6 18h7\"/></svg>"},{"path":"/party/manito/","name":"마니또 뽑기","desc":"자기 이름 안 걸리게 몰래 확인","cat":"party","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"10\" width=\"19\" height=\"5\" rx=\"1.5\"/><path d=\"M5 15v7.5h16V15M13 10v12.5M13 10c-1.6-4.4-6.6-4.2-6.6-1.6 0 1.8 3 1.7 6.6 1.6zM13 10c1.6-4.4 6.6-4.2 6.6-1.6 0 1.8-3 1.7-6.6 1.6z\"/></svg>"},{"path":"/party/lots/","name":"제비뽑기","desc":"한 장씩 뒤집는 두근두근 추첨","cat":"party","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"6\" width=\"10\" height=\"14\" rx=\"2\" transform=\"rotate(-10 8 13)\"/><rect x=\"12\" y=\"5\" width=\"10\" height=\"14\" rx=\"2\" transform=\"rotate(8 17 12)\"/></svg>"},{"path":"/random/","name":"랜덤 숫자 뽑기","desc":"번호 뽑기와 당첨자 추첨","cat":"party","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"18\" height=\"18\" rx=\"4\"/><circle cx=\"9.5\" cy=\"9.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"13\" cy=\"13\" r=\"1.4\" fill=\"#fff\" stroke=\"none\"/></svg>"},{"path":"/traditional/yut/","name":"온라인 윷놀이","desc":"윷판, 십이지 말, 2~4팀 대결","cat":"game","icon":"<svg width=\"26\" height=\"26\" viewBox=\"0 0 28 28\" fill=\"#fff\"><rect x=\"3\" y=\"4\" width=\"4\" height=\"20\" rx=\"2\"/><rect x=\"9.3\" y=\"4\" width=\"4\" height=\"20\" rx=\"2\" opacity=\".75\"/><rect x=\"15.6\" y=\"4\" width=\"4\" height=\"20\" rx=\"2\"/><rect x=\"21.9\" y=\"4\" width=\"4\" height=\"20\" rx=\"2\" opacity=\".75\"/></svg>"}],"quickOrder":["/party/team/","/wage/","/dutch/","/salary/","/freelance-tax/","/date/","/party/roulette/","/pyeong/"]};</script>
 <!-- my:data:end -->
@@ -792,7 +800,7 @@ function pillStyle(h){ return isDark()?('background:'+alpha(h,.22)+';color:'+lif
 function chipStyle(h){ return isDark()?('background:'+alpha(h,.22)+';color:'+liftHex(h,.5)):('background:'+mixHex(h,.28)+';color:#fff'); }
 
 /* ---------- 저장된 값 읽기 ---------- */
-var favs=[], birth='', ddays=[], recent=null, results=[], memos=[];
+var favs=[], birth='', ddays=[], recent=null, recentList=[], results=[], memos=[];
 function cleanFavs(a){
   var seen={},out=[];
   (Array.isArray(a)?a:[]).forEach(function(p){ if(typeof p==='string'&&byPath[p]&&!seen[p]){ seen[p]=1; out.push(p); } });
@@ -819,11 +827,15 @@ function cleanResults(a){
   (Array.isArray(a)?a:[]).forEach(function(x){
     if(!x||typeof x!=='object') return;
     var label=String(x.label==null?'':x.label).replace(/\s+/g,' ').trim().slice(0,24);
-    var val=String(x.val==null?'':x.val).replace(/\s+/g,' ').trim().slice(0,32);
+    var val=String(x.val==null?'':x.val).replace(/\s+/g,' ').trim().slice(0,60);
     if(!label||!val) return;
     var id=typeof x.id==='string'&&x.id?x.id:('r'+Math.random().toString(36).slice(2,8));
     if(seen[id]) return; seen[id]=1;
-    out.push({id:id,label:label,val:val});
+    var o={id:id,label:label,val:val};
+    var at=Number(x.at); if(isFinite(at)&&at>0) o.at=at;
+    /* 도구의 'MY에 저장'이 넣은 다시 열기 링크: 이 사이트 안의 경로만 받아요 */
+    if(typeof x.link==='string'&&/^\/[A-Za-z0-9\-\/]*\/(#[A-Za-z0-9_=\-]*)?$/.test(x.link)&&x.link.length<=3000) o.link=x.link;
+    out.push(o);
   });
   return out.slice(0,MAXR);
 }
@@ -840,11 +852,15 @@ function cleanMemos(a){
   });
   return out.slice(0,MAXM);
 }
-function cleanRecent(x){
-  if(!x||typeof x!=='object') return null;
-  if(typeof x.path!=='string'||!byPath[x.path]) return null;
-  var at=Number(x.at); if(!isFinite(at)||at<=0) at=Date.now();
-  return {path:x.path,at:at};
+function cleanRecent(a){ /* 최근 쓴 도구 6개: [{path,at}] (예전 한 개짜리 값도 받아요) */
+  if(a&&!Array.isArray(a)&&typeof a==='object') a=[a];
+  var seen={}, out=[];
+  (Array.isArray(a)?a:[]).forEach(function(x){
+    if(!x||typeof x!=='object'||typeof x.path!=='string'||!byPath[x.path]||seen[x.path]) return; seen[x.path]=1;
+    var at=Number(x.at); if(!isFinite(at)||at<=0) at=Date.now();
+    out.push({path:x.path,at:at});
+  });
+  return out.slice(0,6);
 }
 function loadState(){
   favs=cleanFavs(parseJSON(lsGet(K.fav)));
@@ -852,7 +868,7 @@ function loadState(){
   var ob=lsGet('sd_my_birth'); if(ob!==null){ if(!isISO(lsGet(K.birth)||'')&&isISO(ob)){ lsSet(K.birth,ob); try{ window.dispatchEvent(new CustomEvent('sonandogu-birth-updated',{detail:{from:'my'}})); }catch(e){} } try{ localStorage.removeItem('sd_my_birth'); }catch(e){} }
   var b=lsGet(K.birth); birth=(typeof b==='string'&&isISO(b))?b:'';
   ddays=loadDdays();
-  recent=cleanRecent(parseJSON(lsGet(K.recent)));
+  recentList=cleanRecent(parseJSON(lsGet(K.recent))); recent=recentList[0]||null;
   results=cleanResults(parseJSON(lsGet(K.results)));
   memos=cleanMemos(parseJSON(lsGet(K.memos)));
 }
@@ -900,8 +916,9 @@ function saveDdays(){
 }
 function addDaysISO(ds,n){ var p=parseDay(ds), d=new Date(p.y,p.m-1,p.d+n); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
 function saveBirth(){ if(birth) lsSet(K.birth,birth); else{ try{ localStorage.removeItem(K.birth); }catch(e){} } try{ window.dispatchEvent(new CustomEvent('sonandogu-birth-updated',{detail:{from:'my'}})); }catch(e){} }
-function saveResults(){ lsSet(K.results,JSON.stringify(results)); }
-function saveMemos(){ lsSet(K.memos,JSON.stringify(memos)); }
+function myChanged(k){ try{ window.dispatchEvent(new CustomEvent('sonandogu-my-changed',{detail:{k:k}})); }catch(e){} }
+function saveResults(){ lsSet(K.results,JSON.stringify(results)); myChanged(K.results); }
+function saveMemos(){ lsSet(K.memos,JSON.stringify(memos)); myChanged(K.memos); }
 loadState();
 
 /* ---------- 작은 도우미 ---------- */
@@ -1019,6 +1036,8 @@ function renderFav(){
   $('mAll').textContent=TOOLS.length;
   $('mFav').textContent=favs.length;
   $('mRecent').textContent=(recent&&byPath[recent.path])?ago(recent.at):'—';
+  $('recentWrap').hidden=!recentList.length;
+  $('recentList').innerHTML=recentList.map(function(x){ var t=byPath[x.path]; return '<a href="'+esc(x.path)+'" title="'+esc(ago(x.at))+' 사용">'+esc(shortName(t))+'</a>'; }).join('');
 
   if(!favs.length){
     $('favList').innerHTML='<li class="bli empty">아직 담아둔 도구가 없어요. 홈에서 별을 눌러보세요.</li>';
@@ -1205,17 +1224,27 @@ function renderDayBox(){
       return '<li class="bli"><i class="bdot" style="background:'+dotCol(BIRTH_COL)+'"></i>'
         +'<div class="dwrap"><div class="dtop"><b class="dname">🎂 내 생일</b>'
         +'<span class="db" style="'+chipStyle(BIRTH_COL)+'">'+dLabel(diffDays(t,sel))+'</span></div>'
-        +'<p class="dmemo">생일은 위 ‘내 나이 · 생일’ 카드에서 바꿀 수 있어요.</p></div></li>';
+        +'<p class="dmemo">생일은 위 ‘내 나이 · 생일’ 카드에서 바꿀 수 있어요.</p>'
+        +'<div class="dacts"><button type="button" class="dtxt" data-calbirth="1">캘린더에 추가</button></div></div></li>';
     }
     return '<li class="bli"><i class="bdot" style="background:'+dotCol(PAL[x.c]||PAL[0])+'"></i>'
       +'<div class="dwrap"><div class="dtop"><b class="dname">'+esc(x.name)+'</b>'
       +'<span class="db" style="'+chipStyle(PAL[x.c]||PAL[0])+'">'+dLabel(diffDays(t,sel))+'</span></div>'
       +(x.memo?'<p class="dmemo">'+esc(x.memo)+'</p>':'')
       +'<div class="dacts"><button type="button" class="dtxt" data-edit="'+x.id+'">고치기</button>'
+      +'<button type="button" class="dtxt" data-caladd="'+x.id+'">캘린더에 추가</button>'
       +'<button type="button" class="dtxt del" data-del="'+x.id+'">지우기</button></div></div></li>';
   }).join('');
 }
 
+/* 캘린더에 추가: 구글 캘린더 링크 · .ics 파일 (반복 일정은 반복까지) */
+$('dayBoxList').addEventListener('click',function(e){
+  var C=CAL(); if(!C||!C.calAdd) return;
+  var b=e.target.closest('[data-caladd]');
+  if(b){ var d=ddayById(b.getAttribute('data-caladd')); if(d) C.calAdd(d._x||{t:d.name,s:d.date,m:d.memo||''},b); return; }
+  var bb=e.target.closest('[data-calbirth]');
+  if(bb&&birth) C.calAdd({id:'birth',t:'내 생일',s:birth,r:'Y'},bb);
+});
 $('calPrev').addEventListener('click',function(){ calM--; if(calM<0){calM=11;calY--;} sel=null; renderCal(); });
 $('calNext').addEventListener('click',function(){ calM++; if(calM>11){calM=0;calY++;} sel=null; renderCal(); });
 $('calToday').addEventListener('click',function(){
@@ -1366,9 +1395,13 @@ function renderResults(){
   }
   var show=resOpen?results:results.slice(0,3);
   $('resList').innerHTML=show.map(function(x){
+    var when=x.at?(function(d){ return (d.getMonth()+1)+'/'+d.getDate()+' '+pad2(d.getHours())+':'+pad2(d.getMinutes()); })(new Date(x.at)):'';
+    var main=x.link
+      ?'<a class="rmain" href="'+esc(x.link)+'" aria-label="'+esc(x.label+' '+x.val)+' 결과 다시 열기"><b>'+esc(x.label)+'</b>'+(when?'<small class="rwhen">'+when+'</small>':'')+'</a>'
+      :'<button type="button" class="rmain" data-redit="'+x.id+'" aria-label="'+esc(x.label)+' 고치기"><b>'+esc(x.label)+'</b></button>';
     return '<li class="bli"><i class="bdot" style="background:'+dotCol('#F5A100')+'"></i>'
-      +'<button type="button" class="rmain" data-redit="'+x.id+'" aria-label="'+esc(x.label)+' 고치기"><b>'+esc(x.label)+'</b></button>'
-      +'<span class="bval"><b>'+esc(x.val)+'</b></span>'
+      +main
+      +'<span class="bval" title="'+esc(x.val)+'"><b>'+esc(x.val)+'</b></span>'
       +'<button type="button" class="ddel" data-rdel="'+x.id+'" aria-label="'+esc(x.label)+' 삭제">×</button></li>';
   }).join('');
   $('resMore').hidden=results.length<=3;
@@ -1403,7 +1436,7 @@ $('resForm').addEventListener('submit',function(e){
     saveResults(); renderResults();
     toast('결과를 고쳤어요');
   }else{
-    results.unshift({id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,4),label:label,val:val});
+    results.unshift({id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,4),label:label,val:val,at:Date.now()});
     results=results.slice(0,MAXR);
     saveResults(); renderResults();
     toast('‘'+label+'’ 결과를 저장했어요');
@@ -1436,7 +1469,7 @@ function addResult(label,val){
   });
   if(same) return false;
   if(sameLabel) sameLabel.val=val;
-  else results.unshift({id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,4),label:label,val:val});
+  else results.unshift({id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,4),label:label,val:val,at:Date.now()});
   results=results.slice(0,MAXR);
   saveResults(); renderResults();
   return true;
@@ -1748,6 +1781,8 @@ if(CAL()&&CAL().sub) CAL().sub(function(){ var keepSel=sel; ddays=loadDdays(); r
 /* 서랍 '내 나이'에서 생년월일을 바꾸면 MY도 따라 바뀌어요 */
 addEventListener('sonandogu-birth-updated',function(e){ if(e.detail&&e.detail.from==='my') return; var b=lsGet(K.birth); birth=(typeof b==='string'&&isISO(b))?b:''; renderAge(); renderStats(); renderCal(); });
 if(window.SonFav&&SonFav.onChange) SonFav.onChange(function(){ loadState(); renderFav(); renderStats(); syncStars(); });
+/* 로그인해서 계정의 결과·메모·생년월일이 들어오면 다시 그려요 */
+addEventListener('sonandogu-my-synced',function(){ var keepSel=sel; loadState(); renderAll(); sel=keepSel; renderCal(); });
 /* 다른 탭에서 별·메모를 바꾸면 여기도 따라 바뀌어요 */
 addEventListener('storage',function(e){
   if(!e.key) return;

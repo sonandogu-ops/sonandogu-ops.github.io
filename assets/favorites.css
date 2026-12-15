@@ -211,8 +211,8 @@ html{scroll-behavior:smooth}
 .nextc a:focus-visible{outline:2px solid var(--orange,#FF5A1F); outline-offset:2px}
 
 /* 도구 공통 버튼 줄: 결과 복사 · 링크 복사 · 초기화 */
-.tbar{display:flex; gap:8px; margin-top:10px}
-.tbar .tb{flex:1 1 0; min-width:0; font:inherit; font-size:14px; font-weight:700; color:inherit; background:transparent; border:1px solid rgba(127,127,127,.38); border-radius:12px; padding:10px 8px; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tbar{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.tbar .tb{flex:1 1 112px; min-width:0; font:inherit; font-size:14px; font-weight:700; color:inherit; background:transparent; border:1px solid rgba(127,127,127,.38); border-radius:12px; padding:10px 8px; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .tbar .tb:hover:not(:disabled){border-color:currentColor}
 .tbar .tb:disabled{opacity:.4; cursor:default}
 .tbar .tb:focus-visible{outline:2px solid var(--orange,#FF5A1F); outline-offset:2px}
@@ -636,3 +636,13 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 .top .in>.brand{flex:1 1 0; min-width:0; overflow:hidden; white-space:nowrap}
 .hero h1 .mb{display:none}
 @media (max-width:639px){ .hero h1 .mb{display:inline} }
+
+/* 캘린더에 추가: 구글 캘린더 · .ics 고르는 작은 창 */
+.calmenu{position:absolute; z-index:80; display:flex; flex-direction:column; gap:2px; padding:6px; background:var(--surface,#fff); color:var(--ink,#141518); border:1px solid var(--line,#E7E8EB); border-radius:14px; box-shadow:0 16px 36px -14px rgba(0,0,0,.35)}
+.calmenu a,.calmenu button{display:block; width:100%; text-align:left; font:inherit; font-size:14px; font-weight:750; color:inherit; background:none; border:0; border-radius:10px; padding:10px 12px; text-decoration:none; cursor:pointer}
+.calmenu a:hover,.calmenu button:hover,.calmenu a:focus-visible,.calmenu button:focus-visible{background:var(--field,#F1F2F4); outline:none}
+.calmenu small{display:block; padding:4px 12px 6px; font-size:11.5px; color:var(--muted-ink,#63656B); line-height:1.5}
+.caladd{flex:none; align-self:flex-start; font:inherit; font-size:11.5px; font-weight:800; color:var(--muted-ink,#63656B); background:var(--field,#F1F2F4); border:1px solid var(--line,#E7E8EB); border-radius:999px; padding:3px 9px; cursor:pointer; white-space:nowrap}
+.caladd:hover{color:var(--ink,#141518); border-color:currentColor}
+.koramt{margin-top:2px; font-size:12.5px; font-weight:700; line-height:1.5; color:var(--muted-ink,#63656B); font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+.koramt:empty{display:none}

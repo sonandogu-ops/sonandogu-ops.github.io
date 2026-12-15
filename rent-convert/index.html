@@ -375,11 +375,11 @@ footer .fl a:hover{color:var(--ink)}
 .fin #mode{flex-wrap:nowrap}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=35">
+<link rel="stylesheet" href="/assets/favorites.css?v=36">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<script src="/assets/toolbar.js?v=5" data-keys="sonandogu-rent-v1" data-anchor="share"></script>
+<script src="/assets/toolbar.js?v=6" data-keys="sonandogu-rent-v1" data-anchor="share"></script>
 </head>
 <body>
 <script>
@@ -403,11 +403,11 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <div class="card">
         <h2><span class="n">1</span>무엇을 계산할까요</h2>
         <div class="seg2" id="mode"><button data-m="j2m" aria-pressed="true">전세 → 월세</button><button data-m="m2j" aria-pressed="false">월세 → 전세</button><button data-m="chk" aria-pressed="false">전환율 확인</button></div>
-        <div style="margin-top:12px" id="boxJ"><div class="box"><label for="J" id="lJ">지금 전세 보증금</label><div class="row"><input id="J" inputmode="numeric" placeholder="300,000,000" autocomplete="off"><span class="unit">원</span></div></div></div>
+        <div style="margin-top:12px" id="boxJ"><div class="box"><label for="J" id="lJ">지금 전세 보증금</label><div class="row"><input id="J" inputmode="numeric" data-kor placeholder="300,000,000" autocomplete="off"><span class="unit">원</span></div></div></div>
         <div class="quick2" id="qJ"></div>
-        <div style="margin-top:10px"><div class="box"><label for="D" id="lD">바꾼 뒤 보증금</label><div class="row"><input id="D" inputmode="numeric" placeholder="100,000,000" autocomplete="off"><span class="unit">원</span></div></div></div>
+        <div style="margin-top:10px"><div class="box"><label for="D" id="lD">바꾼 뒤 보증금</label><div class="row"><input id="D" inputmode="numeric" data-kor placeholder="100,000,000" autocomplete="off"><span class="unit">원</span></div></div></div>
         <div class="quick2" id="qD"></div>
-        <div style="margin-top:10px" id="boxM"><div class="box"><label for="M" id="lM">월세</label><div class="row"><input id="M" inputmode="numeric" placeholder="1,000,000" autocomplete="off"><span class="unit">원</span></div></div></div>
+        <div style="margin-top:10px" id="boxM"><div class="box"><label for="M" id="lM">월세</label><div class="row"><input id="M" inputmode="numeric" data-kor placeholder="1,000,000" autocomplete="off"><span class="unit">원</span></div></div></div>
         <div class="quick2" id="qM"></div>
       </div>
       <div class="card">
@@ -583,7 +583,7 @@ ui(); run();
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=35"></script>
+<script src="/assets/favorites.js?v=36"></script>
 <script type="module" src="/assets/comments.js?v=5"></script>
 <script src="/assets/analytics.js?v=4" defer></script>
 </body>
