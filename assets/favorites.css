@@ -1,6 +1,6 @@
 /* 밝은 배경 위 작은 글자용 색 (명도 대비 4.5:1 이상). 주황 버튼·강조는 --orange 그대로 */
-:root{--orange-ink:#C2410C; --muted-ink:#63656B; --hol-ink:#CC3248}
-@media (prefers-color-scheme:dark){ :root{--orange-ink:#FF5A1F; --muted-ink:#8E9097; --hol-ink:#E5485E} }
+:root{--orange-ink:#C2410C; --muted-ink:#63656B; --hol-ink:#CC3248; --sat-ink:#2F66F0}
+@media (prefers-color-scheme:dark){ :root{--orange-ink:#FF5A1F; --muted-ink:#8E9097; --hol-ink:#E5485E; --sat-ink:#6E9BFF} }
 /* 손안의도구 즐겨찾기(마이 툴박스) · 로그인 UI */
 
 /* 도구 카드의 별 */
@@ -403,10 +403,10 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 .calnav:hover{background:var(--field); color:var(--ink)}
 .calg{display:grid; grid-template-columns:repeat(7,1fr); gap:1px; text-align:center}
 .calg span{font-size:10.5px; font-weight:800; color:var(--faint); padding:2px 0 3px}
-.calg .sun{color:#E5485E} .calg .sat{color:#2F66F0}
+.calg .sun{color:#E5485E} .calg .sat{color:var(--sat-ink)}
 .cald{position:relative; height:28px; font:inherit; font-size:12px; font-weight:650; color:var(--ink); background:none; border:0; border-radius:8px; cursor:pointer; font-variant-numeric:tabular-nums}
 .cald:hover{background:var(--field)}
-.cald.hol{color:var(--hol-ink)} .cald.sat{color:#2F66F0}
+.cald.hol{color:var(--hol-ink)} .cald.sat{color:var(--sat-ink)}
 .cald.today{box-shadow:0 0 0 1.5px var(--orange) inset; font-weight:850}
 .cald.sel{background:var(--ink); color:var(--bg)!important}
 .cald.hasd::after,.cald.hasm::before{content:""; position:absolute; bottom:3px; width:4px; height:4px; border-radius:50%}
@@ -445,7 +445,7 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 .calpickg button.on{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .cald{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; padding:0}
 .cald i{font-style:normal; line-height:1.1}
-.cald small{font-size:8.5px; font-weight:650; line-height:1; color:var(--faint); margin-top:1px; letter-spacing:-.02em}
+.cald small{font-size:8.5px; font-weight:650; line-height:1; color:var(--muted-ink); margin-top:1px; letter-spacing:-.02em}
 .calg.lun .cald{height:36px}
 .cald.sel small{color:var(--bg); opacity:.75}
 .calg.lun .cald.hasd::after,.calg.lun .cald.hasm::before{bottom:2px}
