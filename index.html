@@ -331,6 +331,14 @@ footer .fl a:hover{color:var(--ink)}
 .alllink{display:block; margin:18px 0 0; text-align:center; font-size:14.5px; font-weight:800; color:var(--ink); text-decoration:none; padding:13px; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
 .alllink:hover{border-color:var(--ink)}
 @media (max-width:639px){ .tabs2{margin-right:-20px; padding-right:20px} }
+/* 휴대폰 홈: 검색창은 가로 꽉 차게, 분류 칩은 오른쪽 끝에 '더 있어요' 그라데이션 */
+@media (max-width:639px){
+  html body .top .in .hsrch{flex:1 0 100%; max-width:none; margin:7px 0 0}
+  .finder{position:relative}
+  .finder::after{content:""; position:absolute; top:0; right:-20px; bottom:2px; width:44px; pointer-events:none; background:linear-gradient(90deg, rgba(246,247,249,0), var(--bg) 85%); transition:opacity .2s}
+  .finder.at-end::after{opacity:0}
+}
+@media (max-width:639px) and (prefers-color-scheme:dark){ .finder::after{background:linear-gradient(90deg, rgba(14,15,17,0), var(--bg) 85%)} }
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <!-- tools:css:start -->
@@ -344,7 +352,7 @@ footer .fl a:hover{color:var(--ink)}
 #game{--c1:#2CC5C5; --c2:#0E9494; --tint:#2CC5C51a} .quick a[data-c="game"] .qi{background:linear-gradient(145deg,#2CC5C5,#0E9494)}
 </style>
 <!-- tools:css:end -->
-<link rel="stylesheet" href="/assets/favorites.css?v=34">
+<link rel="stylesheet" href="/assets/favorites.css?v=35">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
@@ -374,7 +382,7 @@ footer .fl a:hover{color:var(--ink)}
     <div class="grid">
       <a class="t" href="/wage/" data-kw="알바 급여 주휴수당 월급 시급 시급계산기 시급 계산기 알바비 최저임금 야간수당"><span class="ic" aria-hidden="true">₩</span><span class="tx"><strong>알바 급여 계산기</strong><span class="d">주휴수당 포함 주급·월급</span></span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <a class="t" href="/salary/" data-kw="연봉 실수령액 월급 세후 세전 4대보험 소득세 연봉계산기 월급계산 실수령 공제 국민연금 건강보험 고용보험 간이세액표 연봉 계산"><span class="ic" aria-hidden="true">연</span><span class="tx"><strong>연봉 실수령액 계산기</strong><span class="d">4대보험·소득세 빼고 월 실수령액</span></span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a class="t" href="/freelance-tax/" data-new="2026-11-17" data-kw="3.3% 3.3 계산기 프리랜서 세금 사업소득 원천징수 강사료 외주비 실수령 세후 세전 지방소득세"><span class="ic" aria-hidden="true" style="font-size:13px;letter-spacing:-.04em">3.3</span><span class="tx"><strong>3.3% 계산기</strong><span class="d">프리랜서 세금 떼고 실수령액</span></span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="t" href="/freelance-tax/" data-new="2026-11-17" data-kw="3.3% 3.3 2.2% 2.2 2027 지급일 계산기 프리랜서 세금 사업소득 원천징수 강사료 외주비 실수령 세후 세전 지방소득세"><span class="ic" aria-hidden="true" style="font-size:13px;letter-spacing:-.04em">3.3</span><span class="tx"><strong>3.3%·2.2% 계산기</strong><span class="d">프리랜서 세금 떼고 실수령액</span></span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <a class="t" href="/severance/" data-kw="퇴직금 퇴직 퇴사 평균임금 근속 퇴직소득세 퇴직금계산기 퇴직금 계산 IRP 퇴사 정산 3개월 평균임금 상여금 연차수당"><span class="ic" aria-hidden="true">퇴</span><span class="tx"><strong>퇴직금 계산기</strong><span class="d">평균임금·퇴직소득세까지 한 번에</span></span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <a class="t" href="/unemployment/" data-new="2026-12-11" data-kw="실업급여 구직급여 실업급여계산기 실업급여 계산 실업급여 금액 상한액 하한액 소정급여일수 퇴사 권고사직 계약만료 고용보험 수급"><span class="ic" aria-hidden="true">실</span><span class="tx"><strong>실업급여 계산기</strong><span class="d">하루 금액·받는 기간·총액</span></span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <a class="t" href="/insurance/" data-new="2026-12-11" data-kw="4대보험 사대보험 4대보험계산기 국민연금 건강보험 장기요양 고용보험 산재보험 보험료 근로자 부담 사업주 부담 회사 부담 요율 2026 2027"><span class="ic" aria-hidden="true">보</span><span class="tx"><strong>4대보험 계산기</strong><span class="d">국민연금·건강·고용보험 내 몫과 회사 몫</span></span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
@@ -440,8 +448,8 @@ footer .fl a:hover{color:var(--ink)}
   <a class="alllink" href="/tools/">모든 도구 한눈에 보기 →</a>
 <!-- tools:board:start -->
   <aside class="board" aria-label="공지와 인기">
-    <div class="bx" id="news"><div class="bh"><h2>공지</h2><span class="bs">새 도구 · 새 글 · 업데이트</span></div><ol><li><a href="/insurance/"><b><i class="tg tgU">업데이트</i>4대보험·연말정산 계산기: 첫 화면에서 바로 금액이 보이고, 급여 계산기끼리 숫자를 이어서 넘겨요</b><span>12월 12일</span></a></li><li><a href="/blog/"><b><i class="tg tgU">업데이트</i>블로그 글: 글마다 그 글의 계산기를 위·중간·아래에서 바로 열 수 있어요</b><span>12월 12일</span></a></li><li><a href="/traditional/yut/"><b><i class="tg tgU">업데이트</i>윷놀이: 휴대폰에서 윷판과 던지기 버튼이 한 화면에 들어와요</b><span>12월 11일</span></a></li><li><a href="/insurance/"><b><i class="tg tgU">업데이트</i>4대보험 계산기: 2027년 확정 요율(국민연금 5%, 장기요양 13.90%) 추가, 2026년과 비교도 돼요</b><span>12월 11일</span></a></li><li><a href="/unemployment/"><b><i class="tg tgU">업데이트</i>실업급여 계산기: 퇴사일과 월급으로 하루 금액, 받는 날수, 총액까지</b><span>12월 11일</span></a></li><li><a href="/insurance/"><b><i class="tg tgU">업데이트</i>4대보험 계산기: 월급에서 빠지는 국민연금·건강·고용보험과 회사 부담분까지</b><span>12월 11일</span></a></li><li><a href="/party/team/"><b><i class="tg tgU">업데이트</i>팀 나누기·사다리·룰렛: 결과를 복사하면 같은 결과가 열리는 링크가 같이 붙어요</b><span>12월 11일</span></a></li></ol></div>
-    <div class="bx" id="popT"><div class="bh"><h2>인기 도구</h2><span class="bs">즐겨찾기 많은 순</span><a class="bm" href="/tools/">모든 도구</a></div><ol><li><a href="/party/team/" data-k="f_party_team_"><b>팀 나누기</b><span>모임·뽑기</span></a></li><li><a href="/wage/" data-k="f_wage_"><b>알바 급여 계산기</b><span>급여·근로</span></a></li><li><a href="/freelance-tax/" data-k="f_freelance-tax_"><b>3.3% 계산기</b><span>급여·근로</span></a></li><li><a href="/dutch/" data-k="f_dutch_"><b>더치페이 계산기</b><span>생활 계산</span></a></li><li><a href="/party/manito/" data-k="f_party_manito_"><b>마니또 뽑기</b><span>모임·뽑기</span></a></li></ol></div>
+    <div class="bx" id="news"><div class="bh"><h2>공지</h2><span class="bs">새 도구 · 새 글 · 업데이트</span></div><ol><li><a href="/freelance-tax/"><b><i class="tg tgU">업데이트</i>3.3%·2.2% 계산기: 지급일을 고르면 2027년 1월 1일 지급분부터 2.2%로 계산해요</b><span>12월 15일</span></a></li><li><a href="/insurance/"><b><i class="tg tgU">업데이트</i>4대보험·연말정산 계산기: 첫 화면에서 바로 금액이 보이고, 급여 계산기끼리 숫자를 이어서 넘겨요</b><span>12월 12일</span></a></li><li><a href="/blog/"><b><i class="tg tgU">업데이트</i>블로그 글: 글마다 그 글의 계산기를 위·중간·아래에서 바로 열 수 있어요</b><span>12월 12일</span></a></li></ol></div>
+    <div class="bx" id="popT"><div class="bh"><h2>인기 도구</h2><span class="bs">즐겨찾기 많은 순</span><a class="bm" href="/tools/">모든 도구</a></div><ol><li><a href="/party/team/" data-k="f_party_team_"><b>팀 나누기</b><span>모임·뽑기</span></a></li><li><a href="/wage/" data-k="f_wage_"><b>알바 급여 계산기</b><span>급여·근로</span></a></li><li><a href="/freelance-tax/" data-k="f_freelance-tax_"><b>3.3%·2.2% 계산기</b><span>급여·근로</span></a></li><li><a href="/dutch/" data-k="f_dutch_"><b>더치페이 계산기</b><span>생활 계산</span></a></li><li><a href="/party/manito/" data-k="f_party_manito_"><b>마니또 뽑기</b><span>모임·뽑기</span></a></li></ol></div>
     <div class="bx" id="popP"><div class="bh"><h2>인기 글</h2><span class="bs">좋아요 많은 순</span><a class="bm" href="/blog/">블로그 글 전체 보기</a></div><ol><li><a href="/blog/resume-char-count/" data-k="l_blog_resume-char-count_"><b>자소서 줄바꿈과 글자수, 입력창에서만 넘친 이유</b><span>생활 도구</span></a></li><li><a href="/blog/team-name-ideas/" data-k="l_blog_team-name-ideas_"><b>조 이름 추천: 조별과제 팀 이름, 공식 5가지로 바로 정하기</b><span>모임 놀이</span></a></li><li><a href="/blog/minimum-wage-table/" data-k="l_blog_minimum-wage-table_"><b>최저임금 하루치와 한 달치, 환산표로 한 번에 보기</b><span>생활 계산</span></a></li><li><a href="/blog/discharge-date/" data-k="l_blog_discharge-date_"><b>전역일은 왜 입대일 하루 전일까</b><span>생활 계산</span></a></li><li><a href="/blog/changes-2027/" data-k="l_blog_changes-2027_"><b>2027년 달라지는 것, 월급과 달력부터 바뀌어요</b><span>생활 계산</span></a></li></ol></div>
   </aside>
 <!-- tools:board:end -->
@@ -508,7 +516,7 @@ footer .fl a:hover{color:var(--ink)}
 </div>
 <footer><span><b>손안의도구</b> · 꺼내서 쓰고, 바로 닫는 생활 도구</span><span class="fl"><a href="/about/">사이트 소개</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a></span></footer>
 <script src="/assets/firebase-config.js?v=6"></script>
-<script src="/assets/favorites.js?v=34"></script>
+<script src="/assets/favorites.js?v=35"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
 <script>
 (function(){
@@ -553,6 +561,7 @@ footer .fl a:hover{color:var(--ink)}
  }
  function setTab(t,scroll){ tab=t; tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); apply();
    if(scroll&&t!=='all'){ const s=document.getElementById(t); if(s) s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); } }
+ { const tb=document.querySelector('.tabs2'), fd=tb&&tb.closest('.finder'); if(tb&&fd){ const edge=()=>fd.classList.toggle('at-end',tb.scrollLeft+tb.clientWidth>=tb.scrollWidth-4); tb.addEventListener('scroll',edge,{passive:true}); addEventListener('resize',edge); edge(); } }
  tabs.forEach(b=>b.onclick=()=>{ setTab(b.dataset.t,false); history.replaceState(null,'',b.dataset.t==='all'?location.pathname:'#'+b.dataset.t); });
  q.addEventListener('input',()=>{ if(q.value&&tab!=='all') setTab('all'); else apply(); });
  const OLD={calc:'work',tools:'doc',play:'party'};   /* 예전 분류 주소(#calc 등)도 열리게 */
@@ -579,7 +588,7 @@ const f=document.getElementById('reqf'); if(f) f.addEventListener('submit',async
   var q=document.getElementById('q');
   [].slice.call(document.querySelectorAll('.cat')).forEach(function(sec){ var h=sec.querySelector('.ch h2'); if(!h) return; var n=document.createElement('span'); n.className='n'; n.textContent=sec.querySelectorAll('a.t').length; h.appendChild(n); });
   var now=Date.now();
-  [].slice.call(document.querySelectorAll('a.t[data-new]')).forEach(function(a){ var d=Date.parse(a.dataset.new); if(isFinite(d)&&now-d<30*864e5){ var st=a.querySelector('strong'); if(st){ var i=document.createElement('i'); i.className='newb'; i.textContent='NEW'; st.appendChild(i); } } });
+  [].slice.call(document.querySelectorAll('a.t[data-new]')).forEach(function(a){ var d=Date.parse(a.dataset.new); if(isFinite(d)&&now-d<14*864e5){ var st=a.querySelector('strong'); if(st){ var i=document.createElement('i'); i.className='newb'; i.textContent='NEW'; st.appendChild(i); } } });
 })();
 </script>
 </body>
