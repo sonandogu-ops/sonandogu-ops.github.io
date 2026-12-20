@@ -28,7 +28,7 @@
 <link rel="canonical" href="https://sonandogu.com/blog/resume-char-count/">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "자소서 줄바꿈과 글자수, 입력창에서만 넘친 이유", "datePublished": "2026-11-08", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "손안의도구"}, "publisher": {"@type": "Organization", "name": "손안의도구"}, "mainEntityOfPage": "https://sonandogu.com/blog/resume-char-count/", "image": "https://sonandogu.com/assets/og-resume-char-count-post.jpg?v=20261117"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "자소서 줄바꿈과 글자수, 입력창에서만 넘친 이유", "datePublished": "2026-11-08", "dateModified": "2026-12-20", "author": {"@type": "Person", "name": "손안의도구 운영자"}, "publisher": {"@type": "Organization", "name": "손안의도구"}, "mainEntityOfPage": "https://sonandogu.com/blog/resume-char-count/", "image": "https://sonandogu.com/assets/og-resume-char-count-post.jpg?v=20261117"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "띄어쓰기를 두 번 하면 2글자로 세나요?", "acceptedAnswer": {"@type": "Answer", "text": "공백 포함 글자 수에서는 스페이스 하나가 1글자라 두 번 치면 2글자예요. 맞춤법상 띄어쓰기는 한 칸이니 제출 전에 겹친 공백을 한 번 찾아 지우는 게 좋아요."}}, {"@type": "Question", "name": "영어와 숫자는 몇 바이트인가요?", "acceptedAnswer": {"@type": "Answer", "text": "영어 알파벳과 숫자는 어느 방식으로 세도 1바이트예요. 한글은 UTF-8에서 3바이트, 옛날 방식(EUC-KR 등)에서 2바이트라 바이트 제한이 있는 곳은 어떤 방식인지 확인해야 해요."}}, {"@type": "Question", "name": "한글 파일에서 복사하면 글자 수가 달라져요.", "acceptedAnswer": {"@type": "Answer", "text": "워드프로세서에서 복사하면 보이지 않는 줄바꿈이나 특수 공백이 따라올 때가 있어요. 글자수 세기 도구에 붙여 넣어 공백과 줄바꿈 수를 따로 확인해 보세요."}}]}</script>
 <style>:root{
   --bg:#F6F7F9; --surface:#FFFFFF; --ink:#141518; --muted:#6B6D73; --faint:#A3A5AA;
@@ -202,12 +202,11 @@ td:last-child,th:last-child{text-align:right}
   <p>지원서 마감 10분 전이에요. 문서 프로그램에서 세어 보니 분명 1,000자인데, 지원서 입력창에 붙여넣자 빨간 글씨로 "글자수를 초과했습니다"가 떠요. 줄여야 할 곳을 찾느라 심장은 뛰는데, 이미 다 줄여 놓은 글이거든요. 한 번쯤 겪어 봤다면 그 억울함, 잘 알아요.</p>
   <p>범인은 대개 글이 아니라 <strong>세는 기준</strong>이에요. 위 그림처럼 같은 문장도 공백을 넣느냐 빼느냐, 바이트로 세느냐에 따라 11, 10, 21, 31이 모두 나와요. 지원서 입력창은 이 중 하나를 골라서 세고 있을 뿐이에요.</p>
 
-  <div class="quiz">
-    <p class="qh">잠깐, 먼저 맞혀볼까요?</p>
-    <p class="qq">내용이 992자인 글을 빈 줄로 나눠 문단 5개로 썼어요. 문단 사이마다 엔터를 두 번 쳤다면, 줄바꿈을 2글자로 세는 입력창(제한 1,000자)에서는 몇 자가 될까요?</p>
-    <details><summary>정답 보기</summary><p><b>1,008자</b>예요. 문단 5개 사이에는 빈 줄이 4번 들어가서 엔터가 8번이에요. 줄바꿈을 1글자로 세면 992 + 8 = 1,000자로 딱 맞지만, 2글자로 세면 992 + 16 = 1,008자라서 8자가 넘어요.</p></details>
-  </div>
-  <nav class="toc" aria-label="이 글의 차례"><b>이 글의 차례</b><ol><li><a href="#s1">공백 포함일까, 제외일까</a></li><li><a href="#s2">자소서 줄바꿈(엔터)은 1글자일까, 2글자일까</a></li><li><a href="#s3">바이트는 왜 필요할까</a></li><li><a href="#s4">특수문자와 이모지는 몇 글자일까</a></li><li><a href="#s5">제한 글자 수별 쓰기 요령</a></li><li><a href="#s6">넘쳤을 때는 이렇게 줄여요</a></li><li><a href="#s7">마감 직전에 헤매지 않는 순서</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></nav>
+  <nav class="toc" aria-label="이 글의 차례"><b>이 글의 차례</b><ol><li><a href="#q0">엔터 8번이 글자 수를 얼마나 바꿀까</a></li><li><a href="#s1">공백 포함일까, 제외일까</a></li><li><a href="#s2">자소서 줄바꿈(엔터)은 1글자일까, 2글자일까</a></li><li><a href="#s3">바이트는 왜 필요할까</a></li><li><a href="#s4">특수문자와 이모지는 몇 글자일까</a></li><li><a href="#s5">제한 글자 수별 쓰기 요령</a></li><li><a href="#s6">넘쳤을 때는 이렇게 줄여요</a></li><li><a href="#s7">마감 직전에 헤매지 않는 순서</a></li><li><a href="#y1">붙여 넣었더니 글자 수가 달라졌다면</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></nav>
+
+  <h2 id="q0">엔터 8번이 글자 수를 얼마나 바꿀까</h2>
+  <p>공백 포함 992자짜리 자기소개서를 다섯 문단으로 나누고, 문단 사이마다 엔터를 두 번씩 쳤어요. 엔터는 모두 8번이에요. 이 글을 줄바꿈 하나를 2글자로 세는 사이트에 붙여 넣으면 <strong>1,008자</strong>가 돼요. 1,000자 제한이라면 내용은 그대로인데 8자가 넘쳐서 제출이 안 되는 거예요.</p>
+  <p>줄바꿈을 1글자로 세는 곳에서는 같은 글이 딱 1,000자예요. 사이트마다 세는 방식이 다르다 보니 메모장에서 맞춰 둔 글자 수가 마감 직전에 어긋나는 일이 자주 생겨요. 아래에서 공백, 줄바꿈, 특수문자를 각각 어떻게 세는지 정리했어요.</p>
 
   <h2 id="s1">공백 포함일까, 제외일까</h2>
   <p>가장 흔한 차이가 이거예요. <strong>공백 포함</strong>은 띄어쓰기와 줄바꿈까지 모두 한 글자씩 세고, <strong>공백 제외</strong>는 눈에 보이는 글자만 세요. 보통 띄어쓰기가 전체의 10~20% 정도를 차지해서, 두 숫자는 꽤 벌어져요.</p>
@@ -272,13 +271,17 @@ td:last-child,th:last-child{text-align:right}
   <p>손안의도구의 글자수 세기에 글을 붙여넣으면 공백 포함·제외 글자수와 바이트가 한 번에 나오고, 제한 글자 수를 정해 두면 몇 자 남았는지, 몇 자 넘었는지 막대로 보여줘요. 줄바꿈을 2글자로 세는 스위치와, 붙여넣을 때 섞이는 연속 공백과 빈 줄을 한 번에 정리하는 버튼도 있어요. 글은 서버로 보내지 않고 이 화면에서만 계산해요.</p>
   <p class="also">함께 읽으면 좋은 글과 도구: <a href="/charcount/">글자수 세기</a>, <a href="/blog/gpa-conversion/">학점 환산법</a>, <a href="/blog/team-name-ideas/">조 이름 짓기</a></p>
 
+  <h2 id="y1">붙여 넣었더니 글자 수가 달라졌다면</h2>
+  <p>워드나 한글 프로그램에서 쓴 글을 지원 사이트에 붙여 넣으면 글자 수가 갑자기 늘어나는 경우가 있어요. 문서 프로그램이 줄바꿈을 두 글자로 저장하거나, 눈에 안 보이는 탭과 특수 공백을 함께 넣어 두기 때문이에요. 둥근 따옴표가 사이트에서 깨져 다른 기호로 바뀌기도 해요.</p>
+  <p>이럴 때는 메모장 같은 단순한 편집기에 한 번 붙여 넣었다가 다시 복사하면 서식이 대부분 사라져요. 그다음 사이트에 붙여 넣고 글자 수를 다시 확인하세요. 마감 직전보다 하루 전에 한 번 미리 붙여 보는 습관이 가장 확실한 대비예요.</p>
+
   <h2 id="faq">자주 묻는 질문</h2>
   <div class="faq">
     <details><summary>띄어쓰기를 두 번 하면 2글자로 세나요?</summary><p>공백 포함 글자 수에서는 스페이스 하나가 1글자라 두 번 치면 2글자예요. 맞춤법상 띄어쓰기는 한 칸이니 제출 전에 겹친 공백을 한 번 찾아 지우는 게 좋아요.</p></details>
     <details><summary>영어와 숫자는 몇 바이트인가요?</summary><p>영어 알파벳과 숫자는 어느 방식으로 세도 1바이트예요. 한글은 UTF-8에서 3바이트, 옛날 방식(EUC-KR 등)에서 2바이트라 바이트 제한이 있는 곳은 어떤 방식인지 확인해야 해요.</p></details>
     <details><summary>한글 파일에서 복사하면 글자 수가 달라져요.</summary><p>워드프로세서에서 복사하면 보이지 않는 줄바꿈이나 특수 공백이 따라올 때가 있어요. 글자수 세기 도구에 붙여 넣어 공백과 줄바꿈 수를 따로 확인해 보세요.</p></details>
   </div>
-  <div class="srcbox"><b>이 글의 근거로 삼은 공식 자료</b><ul><li><a href="https://www.korean.go.kr" target="_blank" rel="noopener">국립국어원 한글 맞춤법</a> · 띄어쓰기 원칙</li><li><a href="https://home.unicode.org" target="_blank" rel="noopener">유니코드 컨소시엄</a> · 문자 인코딩 표준</li></ul><p>손안의도구 운영자가 공식 자료를 확인해 작성·검토했어요. 처음 올린 날 2026년 11월 8일 · 마지막으로 고친 날 2026년 12월 20일</p></div>
+  <div class="srcbox"><b>이 글의 근거로 삼은 공식 자료</b><ul><li><a href="https://korean.go.kr/kornorms/regltn/regltnView.do" target="_blank" rel="noopener">국립국어원 한글 맞춤법</a> · 띄어쓰기 원칙</li><li><a href="https://www.unicode.org/faq/utf_bom.html" target="_blank" rel="noopener">유니코드 컨소시엄 UTF·BOM FAQ</a> · 문자 인코딩 표준</li></ul><p>손안의도구 운영자가 공식 자료를 확인해 작성·검토했어요. 처음 올린 날 2026년 11월 8일 · 마지막으로 고친 날 2026년 12월 20일</p></div>
   <p class="meta" style="margin:8px 0 0">지원 사이트마다 세는 방식이 다를 수 있어요. 마지막에는 꼭 제출하는 입력창의 카운터로 한 번 더 확인하세요.</p>
 
   <!-- more:start -->

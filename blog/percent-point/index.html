@@ -28,7 +28,7 @@
 <link rel="canonical" href="https://sonandogu.com/blog/percent-point/">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "금리 2%에서 3%, 1% 올랐다는 말이 틀린 이유", "datePublished": "2026-11-02", "author": {"@type": "Organization", "name": "손안의도구"}, "publisher": {"@type": "Organization", "name": "손안의도구"}, "mainEntityOfPage": "https://sonandogu.com/blog/percent-point/", "image": "https://sonandogu.com/assets/og-percentpoint.jpg?v=20261117", "dateModified": "2026-12-20"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "금리 2%에서 3%, 1% 올랐다는 말이 틀린 이유", "datePublished": "2026-11-02", "author": {"@type": "Person", "name": "손안의도구 운영자"}, "publisher": {"@type": "Organization", "name": "손안의도구"}, "mainEntityOfPage": "https://sonandogu.com/blog/percent-point/", "image": "https://sonandogu.com/assets/og-percentpoint.jpg?v=20261117", "dateModified": "2026-12-20"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "실업률이 3.5%에서 3.2%가 됐다면 어떻게 말해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "\"0.3%p 하락\"이 정확해요. 비율로 따지면 3.5에서 0.3이 줄었으니 약 8.6% 감소지만, 실업률처럼 원래 퍼센트인 지표는 보통 %p로 말해요."}}, {"@type": "Question", "name": "일상 대화에서 %p 대신 %라고 하면 틀린 건가요?", "acceptedAnswer": {"@type": "Answer", "text": "말하는 사람과 듣는 사람이 같은 뜻으로 알아들으면 큰 문제는 없어요. 다만 금리, 수익률, 지지율처럼 돈이나 판단이 걸린 숫자에서는 둘이 완전히 다른 결론으로 이어질 수 있어서, 헷갈릴 만한 자리에서는 %p를 쓰는 편이 안전해요."}}, {"@type": "Question", "name": "금리가 2%에서 3%로 오르면 몇 % 오른 건가요?", "acceptedAnswer": {"@type": "Answer", "text": "차이로 말하면 1%p 올랐고, 비율로 말하면 처음 금리 2%에 비해 50% 오른 거예요. 뉴스에서는 혼동을 피하려고 보통 %p로 말해요."}}]}</script>
 <style>:root{
   --bg:#F6F7F9; --surface:#FFFFFF; --ink:#141518; --muted:#6B6D73; --faint:#A3A5AA;
@@ -191,12 +191,10 @@ td:last-child,th:last-child{text-align:right}
   <p>뉴스에서 "대출 금리가 2%에서 3%로 올랐다"는 소식이 나왔어요. 옆에 있던 친구가 "1%밖에 안 올랐네" 하고 넘겼죠. 그런데 1억 원을 빌렸다면 1년 이자가 200만 원에서 300만 원이 돼요. 이자가 <strong>절반이나 늘었는데</strong> 1%밖에 안 올랐다니, 뭔가 이상하죠.</p>
   <p>친구 말이 틀린 건 단위를 섞어 써서예요. 이럴 때 써야 하는 말이 따로 있어요. 바로 <strong>퍼센트포인트(%p)</strong>예요.</p>
 
-  <div class="quiz">
-    <p class="qh">잠깐, 먼저 맞혀볼까요?</p>
-    <p class="qq">어떤 정당 지지율이 40%에서 44%가 됐어요. 몇 % 올랐다고 해야 할까요?</p>
-    <details><summary>정답 보기</summary><p><b>4%p 올랐고, 비율로는 10% 올랐어요.</b> 40에서 44로 4만큼 늘었으니 퍼센트포인트로는 4%p, 원래 값 40에 비해 10% 커졌으니 증가율은 10%예요. 둘 다 맞는 말이지만 뜻이 완전히 달라요.</p></details>
-  </div>
-  <nav class="toc" aria-label="이 글의 차례"><b>이 글의 차례</b><ol><li><a href="#s1">%p는 '차이', %는 '비율'</a></li><li><a href="#s2">50% 떨어지고 50% 오르면 본전일까?</a></li><li><a href="#s3">"300% 급증", 처음 값부터 확인하세요</a></li><li><a href="#s4">10% 올랐다 10% 내리면 원래대로일까</a></li><li><a href="#s5">부가세 빼기, 10% 할인처럼 하면 틀려요</a></li><li><a href="#s7">뉴스 숫자, 이렇게 읽어보세요</a></li><li><a href="#x1">증가율과 감소율은 기준이 달라요</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></nav>
+
+  <p>뉴스에서 어떤 후보의 지지율이 40%에서 44%로 올랐다고 해요. 한 기사는 "4% 올랐다", 다른 기사는 "10% 올랐다"고 써요. 둘 다 틀린 말은 아니지만 정확한 표현은 따로 있어요. 40에서 44로 늘어난 폭은 <strong>4%p(퍼센트포인트)</strong>이고, 원래 숫자 40에 비해 늘어난 비율은 4 ÷ 40 = <strong>10%</strong>예요.</p>
+  <p>퍼센트끼리 비교할 때 이 둘을 섞어 쓰면 같은 변화가 크게도, 작게도 보여요. 금리나 실업률, 할인율처럼 자주 보는 숫자에서 이 차이가 어떻게 드러나는지 차례로 볼게요.</p>
+  <nav class="toc" aria-label="이 글의 차례"><b>이 글의 차례</b><ol><li><a href="#s1">%p는 '차이', %는 '비율'</a></li><li><a href="#s2">50% 떨어지고 50% 오르면 본전일까?</a></li><li><a href="#s3">"300% 급증", 처음 값부터 확인하세요</a></li><li><a href="#s4">10% 올랐다 10% 내리면 원래대로일까</a></li><li><a href="#s5">부가세 빼기, 10% 할인처럼 하면 틀려요</a></li><li><a href="#s7">뉴스 숫자, 이렇게 읽어보세요</a></li><li><a href="#x1">증가율과 감소율은 기준이 달라요</a></li><li><a href="#y1">금리 0.25%p가 실제로 얼마일까</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></nav>
 
   <h2 id="s1">%p는 '차이', %는 '비율'</h2>
   <p>퍼센트포인트는 퍼센트로 표시된 두 값을 그냥 빼는 거예요. 2%에서 3%가 되면 3 − 2 = 1, 그래서 1%p 상승이에요. 반면 퍼센트로 말하는 증가율은 처음 값에 비해 얼마나 커졌는지를 봐요. 1만큼 늘었는데 처음이 2였으니 50% 증가예요.</p>
@@ -259,13 +257,16 @@ td:last-child,th:last-child{text-align:right}
   <p>퍼센트 숫자 하나만 보고 판단하기보다 실제 금액이나 인원이 얼마나 변했는지 함께 보면 오해가 줄어요.</p>
   <p class="also">함께 읽으면 좋은 글과 도구: <a href="/percent/">퍼센트 계산기</a>, <a href="/blog/discount-rate/">할인율 계산</a>, <a href="/blog/salary-raise/">연봉 인상률 계산</a></p>
 
+  <h2 id="y1">금리 0.25%p가 실제로 얼마일까</h2>
+  <p>기준금리가 0.25%p 오른다는 뉴스는 작아 보이지만, 대출 2억 원이라면 이자가 1년에 50만 원, 한 달에 4만 원 남짓 늘어난다는 뜻이에요. 변동금리 대출이라면 금리 조정 주기가 돌아올 때 이만큼 부담이 커져요.</p>
+
   <h2 id="faq">자주 묻는 질문</h2>
   <div class="faq">
     <details><summary>실업률이 3.5%에서 3.2%가 됐다면 어떻게 말해야 하나요?</summary><p>"0.3%p 하락"이 정확해요. 비율로 따지면 3.5에서 0.3이 줄었으니 약 8.6% 감소지만, 실업률처럼 원래 퍼센트인 지표는 보통 %p로 말해요.</p></details>
     <details><summary>일상 대화에서 %p 대신 %라고 하면 틀린 건가요?</summary><p>말하는 사람과 듣는 사람이 같은 뜻으로 알아들으면 큰 문제는 없어요. 다만 금리, 수익률, 지지율처럼 돈이나 판단이 걸린 숫자에서는 둘이 완전히 다른 결론으로 이어질 수 있어서, 헷갈릴 만한 자리에서는 %p를 쓰는 편이 안전해요.</p></details>
     <details><summary>금리가 2%에서 3%로 오르면 몇 % 오른 건가요?</summary><p>차이로 말하면 1%p 올랐고, 비율로 말하면 처음 금리 2%에 비해 50% 오른 거예요. 뉴스에서는 혼동을 피하려고 보통 %p로 말해요.</p></details>
   </div>
-  <div class="srcbox"><b>이 글의 근거로 삼은 공식 자료</b><ul><li><a href="https://kostat.go.kr" target="_blank" rel="noopener">통계청 통계용어</a> · 증감률과 퍼센트포인트 정의</li><li><a href="https://stdict.korean.go.kr" target="_blank" rel="noopener">국립국어원 표준국어대사전</a> · 퍼센트포인트 뜻풀이</li></ul><p>손안의도구 운영자가 공식 자료를 확인해 작성·검토했어요. 처음 올린 날 2026년 11월 2일 · 마지막으로 고친 날 2026년 12월 20일</p></div>
+  <div class="srcbox"><b>이 글의 근거로 삼은 공식 자료</b><ul><li><a href="https://mods.go.kr/menu.es?mid=a10506000000" target="_blank" rel="noopener">국가데이터처 통계용어사전</a> · 증감률과 퍼센트포인트 정의</li><li><a href="https://stdict.korean.go.kr/search/searchResult.do?searchKeyword=%ED%8D%BC%EC%84%BC%ED%8A%B8%ED%8F%AC%EC%9D%B8%ED%8A%B8" target="_blank" rel="noopener">국립국어원 표준국어대사전 "퍼센트포인트"</a> · 퍼센트포인트 뜻풀이</li></ul><p>손안의도구 운영자가 공식 자료를 확인해 작성·검토했어요. 처음 올린 날 2026년 11월 2일 · 마지막으로 고친 날 2026년 12월 20일</p></div>
 
   <!-- more:start -->
   <nav class="more" aria-label="이 주제의 다른 글"><b>이 주제의 다른 글</b><a href="/blog/discount-rate/"><span>생활 계산</span>20% 할인에 10% 더, 왜 30%가 아닐까?</a><a href="/blog/gpa-conversion/"><span>생활 계산</span>학점 4.3과 4.5 환산법, 편입·취업에서 적는 법</a><a href="/blog/bmi-healthy-weight/"><span>생활 계산</span>BMI 23이면 비만일까, 내 키 적정 체중</a></nav>

@@ -28,7 +28,7 @@
 <link rel="canonical" href="https://sonandogu.com/blog/work-hours-calc/">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "근무시간 계산, 휴게시간과 자정 넘김에서 틀려요", "datePublished": "2026-11-12", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "손안의도구"}, "publisher": {"@type": "Organization", "name": "손안의도구"}, "mainEntityOfPage": "https://sonandogu.com/blog/work-hours-calc/", "image": "https://sonandogu.com/assets/og-work-hours-calc-post.jpg?v=20261117"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "근무시간 계산, 휴게시간과 자정 넘김에서 틀려요", "datePublished": "2026-11-12", "dateModified": "2026-12-20", "author": {"@type": "Person", "name": "손안의도구 운영자"}, "publisher": {"@type": "Organization", "name": "손안의도구"}, "mainEntityOfPage": "https://sonandogu.com/blog/work-hours-calc/", "image": "https://sonandogu.com/assets/og-work-hours-calc-post.jpg?v=20261117"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "휴게시간은 언제 줘야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "근로시간이 4시간이면 30분 이상, 8시간이면 1시간 이상을 일하는 도중에 줘야 해요. 출근 직후나 퇴근 직전에 몰아서 주는 건 휴게시간으로 보기 어려워요."}}, {"@type": "Question", "name": "출근 전 교육이나 회의도 근로시간인가요?", "acceptedAnswer": {"@type": "Answer", "text": "회사가 참석을 지시하거나 사실상 빠질 수 없는 교육·회의라면 근로시간이에요. 일을 시키기 위해 대기하는 시간도 같은 이유로 근로시간으로 봐요."}}, {"@type": "Question", "name": "5명 미만 가게에서도 연장·야간 가산이 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "상시 근로자가 5명 미만인 사업장은 연장·야간·휴일 가산 규정이 적용되지 않아요. 다만 일한 시간만큼의 임금은 당연히 받아야 해요."}}]}</script>
 <style>:root{
   --bg:#F6F7F9; --surface:#FFFFFF; --ink:#141518; --muted:#6B6D73; --faint:#A3A5AA;
@@ -202,12 +202,10 @@ td:last-child,th:last-child{text-align:right}
 
   <p>"몇 시부터 몇 시까지 일했으니까 몇 시간이지?" 하고 계산해 본 적이 있을 거예요. 간단한 뺄셈 같지만 막상 해 보면 자주 헷갈려요. 중간에 쉰 시간을 빼야 하는지, 밤 10시에 출근해서 아침에 퇴근하면 날짜는 어떻게 세는지, 7시간 30분을 시급에 곱할 때 7.30을 써도 되는지 같은 문제들이에요. 이런 계산에서 실수가 나는 지점을 하나씩 짚어 볼게요.</p>
 
-  <div class="quiz">
-    <p class="qh">잠깐, 먼저 맞혀볼까요?</p>
-    <p class="qq">밤 10시에 출근해서 다음 날 아침 6시에 퇴근했고, 그 사이 휴게시간이 1시간이었어요. 근로시간은 얼마일까요? ① 9시간 ② 8시간 ③ 7시간</p>
-    <details><summary>정답 보기</summary><p><b>③ 7시간</b>이에요. 22시부터 다음 날 6시까지는 8시간인데, 이 가운데 휴게시간 1시간은 일한 시간이 아니라서 빼요. 8시간 − 1시간 = 7시간이에요. 체류 시간(8시간)을 그대로 근로시간으로 착각하는 경우가 가장 많아요.</p></details>
-  </div>
-  <nav class="toc" aria-label="이 글의 차례"><b>이 글의 차례</b><ol><li><a href="#s1">시각에서 근로시간까지 세 단계</a></li><li><a href="#s2">자정을 넘기면 날짜가 바뀔 뿐이에요</a></li><li><a href="#s3">7시간 30분은 7.30시간이 아니에요</a></li><li><a href="#s4">15분 단위로 끊어 계산하는 관행</a></li><li><a href="#s5">8시간을 넘기면 연장근로예요</a></li><li><a href="#s6">한 주 시간표로 월 환산까지</a></li><li><a href="#x1">밤 10시를 넘기면 시간이 달리 세져요</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></nav>
+
+  <p>밤 10시에 출근해서 다음 날 아침 6시에 퇴근하고, 중간에 1시간을 쉬었어요. 이날 일한 시간은 <strong>7시간</strong>이에요. 시계로는 8시간이지만 휴게시간 1시간은 근무시간에 들어가지 않아요. 날짜가 바뀌는 근무는 계산이 헷갈리기 쉬운데, 퇴근 시각에 24시간을 더해 30시에서 22시를 빼면 8시간, 여기서 쉬는 시간을 빼면 돼요.</p>
+  <p>야간근무는 시간만 셀 게 아니라 밤 10시부터 아침 6시 사이에 일한 시간이 따로 중요해요. 근무시간을 계산하는 기본부터 야간·연장근로까지 정리했어요.</p>
+  <nav class="toc" aria-label="이 글의 차례"><b>이 글의 차례</b><ol><li><a href="#s1">시각에서 근로시간까지 세 단계</a></li><li><a href="#s2">자정을 넘기면 날짜가 바뀔 뿐이에요</a></li><li><a href="#s3">7시간 30분은 7.30시간이 아니에요</a></li><li><a href="#s4">15분 단위로 끊어 계산하는 관행</a></li><li><a href="#s5">8시간을 넘기면 연장근로예요</a></li><li><a href="#s6">한 주 시간표로 월 환산까지</a></li><li><a href="#x1">밤 10시를 넘기면 시간이 달리 세져요</a></li><li><a href="#y1">쉬는 시간은 법으로 정해져 있어요</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></nav>
 
   <h2 id="s1">시각에서 근로시간까지 세 단계</h2>
   <p>어떤 근무 형태든 계산은 같은 순서예요. 먼저 출근부터 퇴근까지 머문 시간(체류 시간)을 구하고, 거기서 휴게시간을 빼면 근로시간이에요. 마지막으로 시급에 곱하려면 분을 시간으로 바꿔요. 아래 표는 흔한 근무 형태 여섯 가지를 계산한 거예요.</p>
@@ -247,13 +245,16 @@ td:last-child,th:last-child{text-align:right}
   <p>상시 5명 이상이 일하는 사업장이라면 밤 10시부터 다음 날 아침 6시 사이에 일한 시간은 <strong>야간근로</strong>라 시급의 50%를 더 받아요. 밤 10시부터 아침 7시까지 일하고 새벽에 1시간 쉬었다면 근로시간은 8시간이고, 그중 야간에 해당하는 시간은 7시간이에요. 시간 계산과 가산 계산을 따로 해야 해서 근무표에 출퇴근 시각과 휴게시간을 꼭 같이 적어 두는 게 좋아요.</p>
   <p class="also">함께 읽으면 좋은 글과 도구: <a href="/worktime/">근무시간 계산기</a>, <a href="/wage/">시급 계산기</a>, <a href="/blog/minimum-wage-table/">최저임금 환산표</a></p>
 
+  <h2 id="y1">쉬는 시간은 법으로 정해져 있어요</h2>
+  <p>근로기준법은 4시간을 일하면 30분 이상, 8시간을 일하면 1시간 이상 쉬는 시간을 주도록 정하고 있어요. 이 시간은 일하는 중간에 줘야 하고, 근무시간에는 들어가지 않아요.</p>
+
   <h2 id="faq">자주 묻는 질문</h2>
   <div class="faq">
     <details><summary>휴게시간은 언제 줘야 하나요?</summary><p>근로시간이 4시간이면 30분 이상, 8시간이면 1시간 이상을 일하는 도중에 줘야 해요. 출근 직후나 퇴근 직전에 몰아서 주는 건 휴게시간으로 보기 어려워요.</p></details>
     <details><summary>출근 전 교육이나 회의도 근로시간인가요?</summary><p>회사가 참석을 지시하거나 사실상 빠질 수 없는 교육·회의라면 근로시간이에요. 일을 시키기 위해 대기하는 시간도 같은 이유로 근로시간으로 봐요.</p></details>
     <details><summary>5명 미만 가게에서도 연장·야간 가산이 붙나요?</summary><p>상시 근로자가 5명 미만인 사업장은 연장·야간·휴일 가산 규정이 적용되지 않아요. 다만 일한 시간만큼의 임금은 당연히 받아야 해요.</p></details>
   </div>
-  <div class="srcbox"><b>이 글의 근거로 삼은 공식 자료</b><ul><li><a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener">근로기준법 제50조·제54조·제56조</a> · 근로시간, 휴게, 연장·야간 가산</li><li><a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부</a> · 근로시간·휴가·임금 제도 안내</li></ul><p>손안의도구 운영자가 공식 자료를 확인해 작성·검토했어요. 처음 올린 날 2026년 11월 12일 · 마지막으로 고친 날 2026년 12월 20일</p></div>
+  <div class="srcbox"><b>이 글의 근거로 삼은 공식 자료</b><ul><li><a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener">근로기준법 제50조·제54조·제56조</a> · 근로시간, 휴게, 연장·야간 가산</li><li><a href="https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20261200141" target="_blank" rel="noopener">고용노동부 휴게시간 개정 안내</a> · 근로기준법 제54조 휴게시간</li></ul><p>손안의도구 운영자가 공식 자료를 확인해 작성·검토했어요. 처음 올린 날 2026년 11월 12일 · 마지막으로 고친 날 2026년 12월 20일</p></div>
   <p class="meta" style="margin:8px 0 0">이 글은 2026년 11월 기준이고 일반적인 계산 방법을 정리한 거예요. 실제 급여는 근로계약, 개근 여부, 연장·야간·휴일근로에 따라 달라질 수 있어요.</p>
 
   <div class="gocalc"><b>내 근무시간으로 바로 확인해 보기</b><p>출퇴근 시각을 넣으면 휴게시간을 뺀 근로시간과 주휴 포함 월 환산액이 바로 나와요.</p><a href="/worktime/">근무시간 계산기로 바로 계산해 보기 →</a></div>

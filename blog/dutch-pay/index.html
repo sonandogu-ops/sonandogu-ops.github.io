@@ -28,7 +28,7 @@
 <link rel="canonical" href="https://sonandogu.com/blog/dutch-pay/">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "N빵하면 왜 꼭 누군가 서운할까?", "datePublished": "2026-11-02", "author": {"@type": "Organization", "name": "손안의도구"}, "publisher": {"@type": "Organization", "name": "손안의도구"}, "mainEntityOfPage": "https://sonandogu.com/blog/dutch-pay/", "image": "https://sonandogu.com/assets/og-dutch-post.jpg?v=20261117", "dateModified": "2026-12-20"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "N빵하면 왜 꼭 누군가 서운할까?", "datePublished": "2026-11-02", "author": {"@type": "Person", "name": "손안의도구 운영자"}, "publisher": {"@type": "Organization", "name": "손안의도구"}, "mainEntityOfPage": "https://sonandogu.com/blog/dutch-pay/", "image": "https://sonandogu.com/assets/og-dutch-post.jpg?v=20261117", "dateModified": "2026-12-20"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "술 안 마신 사람은 어떻게 빼나요?", "acceptedAnswer": {"@type": "Answer", "text": "술값처럼 일부만 먹은 항목은 따로 적고, 그 항목에 참여한 사람만 체크하면 그 사람들끼리만 나눠요. 나머지 음식값은 모두가 똑같이 나눠요."}}, {"@type": "Question", "name": "여러 명이 나눠서 결제했으면요?", "acceptedAnswer": {"@type": "Answer", "text": "각자 결제한 금액을 넣으면 누가 누구에게 얼마를 보내면 되는지 송금 횟수를 줄여서 정리돼요. 두 차례 모임이어도 한 번에 정산할 수 있어요."}}, {"@type": "Question", "name": "정산 결과를 단톡방에 바로 보낼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "결과 화면의 메시지 복사 버튼을 누르면 \"누가 누구에게 얼마\"가 정리된 문장이 복사돼서 그대로 붙여 넣으면 돼요."}}]}</script>
 <style>:root{
   --bg:#F6F7F9; --surface:#FFFFFF; --ink:#141518; --muted:#6B6D73; --faint:#A3A5AA;
@@ -198,12 +198,10 @@ td:last-child,th:last-child{text-align:right}
   <p>금요일 저녁, 넷이서 고깃집에 갔다가 호프집까지 이어졌어요. 고깃값은 영희가, 맥주값은 철수가, 집에 가는 택시비는 민수가 냈죠. 다음 날 아침 단톡방에는 "나 얼마 보내면 돼?"라는 메시지가 줄줄이 올라오고, 누군가는 계산기를 두드리다 지쳐서 "그냥 대충 3만 원씩 보내"라고 말해요.</p>
   <p>그 순간 묘한 기분이 들어요. 나는 맥주 한 잔밖에 안 마셨는데, 택시는 같은 방향도 아니었는데. 말하자니 쩨쩨해 보이고, 안 하자니 찜찜하고. N빵이 늘 누군가에게 조금씩 서운한 이유가 여기 있어요.</p>
 
-  <div class="quiz">
-    <p class="qh">잠깐, 먼저 맞혀볼까요?</p>
-    <p class="qq">네 명이 모였고, 그중 세 명이 각각 다른 걸 결제했어요. 정산을 끝내려면 송금이 최소 몇 번 필요할까요?</p>
-    <details><summary>정답 보기</summary><p><b>많아야 3번이에요.</b> 사람이 n명이면 송금은 최대 n − 1번이면 충분해요. 서로서로 갚으려고 하면 여섯 번까지 꼬일 수 있지만, 각자 "받을 돈"과 "보낼 돈"만 정리해서 짝을 지으면 훨씬 줄어들어요.</p></details>
-  </div>
-  <nav class="toc" aria-label="이 글의 차례"><b>이 글의 차례</b><ol><li><a href="#s1">서운함은 대부분 '똑같이 나누기'에서 나와요</a></li><li><a href="#s2">여러 명이 결제하면 송금이 꼬여요</a></li><li><a href="#s3">숫자로 직접 따라가볼게요</a></li><li><a href="#s4">생일자 몫 빼고 나누기</a></li><li><a href="#s5">마지막 10원은 누가 내야 할까</a></li><li><a href="#s6">정산이 깔끔한 모임의 네 가지 습관</a></li><li><a href="#x1">숫자 두 개로 보는 나머지 처리</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></nav>
+
+  <p>넷이서 여행을 다녀왔어요. 숙소는 A가, 저녁은 B가, 기름값은 C가 냈고 D는 한 번도 안 냈어요. 각자 낸 돈이 다르니 정산하려면 송금이 몇 번 오가야 할까요? 서로 주고받을 수 있는 쌍을 모두 세면 여섯 번까지 늘어나지만, 잘 정리하면 <strong>많아야 세 번</strong>이면 끝나요. 사람이 n명이면 송금은 n − 1번을 넘지 않아요.</p>
+  <p>비결은 "누가 누구에게 빌렸나"를 따지지 않고 각자 얼마를 더 냈고 덜 냈는지만 보는 거예요. 받을 사람과 보낼 사람을 줄 세워서 차례로 맞추면 송금 횟수가 저절로 줄어요. 아래에서 그 방법과 함께 금액이 딱 떨어지지 않을 때 처리하는 요령까지 정리했어요.</p>
+  <nav class="toc" aria-label="이 글의 차례"><b>이 글의 차례</b><ol><li><a href="#s1">서운함은 대부분 '똑같이 나누기'에서 나와요</a></li><li><a href="#s2">여러 명이 결제하면 송금이 꼬여요</a></li><li><a href="#s3">숫자로 직접 따라가볼게요</a></li><li><a href="#s4">생일자 몫 빼고 나누기</a></li><li><a href="#s5">마지막 10원은 누가 내야 할까</a></li><li><a href="#s6">정산이 깔끔한 모임의 네 가지 습관</a></li><li><a href="#x1">숫자 두 개로 보는 나머지 처리</a></li><li><a href="#y1">송금할 때 메모 한 줄을 남겨요</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></nav>
 
   <h2 id="s1">서운함은 대부분 '똑같이 나누기'에서 나와요</h2>
   <p>N빵의 가장 큰 함정은 모두가 똑같이 먹고 마신 게 아닌데 똑같이 나눈다는 거예요. 술을 안 마시는 친구, 2차에 안 간 친구, 늦게 와서 반만 먹은 친구에게 총액 ÷ 인원은 조금 억울한 숫자예요.</p>
@@ -250,13 +248,17 @@ td:last-child,th:last-child{text-align:right}
   <p>12만 1천 원을 넷이 나누면 30,250원씩이라 깔끔하게 떨어져요. 그런데 10만 원을 셋이 나누면 33,333.33원이 돼서 어딘가에서 1원이 남아요. 더치페이 계산기는 이런 나머지를 한 사람에게 몰아서 <strong>33,334원 한 명, 33,333원 두 명</strong>처럼 합계가 정확히 맞게 나눠요. 송금 단위를 10원이나 100원으로 바꾸면 끝자리를 맞춘 금액으로 다시 계산해 줘요.</p>
   <p class="also">함께 읽으면 좋은 글과 도구: <a href="/dutch/">더치페이 계산기</a>, <a href="/blog/discount-rate/">할인율 계산</a>, <a href="/blog/simple-receipt/">간이영수증 한도</a></p>
 
+  <h2 id="y1">송금할 때 메모 한 줄을 남겨요</h2>
+  <p>정산 금액을 보낼 때는 받는 사람 통장에 남는 메모를 활용하세요. "12/20 저녁"처럼 날짜와 모임 이름만 적어 두면, 한 달 뒤에 통장을 보더라도 무슨 돈인지 바로 알 수 있어요. 여러 모임의 정산이 겹치는 연말에는 이 한 줄이 누가 아직 안 보냈는지 확인하는 기록이 돼요.</p>
+  <p>여러 번 나눠 보내야 한다면 메모에 "1/2", "2/2"처럼 순서를 적어 두는 것도 방법이에요. 받는 사람이 금액을 맞춰 보기가 쉬워져요.</p>
+
   <h2 id="faq">자주 묻는 질문</h2>
   <div class="faq">
     <details><summary>술 안 마신 사람은 어떻게 빼나요?</summary><p>술값처럼 일부만 먹은 항목은 따로 적고, 그 항목에 참여한 사람만 체크하면 그 사람들끼리만 나눠요. 나머지 음식값은 모두가 똑같이 나눠요.</p></details>
     <details><summary>여러 명이 나눠서 결제했으면요?</summary><p>각자 결제한 금액을 넣으면 누가 누구에게 얼마를 보내면 되는지 송금 횟수를 줄여서 정리돼요. 두 차례 모임이어도 한 번에 정산할 수 있어요.</p></details>
     <details><summary>정산 결과를 단톡방에 바로 보낼 수 있나요?</summary><p>결과 화면의 메시지 복사 버튼을 누르면 "누가 누구에게 얼마"가 정리된 문장이 복사돼서 그대로 붙여 넣으면 돼요.</p></details>
   </div>
-  <div class="srcbox"><b>이 글의 근거로 삼은 공식 자료</b><ul><li><a href="https://www.bok.or.kr" target="_blank" rel="noopener">한국은행 화폐 정보</a> · 동전·지폐 단위와 화폐 정보</li><li><a href="https://fine.fss.or.kr" target="_blank" rel="noopener">금융감독원 파인</a> · 간편송금 등 금융 서비스 이용 정보</li></ul><p>손안의도구 운영자가 공식 자료를 확인해 작성·검토했어요. 처음 올린 날 2026년 11월 2일 · 마지막으로 고친 날 2026년 12월 20일</p></div>
+  <div class="srcbox"><b>이 글의 근거로 삼은 공식 자료</b><ul><li><a href="https://www.bok.or.kr/portal/main/contents.do?menuNo=200017" target="_blank" rel="noopener">한국은행 현용화폐</a> · 동전·지폐 단위와 화폐 정보</li><li><a href="https://www.korean.go.kr/front/imprv/refineList.do?mn_id=158" target="_blank" rel="noopener">국립국어원 다듬은 말</a> · "더치페이" 대신 쓸 우리말</li></ul><p>손안의도구 운영자가 공식 자료를 확인해 작성·검토했어요. 처음 올린 날 2026년 11월 2일 · 마지막으로 고친 날 2026년 12월 20일</p></div>
 
   <!-- more:start -->
   <nav class="more" aria-label="이 주제의 다른 글"><b>이 주제의 다른 글</b><a href="/blog/salary-raise/"><span>생활 계산</span>연봉 5% 인상, 진짜 얼마나 오른 걸까?</a><a href="/blog/percent-point/"><span>생활 계산</span>금리 2%에서 3%, 1% 올랐다는 말이 틀린 이유</a><a href="/blog/anniversary-count/"><span>생활 계산</span>100일 이벤트, 하루 늦은 이유</a></nav>
