@@ -86,13 +86,18 @@ def fix_post(p, ps):
     orig = s
     # 이 주제의 다른 글 (이미 '관련 글과 도구'에 있는 글은 빼요)
     a = s.index('<article class="post">'); e = s.index("</article>", a)
-    nxt = s.find('<nav class="next"', a, e)
+    nxt = s.find('<nav class="next" aria-label="관련 글과 도구"', a, e)
+    if nxt < 0:
+        nxt = s.find('<nav class="next"', a, e)
     skip = set(re.findall(r'href="(/blog/[^"]+/)"', s[nxt:e])) if nxt > 0 else set()
     blk = more_block(p, ps, skip)
     s = re.sub(re.escape(MARK_A) + r".*?" + re.escape(MARK_B) + r"\n?\s*", "", s, flags=re.S)
     if blk:
         a = s.index('<article class="post">'); e = s.index("</article>", a)
-        at = s.find('<nav class="next"', a, e)
+        # 본문 중간에 '계산기 바로가기'가 있는 글도 있어서, 맨 아래 '관련 글과 도구' 상자 앞을 먼저 찾아요
+        at = s.find('<nav class="next" aria-label="관련 글과 도구"', a, e)
+        if at < 0:
+            at = s.find('<nav class="next"', a, e)
         if at < 0:
             at = s.find("<div data-comments", a, e)
         if at < 0:
