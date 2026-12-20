@@ -646,3 +646,61 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 .caladd:hover{color:var(--ink,#141518); border-color:currentColor}
 .koramt{margin-top:2px; font-size:12.5px; font-weight:700; line-height:1.5; color:var(--muted-ink,#63656B); font-variant-numeric:tabular-nums; letter-spacing:-.01em}
 .koramt:empty{display:none}
+/* 자세히 알아보기(도구 설명 보강)·글 FAQ·검토 상자 — 2026-12 */
+.deep{margin-top:56px}
+.deep>h2{margin:0 0 8px}
+.deep>.dlead{margin:0 0 4px; color:var(--muted); line-height:1.75}
+.deep h3{font-size:19px; font-weight:800; letter-spacing:-.03em; margin:34px 0 10px}
+.deep p,.deep li,.deep dd{line-height:1.75}
+.deep p{margin:0 0 12px}
+.deep .din{margin:0; display:grid; gap:10px}
+.deep .din>div{background:var(--surface,#fff); border:1px solid var(--line,#E7E8EB); border-radius:16px; padding:12px 16px}
+.deep .din dt{font-weight:800; margin:0 0 2px}
+.deep .din dd{margin:0; color:var(--muted)}
+@media (min-width:720px){.deep .din{grid-template-columns:repeat(2,1fr)}}
+.deep .dex{background:var(--surface,#fff); border:1px solid var(--line,#E7E8EB); border-radius:18px; padding:14px 18px; margin:0 0 12px}
+.deep .dex>b{display:block; margin-bottom:6px}
+.deep .dex ol{margin:0; padding-left:20px}
+.deep .dex li{font-variant-numeric:tabular-nums}
+.deep .dex .dres{margin:8px 0 0; font-weight:700}
+.deep .dtbl{overflow-x:auto; border:1px solid var(--line,#E7E8EB); border-radius:16px; background:var(--surface,#fff)}
+.deep .dtbl table{width:100%; border-collapse:collapse; font-size:14.5px; min-width:520px}
+.deep .dtbl th,.deep .dtbl td{padding:10px 12px; text-align:left; vertical-align:top; line-height:1.6}
+.deep .dtbl thead th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--field,#F1F2F4)}
+.deep .dtbl tbody tr+tr td{border-top:1px solid var(--line,#E7E8EB)}
+.deep .dlist{margin:0; padding-left:20px}
+.deep .dlist li+li{margin-top:6px}
+.deep .dsrc{margin:0; padding-left:20px}
+.deep .dsrc li+li{margin-top:6px}
+.deep .dsrc a,.post .srcbox a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+.deep .dchk{margin:18px 0 0; font-size:13.5px; color:var(--muted)}
+.post .faq{margin:8px 0 0}
+.post .faq details{border-top:1px solid var(--line,#E7E8EB); padding:14px 0}
+.post .faq details:last-child{border-bottom:1px solid var(--line,#E7E8EB)}
+.post .faq summary{cursor:pointer; font-weight:700; list-style:none; display:flex; justify-content:space-between; gap:16px}
+.post .faq summary::-webkit-details-marker{display:none}
+.post .faq summary::after{content:"+"; color:var(--muted); font-weight:500; font-size:20px; line-height:1}
+.post .faq details[open] summary::after{content:"\2212"}
+.post .faq details p{margin:10px 0 0}
+.post .srcbox{margin:28px 0 0; background:var(--surface,#fff); border:1px solid var(--line,#E7E8EB); border-radius:18px; padding:16px 18px; font-size:14.5px; line-height:1.7}
+.post .srcbox b{display:block; margin-bottom:4px}
+.post .srcbox ul{margin:6px 0 10px; padding-left:20px}
+.post .srcbox p{margin:0; color:var(--muted)}
+.hubx{margin-top:56px}
+.hubx h2{font-size:clamp(22px,3.6vw,28px); font-weight:800; letter-spacing:-.04em; margin:44px 0 12px}
+.hubx h3{font-size:18px; font-weight:800; margin:26px 0 8px}
+.hubx p,.hubx li{line-height:1.75}
+.hubx p{margin:0 0 12px}
+.hubx ul,.hubx ol{padding-left:20px; margin:0 0 12px}
+.hubx .dtbl{overflow-x:auto; border:1px solid var(--line,#E7E8EB); border-radius:16px; background:var(--surface,#fff); margin:0 0 12px}
+.hubx .dtbl table{width:100%; border-collapse:collapse; font-size:14.5px; min-width:480px}
+.hubx .dtbl th,.hubx .dtbl td{padding:10px 12px; text-align:left; vertical-align:top; line-height:1.6}
+.hubx .dtbl thead th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--field,#F1F2F4)}
+.hubx .dtbl tbody tr+tr td{border-top:1px solid var(--line,#E7E8EB)}
+.hubx .faq details{border-top:1px solid var(--line,#E7E8EB); padding:14px 0}
+.hubx .faq details:last-child{border-bottom:1px solid var(--line,#E7E8EB)}
+.hubx .faq summary{cursor:pointer; font-weight:700; list-style:none; display:flex; justify-content:space-between; gap:16px}
+.hubx .faq summary::-webkit-details-marker{display:none}
+.hubx .faq summary::after{content:"+"; color:var(--muted); font-weight:500; font-size:20px; line-height:1}
+.hubx .faq details[open] summary::after{content:"\2212"}
+.hubx .faq details p{margin:10px 0 0; color:var(--muted)}
