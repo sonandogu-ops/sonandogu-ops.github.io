@@ -28,7 +28,8 @@
 <link rel="canonical" href="https://sonandogu.com/blog/fair-draw/">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "당첨자 추첨, 뒷말 없이 하는 법", "datePublished": "2026-11-17", "dateModified": "2026-11-17", "author": {"@type": "Organization", "name": "손안의도구"}, "publisher": {"@type": "Organization", "name": "손안의도구"}, "mainEntityOfPage": "https://sonandogu.com/blog/fair-draw/", "image": "https://sonandogu.com/assets/og-fair-draw-post.jpg?v=20261117"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "당첨자 추첨, 뒷말 없이 하는 법", "datePublished": "2026-11-17", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "손안의도구"}, "publisher": {"@type": "Organization", "name": "손안의도구"}, "mainEntityOfPage": "https://sonandogu.com/blog/fair-draw/", "image": "https://sonandogu.com/assets/og-fair-draw-post.jpg?v=20261117"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "엑셀 RAND 함수로 뽑아도 공정한가요?", "acceptedAnswer": {"@type": "Answer", "text": "여러 사람이 같은 확률로 뽑히게 쓰면 큰 문제는 없어요. 다만 시트를 열 때마다 값이 바뀌어서 결과를 다시 확인하기 어렵고, 정렬을 잘못하면 결과가 바뀌기도 해요. 결과를 바로 기록해 두는 게 중요해요."}}, {"@type": "Question", "name": "추첨 결과를 증거로 남기려면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "화면을 녹화하거나, 뽑자마자 결과를 복사해 단톡방이나 공지에 올려 두세요. 손안의도구 랜덤 뽑기는 최근 결과 5개도 화면에 남아 있어요."}}, {"@type": "Question", "name": "로또 3등에 당첨되면 세금을 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "3등 당첨금은 회차마다 달라서 200만 원을 넘으면 22%를 떼요. 200만 원 이하면 세금이 없어요."}}]}</script>
 <style>:root{
   --bg:#F6F7F9; --surface:#FFFFFF; --ink:#141518; --muted:#6B6D73; --faint:#A3A5AA;
   --line:rgba(20,21,24,.08); --field:#EFF1F4; --orange:#FF5A1F; --orange2:#FF8A3D;
@@ -162,7 +163,7 @@ td:last-child,th:last-child{text-align:right}
 <link rel="stylesheet" href="/assets/comments.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/favorites.css?v=36">
+<link rel="stylesheet" href="/assets/favorites.css?v=37">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="손안의도구 블로그" href="/blog/rss.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "손안의도구", "item": "https://sonandogu.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://sonandogu.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "당첨자 추첨, 뒷말 없이 하는 법", "item": "https://sonandogu.com/blog/fair-draw/"}]}</script>
@@ -172,7 +173,7 @@ td:last-child,th:last-child{text-align:right}
 <div class="container"><article class="post">
   <div class="crumb"><a href="/blog/">블로그</a> / 모임 놀이</div>
   <h1>당첨자 추첨,<br>뒷말 없이 하는 법</h1>
-  <p class="meta pub"><time datetime="2026-11-17">2026년 11월 17일</time><span class="rt"> · 3분 읽기</span></p>
+  <p class="meta pub"><time datetime="2026-11-17">2026년 11월 17일</time><span class="upd"> · <time datetime="2026-12-20">2026년 12월 20일</time> 고침</span><span class="rt"> · 5분 읽기</span></p>
   <div class="tcard"><span class="tc-k">이 글의 도구</span><a href="/random/">랜덤 숫자 뽑기</a><span class="tc-d">번호 뽑기와 당첨자 추첨</span></div>
 
   <figure class="ill" aria-label="100명 중 3명을 뽑으면 누구든 당첨 확률은 3%">
@@ -191,7 +192,7 @@ td:last-child,th:last-child{text-align:right}
 
   <p>연말 송년회, 경품 추첨 순서가 돌아왔어요. 사회자가 이름을 부르자마자 뒤에서 "또 그 팀이야? 짠 거 아니야?" 하는 소리가 나와요. 분명 공평하게 뽑았는데도 이런 말이 나오면 분위기가 애매해져요.</p>
   <p>추첨에서 뒷말이 나오는 건 대부분 결과보다 <strong>과정이 안 보여서</strong>예요. 누가 뽑혀도 납득할 수 있도록 순서만 잘 정하면 훨씬 깔끔해져요.</p>
-  <nav class="toc" aria-label="이 글의 차례"><b>이 글의 차례</b><ol><li><a href="#s1">공정하다는 건, 모두가 같은 확률이라는 것</a></li><li><a href="#s2">뒷말 없는 추첨 순서</a></li><li><a href="#s3">등수가 여러 개이거나 응모를 여러 번 했다면</a></li><li><a href="#s4">로또 번호, 어떤 조합이든 확률은 같아요</a></li><li><a href="#s5">로또에 당첨되면 세금은 얼마나 뗄까</a></li><li><a href="#s6">자주 묻는 질문</a></li></ol></nav>
+  <nav class="toc" aria-label="이 글의 차례"><b>이 글의 차례</b><ol><li><a href="#s1">공정하다는 건, 모두가 같은 확률이라는 것</a></li><li><a href="#s2">뒷말 없는 추첨 순서</a></li><li><a href="#s3">등수가 여러 개이거나 응모를 여러 번 했다면</a></li><li><a href="#s4">로또 번호, 어떤 조합이든 확률은 같아요</a></li><li><a href="#s5">로또에 당첨되면 세금은 얼마나 뗄까</a></li><li><a href="#x1">경품 추첨, 숫자로 미리 알려 주기</a></li><li><a href="#x2">컴퓨터 난수는 믿을 수 있을까</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></nav>
 
   <h2 id="s1">공정하다는 건, 모두가 같은 확률이라는 것</h2>
   <p>100명 중 3명을 뽑는다면 누구든 당첨될 확률은 3%여야 해요. 명단 맨 앞에 있든 맨 뒤에 있든, 먼저 응모했든 나중에 했든 똑같아야 하죠. 종이 제비라면 섞는 사람의 손이, 엑셀 함수라면 쓰는 방법이 이 확률을 조금씩 흔들 수 있어요.</p>
@@ -225,11 +226,23 @@ td:last-child,th:last-child{text-align:right}
   </table></div>
   <p>3억 원을 넘는 부분에만 33%가 붙고, 3억 원까지는 22%예요. 그래서 1억 원에 당첨되면 세금은 약 2,200만 원, 10억 원이면 3억 원까지 6,600만 원에 나머지 7억 원의 33%인 2억 3,100만 원을 더해 약 2억 9,700만 원이에요. 당첨된 복권 한 장 값은 경비로 빼 줘서 실제로는 몇백 원 차이가 나요.</p>
 
-  <h2 id="s6">자주 묻는 질문</h2>
-  <p><strong>Q. 엑셀 RAND 함수로 뽑아도 공정한가요?</strong><br>여러 사람이 같은 확률로 뽑히게 쓰면 큰 문제는 없어요. 다만 시트를 열 때마다 값이 바뀌어서 결과를 다시 확인하기 어렵고, 정렬을 잘못하면 결과가 바뀌기도 해요. 결과를 바로 기록해 두는 게 중요해요.</p>
-  <p><strong>Q. 추첨 결과를 증거로 남기려면 어떻게 하나요?</strong><br>화면을 녹화하거나, 뽑자마자 결과를 복사해 단톡방이나 공지에 올려 두세요. 손안의도구 랜덤 뽑기는 최근 결과 5개도 화면에 남아 있어요.</p>
-  <p><strong>Q. 로또 3등에 당첨되면 세금을 내나요?</strong><br>3등 당첨금은 회차마다 달라서 200만 원을 넘으면 22%를 떼요. 200만 원 이하면 세금이 없어요.</p>
-  <p class="meta" style="margin-top:20px">이 글은 2026년 11월 기준이에요. 로또 확률은 6/45 방식 기준이고, 당첨금 세금은 지급할 때 떼는 금액이 최종 기준이니 정확한 금액은 지급 기관에서 확인하세요.</p>
+  <h2 id="x1">경품 추첨, 숫자로 미리 알려 주기</h2>
+  <p>참가자 120명 중 3명을 뽑는다면 한 사람이 당첨될 확률은 3 ÷ 120 = <strong>2.5%</strong>예요. 추첨 전에 이 숫자를 공지해 두면 결과가 나온 뒤에도 "왜 저 사람이냐"는 말이 줄어요. 중복 응모를 막으려면 이름 목록을 먼저 정리하고, 같은 사람이 두 번 들어갔는지 확인하세요. 같은 이름이 두 줄이면 당첨 확률도 두 배가 돼요.</p>
+  <p>당첨자 발표 때는 이름 일부를 가리고, 추첨 일시와 방법, 참가 인원을 함께 적어 두면 나중에 확인 요청이 와도 설명하기 쉬워요.</p>
+
+  <h2 id="x2">컴퓨터 난수는 믿을 수 있을까</h2>
+  <p>요즘 브라우저에는 예측하기 어려운 값을 만드는 <strong>보안 난수</strong> 기능이 들어 있어요. 운영체제가 모은 여러 신호를 바탕으로 만들어서 다음 숫자를 미리 알아낼 수 없고, 암호 키를 만들 때도 쓰여요. 손안의도구의 추첨 도구들은 모두 이 보안 난수를 쓰고, 범위를 바꿀 때 생기는 미세한 치우침까지 없애도록 계산해요.</p>
+  <p>그래도 추첨의 신뢰를 지키는 건 결국 절차예요. 추첨 화면을 녹화하거나 여러 사람이 보는 앞에서 한 번만 돌리고, 결과가 마음에 들지 않아도 다시 뽑지 않는 것. 이 두 가지만 지켜도 충분히 공정한 추첨이 돼요.</p>
+  <p class="also">함께 읽으면 좋은 글과 도구: <a href="/random/">랜덤 뽑기</a>, <a href="/party/lots/">제비뽑기</a>, <a href="/blog/random-decision/">결정이 어려울 때</a></p>
+
+  <h2 id="faq">자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>엑셀 RAND 함수로 뽑아도 공정한가요?</summary><p>여러 사람이 같은 확률로 뽑히게 쓰면 큰 문제는 없어요. 다만 시트를 열 때마다 값이 바뀌어서 결과를 다시 확인하기 어렵고, 정렬을 잘못하면 결과가 바뀌기도 해요. 결과를 바로 기록해 두는 게 중요해요.</p></details>
+    <details><summary>추첨 결과를 증거로 남기려면 어떻게 하나요?</summary><p>화면을 녹화하거나, 뽑자마자 결과를 복사해 단톡방이나 공지에 올려 두세요. 손안의도구 랜덤 뽑기는 최근 결과 5개도 화면에 남아 있어요.</p></details>
+    <details><summary>로또 3등에 당첨되면 세금을 내나요?</summary><p>3등 당첨금은 회차마다 달라서 200만 원을 넘으면 22%를 떼요. 200만 원 이하면 세금이 없어요.</p></details>
+  </div>
+  <div class="srcbox"><b>이 글의 근거로 삼은 공식 자료</b><ul><li><a href="https://developer.mozilla.org/ko/docs/Web/API/Crypto/getRandomValues" target="_blank" rel="noopener">MDN Web Docs · Crypto.getRandomValues()</a> · 브라우저 보안 난수의 동작 방식</li><li><a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener">W3C Web Cryptography API</a> · 보안 난수 생성 표준</li><li><a href="https://www.bokgwon.go.kr" target="_blank" rel="noopener">복권위원회</a> · 복권 당첨금과 세금 안내</li></ul><p>손안의도구 운영자가 공식 자료를 확인해 작성·검토했어요. 처음 올린 날 2026년 11월 17일 · 마지막으로 고친 날 2026년 12월 20일</p></div>
+  <p class="meta" style="margin-top:20px">이 글은 2026년 12월에 다시 확인한 내용이에요. 로또 확률은 6/45 방식 기준이고, 당첨금 세금은 지급할 때 떼는 금액이 최종 기준이니 정확한 금액은 지급 기관에서 확인하세요.</p>
 
   <!-- more:start -->
   <nav class="more" aria-label="이 주제의 다른 글"><b>이 주제의 다른 글</b><a href="/blog/team-name-ideas/"><span>모임 놀이</span>조 이름 추천: 조별과제 팀 이름, 공식 5가지로 바로 정하기</a><a href="/blog/yut-rules/"><span>전통 놀이</span>윷놀이 하다 싸우는 이유, 집집마다 규칙이 달라서예요</a><a href="/blog/manito-rules/"><span>모임 놀이</span>마니또, 종이 제비로 뽑으면 왜 자꾸 다시 뽑을까</a></nav>

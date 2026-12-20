@@ -373,7 +373,7 @@ footer .fl a:hover{color:var(--ink)}
 .fin .sch th:first-child,.fin .sch td:first-child{text-align:left}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=36">
+<link rel="stylesheet" href="/assets/favorites.css?v=37">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
@@ -394,7 +394,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
     <div class="crumb"><a href="/">전체 도구</a> / <a href="/#tax">세금·금융</a> / 대출 이자 계산기</div>
     <h1>대출 이자 계산기</h1>
     <p>대출금과 이자율, 기간만 넣으면 매달 갚을 돈과 총 이자를 바로 알려드려요. 원리금균등, 원금균등, 만기일시를 한눈에 비교할 수 있어요.</p>
-    <p class="chk">2026년 11월 점검 · 매달 같은 기간, 원 단위 반올림 기준</p>
+    <p class="chk">2026년 12월 점검 · 매달 같은 기간, 원 단위 반올림 기준</p>
   </section>
   <div class="work">
     <main>
@@ -456,6 +456,26 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <tbody><tr><td>연 3%</td><td><b>421,604원</b></td><td>51,777,476원</td></tr><tr><td>연 3.5%</td><td><b>449,045원</b></td><td>61,656,007원</td></tr><tr><td>연 4%</td><td><b>477,415원</b></td><td>71,869,605원</td></tr><tr><td>연 4.5%</td><td><b>506,685원</b></td><td>82,406,841원</td></tr><tr><td>연 5%</td><td><b>536,822원</b></td><td>93,255,588원</td></tr><tr><td>연 6%</td><td><b>599,551원</b></td><td>115,837,910원</td></tr></tbody>
     </table></div>
     <p class="pnote">이 계산기와 같은 방식(매달 같은 기간, 원 단위 반올림)으로 계산한 값이에요.</p>
+    <!-- deep:start -->
+    <div class="deep">
+    <h2>대출 상환 방식별 계산 원리</h2>
+    <p class="dlead">같은 1억 원을 같은 금리로 빌려도 갚는 방식에 따라 30년 동안 내는 이자가 6천만 원대에서 1억 3천만 원대까지 벌어져요. 세 방식이 어떻게 계산되는지 보면 차이가 왜 생기는지 바로 보여요.</p>
+    <h3>계산 원리</h3>
+    <p>매달 이자는 <strong>남은 원금 × 연 이율 ÷ 12</strong>예요. 모든 방식에 똑같이 적용되고, 차이는 원금을 언제 얼마나 갚느냐에서 생겨요.</p>
+    <p><strong>원리금균등</strong>은 매달 내는 돈(원금+이자)을 똑같이 맞춰요. 월 상환액 = 원금 × r × (1+r)ⁿ ÷ ((1+r)ⁿ − 1)이고 r은 월 이율, n은 개월 수예요. 초반에는 이자 비중이 크고 원금은 조금씩 줄어요.</p>
+    <p><strong>원금균등</strong>은 원금을 개월 수로 똑같이 나눠 갚고 이자를 더해요. 첫 달이 가장 많고 점점 줄어요. <strong>만기일시</strong>는 매달 이자만 내고 마지막 달에 원금을 한꺼번에 갚아요. 원금이 줄지 않으니 총 이자가 가장 커요.</p>
+    <h3>입력값 설명</h3><dl class="din"><div><dt>대출금</dt><dd>빌리는 원금이에요.</dd></div><div><dt>연 이자율</dt><dd>은행이 안내한 연 금리(%)예요. 변동금리라면 현재 금리로 넣고 대략 보면 돼요.</dd></div><div><dt>기간</dt><dd>갚는 전체 기간이에요. 거치기간을 포함해요.</dd></div><div><dt>거치기간</dt><dd>이자만 내는 기간이에요. 끝나면 남은 기간 동안 원금을 갚기 시작해요.</dd></div></dl>
+    <h3>실제 숫자로 따라 해 보기</h3>
+    <div class="dex"><b>예시 1. 1억 원, 연 4.5%, 30년, 원리금균등</b><ol><li>월 이율 = 4.5% ÷ 12 = 0.375%</li><li>첫 달 이자 = 100,000,000 × 0.375% = 375,000원</li><li>월 상환액 = 506,685원 → 첫 달 원금 131,685원</li></ol><p class="dres">30년 동안 총 이자는 82,406,841원이에요.</p></div>
+    <div class="dex"><b>예시 2. 같은 조건, 원금균등</b><ol><li>매달 원금 = 100,000,000 ÷ 360 ≈ 277,778원</li><li>첫 달 = 277,778 + 375,000 = 652,778원</li><li>마지막 달은 278,739원까지 줄어요</li></ol><p class="dres">총 이자는 67,687,447원으로 원리금균등보다 약 1,472만 원 적어요.</p></div>
+    <div class="dex"><b>예시 3. 3,000만 원, 연 5%, 3년, 원리금균등</b><ol><li>월 이율 ≈ 0.4167%, 첫 달 이자 125,000원</li><li>월 상환액 899,127원</li></ol><p class="dres">3년 총 이자는 2,368,570원이에요. 거치 1년을 넣은 1억 원 대출은 거치 중 월 375,000원, 이후 월 514,993원을 내요.</p></div>
+    <h3>상황별로 이렇게 써요</h3><div class="dtbl"><table><thead><tr><th>상황</th><th>어울리는 방식</th><th>이유</th></tr></thead><tbody><tr><td>초기 부담을 줄이고 싶음</td><td>원리금균등</td><td>매달 금액이 일정해요</td></tr><tr><td>총 이자를 줄이고 싶음</td><td>원금균등</td><td>원금이 빨리 줄어요</td></tr><tr><td>단기 대출·곧 목돈 들어옴</td><td>만기일시</td><td>중도상환 계획이 있을 때</td></tr><tr><td>입주 전 자금 공백</td><td>거치 후 원리금균등</td><td>거치 기간 이자가 붙어요</td></tr><tr><td>여윳돈 생기면 상환</td><td>어느 방식이든</td><td>중도상환수수료 확인</td></tr></tbody></table></div>
+    <h3>흔한 실수와 주의할 점</h3><ul class="dlist"><li>월 이율을 연 이율 그대로 곱하면 이자가 12배로 나와요. 꼭 12로 나눠 주세요.</li><li>거치기간은 원금이 줄지 않아 총 이자가 늘어요. 예시처럼 1년 거치만으로 총 이자가 약 131만 원 늘어요.</li><li>은행 상환표와 몇 원씩 다를 수 있어요. 은행마다 일 단위 이자 계산이나 끝자리 처리 방식이 달라서예요.</li><li>변동금리 대출은 금리가 바뀌는 시점부터 상환액이 달라져요. 금리를 바꿔 넣어 보며 최악의 경우를 확인해 두세요.</li></ul>
+    <h3>근거와 공식 출처</h3><ul class="dsrc"><li><a href="https://fine.fss.or.kr" target="_blank" rel="noopener">금융감독원 금융소비자 정보포털 파인</a> · 대출 금리 비교와 상환 방식 설명</li><li><a href="https://portal.kfb.or.kr" target="_blank" rel="noopener">은행연합회 소비자포털</a> · 은행별 대출 금리 공시</li><li><a href="https://www.bok.or.kr" target="_blank" rel="noopener">한국은행 기준금리</a> · 기준금리 결정 내역</li></ul>
+    <p class="dchk">2026년 12월에 손안의도구 운영자가 위 공식 자료와 계산 결과를 다시 확인해 정리했어요. 법령이나 기준이 바뀌면 이 페이지도 함께 고쳐요.</p>
+    <div class="rel"><b>함께 보면 좋은 도구와 글</b><a href="/savings/">적금·예금 이자 계산기 →</a><a href="/rent-convert/">전월세 전환 계산기 →</a><a href="/blog/loan-repayment/">원리금균등과 원금균등 비교 →</a><a href="/percent/">퍼센트 계산기 →</a></div>
+    </div>
+    <!-- deep:end -->
     <div class="faq">
       <h2>자주 묻는 질문</h2>
       <details><summary>원리금균등과 원금균등 중 뭐가 유리한가요?</summary><p>같은 조건이면 총 이자는 원금균등이 적어요. 원금을 앞에서부터 많이 갚아 이자가 붙는 원금이 빨리 줄기 때문이에요. 대신 첫 달 부담이 커서, 매달 같은 금액이 편하거나 초반 여유가 적다면 원리금균등을 많이 골라요.</p></details><details><summary>매달 갚는 돈은 어떻게 계산하나요?</summary><p>원리금균등은 대출금 × 월 이율 × (1+월 이율)^개월 ÷ ((1+월 이율)^개월 − 1)로 구해요. 월 이율은 연 이율을 12로 나눈 값이에요. 1억 원을 연 5%, 30년 원리금균등으로 빌리면 매달 약 536,822원이에요.</p></details><details><summary>거치 기간은 뭔가요?</summary><p>원금은 갚지 않고 이자만 내는 기간이에요. 거치 기간 동안은 부담이 적지만 원금이 그대로라 총 이자가 늘고, 끝난 뒤에는 남은 기간 안에 원금을 갚아야 해서 매달 갚는 돈이 커져요.</p></details><details><summary>은행에서 받은 상환표와 금액이 조금 다른 이유는요?</summary><p>은행은 이자를 날짜 수로 일할 계산하거나, 원 단위를 버리거나 올리는 방식이 조금씩 달라요. 이 계산기는 매달 같은 기간이라고 보고 원 단위로 반올림해서, 실제 상환표와 몇 원에서 몇백 원 차이가 날 수 있어요.</p></details><details><summary>변동금리 대출도 계산할 수 있나요?</summary><p>지금 이자율로 끝까지 간다고 가정한 값이에요. 변동금리는 금리가 바뀔 때마다 남은 원금과 기간으로 다시 계산되니, 금리가 바뀐 시점의 남은 원금을 넣어 다시 계산해 보세요.</p></details><details><summary>입력한 금액은 저장되나요?</summary><p>다음에 다시 쓰기 편하도록 이 기기의 브라우저에만 저장돼요. 서버로는 보내지 않아요.</p></details>

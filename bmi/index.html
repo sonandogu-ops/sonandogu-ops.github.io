@@ -384,7 +384,7 @@ footer .fl a:hover{color:var(--ink)}
 .fin .gauge{padding-top:24px}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=36">
+<link rel="stylesheet" href="/assets/favorites.css?v=37">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
@@ -405,7 +405,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
     <div class="crumb"><a href="/">전체 도구</a> / <a href="/#life">생활 계산</a> / BMI 계산기</div>
     <h1>BMI 계산기</h1>
     <p>키와 몸무게만 넣으면 BMI와 비만도, 내 키에 맞는 적정 체중을 바로 알려드려요. 허리둘레를 넣으면 복부비만도 함께 봐 드려요.</p>
-    <p class="chk">2026년 11월 점검 · 대한비만학회 비만 진료지침 · WHO 기준</p>
+    <p class="chk">2026년 12월 점검 · 대한비만학회 비만 진료지침 · WHO 기준</p>
   </section>
   <div class="work">
     <main>
@@ -473,6 +473,28 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <div class="f"><h3>근육량이 많다면</h3><p>BMI는 근육과 지방을 구분하지 못해요. 운동을 꾸준히 해 근육이 많은 사람은 BMI가 높게 나올 수 있어요.</p></div>
       <div class="f"><h3>참고용으로</h3><p>BMI는 비만을 가늠하는 간단한 지표예요. 건강 상태가 걱정된다면 건강검진 결과와 함께 의사와 상의하세요.</p></div>
     </div>
+    <!-- deep:start -->
+    <div class="deep">
+    <h2>BMI를 계산하고 읽는 법</h2>
+    <p class="dlead">BMI는 몸무게를 키의 제곱으로 나눈 단순한 숫자예요. 계산은 쉽지만 기준표가 나라마다 다르고, 근육량은 반영하지 못해서 읽는 법을 함께 알아야 해요.</p>
+    <h3>계산 원리</h3>
+    <p><strong>BMI = 몸무게(kg) ÷ 키(m)²</strong>이에요. 키 170cm, 몸무게 68kg이면 68 ÷ (1.7 × 1.7) = 23.53이고, 소수점 첫째 자리로 반올림해 23.5로 보여드려요.</p>
+    <p>대한비만학회 기준은 18.5 미만 저체중, 18.5~22.9 정상, 23~24.9 비만 전단계, 25 이상부터 1~3단계 비만이에요. WHO 기준은 정상이 24.9까지, 25부터 과체중이에요. 아시아인은 같은 BMI에서도 대사질환 위험이 높아 기준이 더 엄격해요.</p>
+    <p>정상 체중 범위는 정상 BMI의 위아래 끝값에 키의 제곱을 곱해 구해요. 허리둘레를 넣으면 남성 90cm, 여성 85cm 이상을 복부비만으로 함께 알려드려요.</p>
+    <h3>입력값 설명</h3><dl class="din"><div><dt>키 · 몸무게</dt><dd>cm와 kg으로 넣어요.</dd></div><div><dt>기준</dt><dd>대한비만학회(국내) 또는 WHO 기준을 골라요.</dd></div><div><dt>성별 · 허리둘레(선택)</dt><dd>복부비만 판정과 표준체중 계산에 써요.</dd></div></dl>
+    <h3>실제 숫자로 따라 해 보기</h3>
+    <div class="dex"><b>예시 1. 남성 170cm, 68kg, 국내 기준</b><ol><li>1.7² = 2.89</li><li>68 ÷ 2.89 = 23.53 → 23.5</li><li>정상 범위 = 18.5 × 2.89 ~ 22.9 × 2.89</li></ol><p class="dres">비만 전단계예요. 정상 체중은 53.5~66.1kg이라 1.9kg 정도 위에 있어요.</p></div>
+    <div class="dex"><b>예시 2. 여성 160cm, 62kg, 허리 86cm</b><ol><li>62 ÷ 2.56 = 24.2</li><li>허리 86cm ≥ 85cm</li></ol><p class="dres">BMI는 비만 전단계, 허리둘레로는 복부비만이에요.</p></div>
+    <div class="dex"><b>예시 3. 남성 175cm, 80kg, WHO 기준</b><ol><li>80 ÷ 3.0625 = 26.1</li></ol><p class="dres">WHO 기준 과체중이에요. 국내 기준이면 1단계 비만으로 분류돼요.</p></div>
+    <h3>기준표 비교</h3><div class="dtbl"><table><thead><tr><th>BMI</th><th>대한비만학회</th><th>WHO</th></tr></thead><tbody><tr><td>18.5 미만</td><td>저체중</td><td>저체중</td></tr><tr><td>18.5~22.9</td><td>정상</td><td>정상</td></tr><tr><td>23~24.9</td><td>비만 전단계</td><td>정상</td></tr><tr><td>25~29.9</td><td>1단계 비만</td><td>과체중</td></tr><tr><td>30~34.9</td><td>2단계 비만</td><td>1단계 비만</td></tr><tr><td>35 이상</td><td>3단계 비만</td><td>2단계 이상</td></tr></tbody></table></div>
+    <p style="margin-top:12px">국내 기준이 WHO보다 엄격한 이유는 한국인을 포함한 아시아인이 서양인보다 낮은 BMI에서도 당뇨병, 고혈압 같은 대사질환 위험이 커진다는 연구 결과 때문이에요. 그래서 같은 사람이라도 국내 기준으로는 비만 전단계, WHO 기준으로는 정상이 나올 수 있어요. 건강검진 결과지와 비교할 때는 결과지가 어느 기준을 썼는지 먼저 확인하세요.</p>
+    <p style="margin-top:12px">체중 목표를 잡을 때는 한 번에 정상 범위 끝까지 내려가려 하기보다, 지금 체중의 5~10%를 몇 달에 걸쳐 줄이는 걸 첫 목표로 삼는 경우가 많아요. 이 계산기가 보여주는 정상 범위와의 차이는 방향을 잡는 참고값으로만 써 주세요.</p>
+    <h3>흔한 실수와 주의할 점</h3><ul class="dlist"><li>근육이 많은 운동선수는 BMI가 높게 나와도 체지방은 적을 수 있어요. 허리둘레나 체성분 검사와 함께 보세요.</li><li>성장기 어린이와 청소년은 성인 BMI 기준표가 아니라 성별·연령별 성장도표 백분위로 판단해요.</li><li>임신 중이거나 질환이 있다면 BMI만으로 체중 목표를 정하지 말고 의료진과 상의하세요.</li></ul>
+    <h3>근거와 공식 출처</h3><ul class="dsrc"><li><a href="https://general.kosso.or.kr" target="_blank" rel="noopener">대한비만학회</a> · 비만 진료지침과 진단 기준</li><li><a href="https://www.who.int" target="_blank" rel="noopener">세계보건기구(WHO)</a> · BMI 분류 기준</li><li><a href="https://health.kdca.go.kr" target="_blank" rel="noopener">질병관리청 국가건강정보포털</a> · 비만과 건강 체중 정보</li></ul>
+    <p class="dchk">2026년 12월에 손안의도구 운영자가 위 공식 자료와 계산 결과를 다시 확인해 정리했어요. 법령이나 기준이 바뀌면 이 페이지도 함께 고쳐요.</p>
+    <div class="rel"><b>함께 보면 좋은 도구와 글</b><a href="/age/">만 나이 계산기 →</a><a href="/percent/">퍼센트 계산기 →</a><a href="/blog/bmi-healthy-weight/">BMI와 건강 체중 →</a><a href="/date/">날짜 계산기 →</a></div>
+    </div>
+    <!-- deep:end -->
     <div class="faq">
       <h2>자주 묻는 질문</h2>
       <details><summary>BMI는 어떻게 계산하나요?</summary><p>몸무게(kg)를 키(m)의 제곱으로 나눠요. 키 170cm, 몸무게 65kg이면 65 ÷ (1.7 × 1.7) = 22.5예요. 이 계산기는 소수점 첫째 자리까지 보여드려요.</p></details><details><summary>한국 기준과 WHO 기준은 왜 다른가요?</summary><p>대한비만학회는 한국인이 같은 BMI에서도 당뇨병, 고혈압 같은 질환 위험이 높다는 연구를 바탕으로 기준을 더 낮게 잡았어요. 한국 기준은 23부터 비만 전단계, 25부터 비만이고, WHO 기준은 25부터 과체중, 30부터 비만이에요.</p></details><details><summary>적정 체중은 어떻게 정하나요?</summary><p>내 키에서 BMI가 정상 범위에 드는 몸무게예요. 대한비만학회 기준으로는 BMI 18.5~22.9라서, 키 170cm라면 약 53.5kg에서 66.1kg 사이예요.</p></details><details><summary>표준 체중은 적정 체중과 무엇이 다른가요?</summary><p>표준 체중은 정상 범위 안에서 기준이 되는 한 값이에요. 이 계산기는 흔히 쓰는 방식대로 키(m)의 제곱에 남자는 22, 여자는 21을 곱해서 구해요. 키 170cm 남자라면 63.6kg이에요.</p></details><details><summary>BMI가 정상인데 허리둘레는 왜 보나요?</summary><p>BMI는 몸 전체 무게만 보기 때문에 배에 지방이 몰린 경우를 놓칠 수 있어요. 대한비만학회는 허리둘레가 남자 90cm, 여자 85cm 이상이면 복부비만으로 봐요. 허리둘레를 넣으면 함께 판정해 드려요.</p></details><details><summary>근육이 많은 사람도 비만으로 나오나요?</summary><p>그럴 수 있어요. BMI는 근육과 지방을 구분하지 못해서 운동을 많이 해 근육량이 많은 사람은 실제보다 높게 나와요. 정확한 체성분은 인바디 같은 체성분 검사로 확인하세요.</p></details><details><summary>입력한 값은 저장되나요?</summary><p>다음에 다시 쓰기 편하도록 이 기기의 브라우저에만 저장돼요. 서버로는 보내지 않아요.</p></details>

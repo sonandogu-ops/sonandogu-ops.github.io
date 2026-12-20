@@ -350,7 +350,7 @@ footer .fl a:hover{color:var(--ink)}
 .disp .fn{margin:10px 0 0; font-size:12.5px; line-height:1.65; color:var(--muted)}
 </style>
 <link rel="stylesheet" href="/assets/comments.css?v=5">
-<link rel="stylesheet" href="/assets/favorites.css?v=36">
+<link rel="stylesheet" href="/assets/favorites.css?v=37">
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
@@ -371,7 +371,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
     <div class="crumb"><a href="/">전체 도구</a> / <a href="/#work">급여·근로</a> / 퇴직금 계산기</div>
     <h1>퇴직금 계산기</h1>
     <p>입사일과 마지막 근무일, 퇴직 전 3개월 임금을 넣으면 퇴직금과 세후 예상액, 지급기한까지 알려드려요.</p>
-    <p class="chk">2026년 11월 점검 · 근로자퇴직급여 보장법과 소득세법(퇴직소득세) 기준</p>
+    <p class="chk">2026년 12월 점검 · 근로자퇴직급여 보장법과 소득세법(퇴직소득세) 기준</p>
   </section>
   <div class="work">
     <main>
@@ -437,6 +437,26 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <tbody><tr><td>250만원</td><td>3년</td><td><b>7,336,956원</b></td><td>61,680원</td><td>7,275,276원</td></tr><tr><td>300만원</td><td>3년</td><td><b>8,804,347원</b></td><td>100,430원</td><td>8,703,917원</td></tr><tr><td>300만원</td><td>5년</td><td><b>14,673,913원</b></td><td>167,380원</td><td>14,506,533원</td></tr><tr><td>400만원</td><td>5년</td><td><b>19,565,217원</b></td><td>296,510원</td><td>19,268,707원</td></tr><tr><td>400만원</td><td>10년</td><td><b>39,130,434원</b></td><td>461,040원</td><td>38,669,394원</td></tr><tr><td>500만원</td><td>10년</td><td><b>48,913,043원</b></td><td>719,300원</td><td>48,193,743원</td></tr><tr><td>500만원</td><td>20년</td><td><b>97,826,086원</b></td><td>1,174,600원</td><td>96,651,486원</td></tr><tr><td>700만원</td><td>20년</td><td><b>136,956,521원</b></td><td>3,209,120원</td><td>133,747,401원</td></tr></tbody>
     </table></div>
     <p class="pnote">실제 퇴직금은 퇴직 시기의 3개월 일수, 상여금, 연차수당, 통상임금에 따라 달라질 수 있어요.</p>
+    <!-- deep:start -->
+    <div class="deep">
+    <h2>퇴직금, 평균임금부터 세금까지 순서대로</h2>
+    <p class="dlead">퇴직금은 "1년에 한 달 치"라고 흔히 말하지만, 실제로는 퇴직 직전 3개월의 임금과 정확한 재직 일수로 계산해요. 계산기가 쓰는 식을 단계별로 풀어 볼게요.</p>
+    <h3>계산 원리</h3>
+    <p>먼저 <strong>1일 평균임금</strong>을 구해요. 퇴직일 전 3개월 동안 받은 임금 총액에, 1년 치 상여금과 연차수당의 3/12을 더한 뒤 그 3개월의 달력 일수(보통 89~92일)로 나눠요.</p>
+    <p>평균임금이 통상임금보다 낮으면 통상임금을 써요. 통상임금은 월 통상임금 ÷ 209시간 × 8시간으로 1일 금액을 구해요. 이렇게 정한 1일 금액에 <strong>30일 × 재직일수 ÷ 365</strong>를 곱하면 퇴직금이에요.</p>
+    <p>퇴직금에는 퇴직소득세가 붙어요. 근속연수공제와 환산급여공제를 차례로 빼고 세율을 곱한 뒤 다시 근속연수로 나누는 방식이라, 같은 금액이어도 오래 일할수록 세금이 크게 줄어요. 지방소득세는 퇴직소득세의 10%예요.</p>
+    <h3>입력값 설명</h3><dl class="din"><div><dt>입사일 · 마지막 근무일</dt><dd>퇴직일은 마지막 근무일의 다음 날이에요. 재직일수는 입사일부터 마지막 근무일까지예요.</dd></div><div><dt>최근 3개월 임금</dt><dd>퇴직 직전 3개월 동안 받은 세전 임금 합계예요. 월급이 같다면 월급만 넣고 계산기에 맡겨도 돼요.</dd></div><div><dt>연간 상여금 · 연차수당</dt><dd>지난 1년 동안 받은 금액이에요. 3/12만 평균임금에 들어가요.</dd></div><div><dt>월 통상임금(선택)</dt><dd>기본급과 고정수당의 합이에요. 평균임금보다 높으면 이 값으로 계산해요.</dd></div></dl>
+    <h3>실제 숫자로 따라 해 보기</h3>
+    <div class="dex"><b>예시 1. 2023년 3월 2일 입사, 2026년 12월 31일까지 근무, 월급 300만 원</b><ol><li>퇴직일 2027년 1월 1일, 재직일수 1,401일</li><li>3개월 임금 9,000,000원 ÷ 92일 = 1일 평균임금 97,826원</li><li>퇴직금 = 97,826 × 30 × 1,401 ÷ 365 ≈ 11,264,740원</li><li>퇴직소득세 110,350원 + 지방소득세 11,030원</li></ol><p class="dres">세전 11,264,740원, 세금을 떼면 약 11,143,360원을 받아요.</p></div>
+    <div class="dex"><b>예시 2. 같은 퇴직일, 2021년 1월 4일 입사, 월급 400만 원, 상여금 연 400만 원, 연차수당 60만 원</b><ol><li>평균임금 = (12,000,000 + 4,000,000 × 3/12 + 600,000 × 3/12) ÷ 92 ≈ 142,935원</li><li>재직일수 2,188일 → 퇴직금 ≈ 25,704,764원</li><li>퇴직소득세 352,910원 + 지방소득세 35,290원</li></ol><p class="dres">상여금과 연차수당을 빼먹으면 평균임금이 줄어 퇴직금이 수십만 원 적게 나와요.</p></div>
+    <div class="dex"><b>예시 3. 딱 1년 일한 경우(2025년 12월 1일~2026년 11월 30일), 월급 220만 원</b><ol><li>재직일수 365일, 3개월 일수 91일</li><li>평균임금 = 6,600,000 ÷ 91 ≈ 72,527원 → 퇴직금 ≈ 2,175,824원</li></ol><p class="dres">1년을 채워야 받을 수 있어서, 하루만 모자라도 퇴직금이 생기지 않아요.</p></div>
+    <h3>상황별로 이렇게 써요</h3><div class="dtbl"><table><thead><tr><th>상황</th><th>확인할 것</th><th>계산기 입력</th></tr></thead><tbody><tr><td>퇴사 전 월급이 올랐다</td><td>인상된 3개월 임금이 들어가는지</td><td>최근 3개월 실제 지급액</td></tr><tr><td>육아휴직 후 퇴사</td><td>휴직 기간은 평균임금 계산에서 빼요</td><td>휴직 전 3개월 임금으로</td></tr><tr><td>퇴직연금(DC형) 가입</td><td>회사가 매년 적립한 돈이 퇴직금이에요</td><td>DB형만 이 계산과 같아요</td></tr><tr><td>주 15시간 미만 근무</td><td>퇴직금 대상이 아니에요</td><td>알바 급여 계산기로 확인</td></tr><tr><td>퇴사 후 실업급여 신청</td><td>퇴직금과 별개로 받아요</td><td>실업급여 계산기로 이어서</td></tr></tbody></table></div>
+    <h3>흔한 실수와 주의할 점</h3><ul class="dlist"><li>마지막 근무일과 퇴직일을 같은 날로 넣으면 재직일수가 하루 늘어요. 퇴직일은 마지막 근무일의 다음 날이에요.</li><li>3개월 임금에 세후 금액을 넣으면 퇴직금이 줄어요. 공제 전 금액을 넣어 주세요.</li><li>연봉에 퇴직금이 포함됐다는 계약은 원칙적으로 퇴직금을 미리 준 것으로 인정되지 않아요. 분쟁이 있으면 고용노동부에 상담해 보세요.</li><li>퇴직금은 퇴직일부터 14일 안에 받아야 해요. 늦어지면 연 20%의 지연이자가 붙을 수 있어요.</li></ul>
+    <h3>근거와 공식 출처</h3><ul class="dsrc"><li><a href="https://www.law.go.kr/법령/근로자퇴직급여보장법" target="_blank" rel="noopener">근로자퇴직급여 보장법</a> · 퇴직금 지급 요건과 14일 지급 기한</li><li><a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener">근로기준법 제2조(평균임금)</a> · 평균임금의 정의</li><li><a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부 퇴직금 계산</a> · 퇴직금 모의계산과 상담</li><li><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청 퇴직소득세</a> · 퇴직소득 과세표준과 세액 계산</li></ul>
+    <p class="dchk">2026년 12월에 손안의도구 운영자가 위 공식 자료와 계산 결과를 다시 확인해 정리했어요. 법령이나 기준이 바뀌면 이 페이지도 함께 고쳐요.</p>
+    <div class="rel"><b>함께 보면 좋은 도구와 글</b><a href="/unemployment/">실업급여 계산기 →</a><a href="/leave/">연차 계산기 →</a><a href="/blog/severance-pay/">퇴직금 계산법 정리 →</a><a href="/salary/">연봉 실수령액 계산기 →</a></div>
+    </div>
+    <!-- deep:end -->
     <div class="faq">
       <h2>자주 묻는 질문</h2>
       <details><summary>퇴직금은 어떻게 계산하나요?</summary><p>"1일 평균임금 × 30일 × (재직일수 ÷ 365)"로 계산해요. 1일 평균임금은 퇴직 전 3개월 동안 받은 임금 총액을 그 기간의 총 일수(89~92일)로 나눈 금액이에요. 근속 1년마다 약 30일분의 평균임금을 받는다고 보면 돼요.</p></details>
