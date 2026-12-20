@@ -692,15 +692,15 @@ html .cat .ic svg[fill="#fff"],html .nt .nt-i svg[fill="#fff"]{fill:currentColor
 .hubx p,.hubx li{line-height:1.75}
 .hubx p{margin:0 0 12px}
 .hubx ul,.hubx ol{padding-left:20px; margin:0 0 12px}
-.hubx .dtbl{overflow-x:auto; border:1px solid var(--line,#E7E8EB); border-radius:16px; background:var(--surface,#fff); margin:0 0 12px}
-.hubx .dtbl table{width:100%; border-collapse:collapse; font-size:14.5px; min-width:480px}
-.hubx .dtbl th,.hubx .dtbl td{padding:10px 12px; text-align:left; vertical-align:top; line-height:1.6}
-.hubx .dtbl thead th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--field,#F1F2F4)}
-.hubx .dtbl tbody tr+tr td{border-top:1px solid var(--line,#E7E8EB)}
-.hubx .faq details{border-top:1px solid var(--line,#E7E8EB); padding:14px 0}
-.hubx .faq details:last-child{border-bottom:1px solid var(--line,#E7E8EB)}
-.hubx .faq summary{cursor:pointer; font-weight:700; list-style:none; display:flex; justify-content:space-between; gap:16px}
-.hubx .faq summary::-webkit-details-marker{display:none}
-.hubx .faq summary::after{content:"+"; color:var(--muted); font-weight:500; font-size:20px; line-height:1}
-.hubx .faq details[open] summary::after{content:"\2212"}
-.hubx .faq details p{margin:10px 0 0; color:var(--muted)}
+.hubx .dtbl,.doc .dtbl{overflow-x:auto; border:1px solid var(--line,#E7E8EB); border-radius:16px; background:var(--surface,#fff); margin:0 0 12px}
+.hubx .dtbl table,.doc .dtbl table{width:100%; border-collapse:collapse; font-size:14.5px; min-width:480px}
+.hubx .dtbl th,.hubx .dtbl td,.doc .dtbl th,.doc .dtbl td{padding:10px 12px; text-align:left; vertical-align:top; line-height:1.6}
+.hubx .dtbl thead th,.doc .dtbl thead th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--field,#F1F2F4)}
+.hubx .dtbl tbody tr+tr td,.doc .dtbl tbody tr+tr td{border-top:1px solid var(--line,#E7E8EB)}
+.hubx .faq details,.doc .faq details{border-top:1px solid var(--line,#E7E8EB); padding:14px 0}
+.hubx .faq details:last-child,.doc .faq details:last-child{border-bottom:1px solid var(--line,#E7E8EB)}
+.hubx .faq summary,.doc .faq summary{cursor:pointer; font-weight:700; list-style:none; display:flex; justify-content:space-between; gap:16px}
+.hubx .faq summary::-webkit-details-marker,.doc .faq summary::-webkit-details-marker{display:none}
+.hubx .faq summary::after,.doc .faq summary::after{content:"+"; color:var(--muted); font-weight:500; font-size:20px; line-height:1}
+.hubx .faq details[open] summary::after,.doc .faq details[open] summary::after{content:"\2212"}
+.hubx .faq details p,.doc .faq details p{margin:10px 0 0; color:var(--muted)}
