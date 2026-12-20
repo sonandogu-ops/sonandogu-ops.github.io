@@ -368,6 +368,7 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
     <div class="crumb"><a href="/">전체 도구</a> / <a href="/#doc">글·문서</a> / 글자수 세기</div>
     <h1>글자수 세기</h1>
     <p>글을 붙여넣으면 공백 포함·제외 글자수와 바이트를 바로 세어줘요. 자기소개서 글자수 제한까지 남은 글자 수를 한눈에 보세요.</p>
+    <p class="chk">2026년 12월 점검 · 공백 포함·제외, UTF-8·2바이트 기준</p>
   </section>
   <div class="work">
     <main>
@@ -425,6 +426,26 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
       <div class="f"><h3>남은 글자가 적을 때</h3><p>접속사와 군더더기 표현("~라고 생각합니다", "매우", "정말")을 먼저 줄여 보세요. 의미는 그대로인데 글자는 꽤 줄어요. 제한의 거의 끝까지 채우는 편이 성의 있어 보인다는 얘기도 많아요.</p></div>
       <div class="f"><h3>붙여넣기 주의</h3><p>워드나 메신저에서 복사하면 눈에 안 보이는 공백이나 줄바꿈이 섞이기도 해요. 숫자가 이상하게 크면 "공백 정리"를 눌러 연속된 공백과 빈 줄을 정리해 보세요.</p></div>
     </div>
+    <!-- deep:start -->
+    <div class="deep">
+    <h2>글자수와 바이트, 어떻게 세나요</h2>
+    <p class="dlead">자기소개서는 "공백 포함 1,000자", 문자 메시지는 "90바이트"처럼 곳마다 세는 기준이 달라요. 이 도구가 쓰는 기준을 하나씩 정리했어요.</p>
+    <h3>계산 원리</h3>
+    <p><strong>공백 포함</strong>은 띄어쓰기와 줄바꿈까지 모든 글자를 세요. 줄바꿈은 기본으로 1자이고, 윈도우 방식(CRLF)을 켜면 2자로 세요. 일부 채용 사이트가 줄바꿈을 2자로 세기 때문이에요.</p>
+    <p><strong>공백 제외</strong>는 띄어쓰기, 탭, 줄바꿈을 모두 빼고 세요. 이모지나 결합 문자도 눈에 보이는 한 글자를 1자로 세도록 유니코드 단위로 처리해요.</p>
+    <p><strong>바이트</strong>는 두 가지로 보여드려요. UTF-8은 한글 한 글자를 3바이트로, 2바이트 기준(EUC-KR 방식)은 한글을 2바이트, 영문·숫자를 1바이트로 세요. 문자 메시지 길이 제한은 대부분 2바이트 기준이에요.</p>
+    <h3>입력값 설명</h3><dl class="din"><div><dt>글 입력 칸</dt><dd>붙여넣거나 직접 써요. 입력하는 동안 바로 다시 세요.</dd></div><div><dt>목표 글자수</dt><dd>자기소개서 제한을 넣으면 남은 글자와 넘친 글자를 보여줘요.</dd></div><div><dt>줄바꿈 2자로 세기</dt><dd>윈도우 방식으로 세는 사이트에 맞출 때 켜요.</dd></div></dl>
+    <h3>실제 숫자로 따라 해 보기</h3>
+    <div class="dex"><b>예시 1. "안녕하세요 반갑습니다" 다음 줄에 "Hello 2026"</b><ol><li>한글 10자, 영문 5자, 숫자 4자, 공백 2개, 줄바꿈 1개</li><li>공백 포함 22자, 공백 제외 19자</li></ol><p class="dres">UTF-8은 42바이트, 2바이트 기준은 32바이트예요.</p></div>
+    <div class="dex"><b>예시 2. 같은 글을 줄바꿈 2자로 세면</b><ol><li>줄바꿈 1개가 2자로</li></ol><p class="dres">공백 포함 23자, 2바이트 기준 33바이트예요.</p></div>
+    <div class="dex"><b>예시 3. 자기소개서 1,000자 제한</b><ol><li>목표 글자수에 1,000 입력</li><li>공백 포함 기준인지 모집 요강에서 확인</li></ol><p class="dres">남은 글자가 실시간으로 표시돼서 제출 직전 잘림을 막을 수 있어요.</p></div>
+    <h3>상황별로 이렇게 써요</h3><div class="dtbl"><table><thead><tr><th>쓰임</th><th>볼 숫자</th><th>메모</th></tr></thead><tbody><tr><td>자기소개서</td><td>공백 포함(대부분)</td><td>요강의 기준 확인</td></tr><tr><td>문자 메시지(SMS)</td><td>2바이트 기준 90바이트</td><td>넘으면 장문(LMS)</td></tr><tr><td>블로그·SNS 글</td><td>공백 제외</td><td>검색 노출용 분량</td></tr><tr><td>논문 초록</td><td>단어 수</td><td>영문 초록은 단어 기준</td></tr><tr><td>DB 입력 제한</td><td>UTF-8 바이트</td><td>한글은 3바이트</td></tr></tbody></table></div>
+    <h3>흔한 실수와 주의할 점</h3><ul class="dlist"><li>복사해 온 글에 보이지 않는 줄바꿈이나 공백이 섞이면 글자수가 늘어나요. 제출 사이트에 붙여넣은 뒤 한 번 더 확인하세요.</li><li>이모지는 화면에서 한 글자지만 바이트로는 4바이트가 넘을 수 있어요.</li><li>사이트마다 세는 기준이 달라 1~2자 차이가 날 수 있어요. 여유를 두고 작성하는 게 안전해요.</li></ul>
+    <h3>근거와 공식 출처</h3><ul class="dsrc"><li><a href="https://www.korean.go.kr" target="_blank" rel="noopener">국립국어원 한글 맞춤법</a> · 띄어쓰기 규정</li><li><a href="https://home.unicode.org" target="_blank" rel="noopener">유니코드 컨소시엄</a> · 문자 단위와 인코딩 기준</li></ul>
+    <p class="dchk">2026년 12월에 손안의도구 운영자가 위 공식 자료와 계산 결과를 다시 확인해 정리했어요. 법령이나 기준이 바뀌면 이 페이지도 함께 고쳐요.</p>
+    <div class="rel"><b>함께 보면 좋은 도구와 글</b><a href="/gpa/">학점 계산기 →</a><a href="/random/">랜덤 뽑기 →</a><a href="/blog/resume-char-count/">자기소개서 글자수 세는 법 →</a><a href="/percent/">퍼센트 계산기 →</a></div>
+    </div>
+    <!-- deep:end -->
     <div class="faq">
       <h2>자주 묻는 질문</h2>
       <details><summary>공백 포함 글자수와 공백 제외 글자수는 뭐가 다른가요?</summary><p>공백 포함은 띄어쓰기와 줄바꿈까지 모두 한 글자로 세고, 공백 제외는 띄어쓰기·줄바꿈·탭을 빼고 눈에 보이는 글자만 세요. 같은 글이라도 공백 포함이 보통 10~20% 정도 더 커요.</p></details>
