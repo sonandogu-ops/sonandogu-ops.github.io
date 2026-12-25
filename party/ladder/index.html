@@ -390,19 +390,19 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
     <div class="deep">
     <h2>사다리 결과가 공평해지는 구조</h2>
     <p class="dlead">종이 사다리는 가로줄이 적으면 자기 자리 바로 아래로 떨어지기 쉬워서 은근히 치우쳐요. 이 사다리는 그 문제를 피하려고 순서를 거꾸로 만들어요.</p>
-    <h3>계산 원리</h3>
+    <h3>가로줄이 결과를 섞는 방식</h3>
     <p>먼저 보안 난수로 참가자와 결과를 <strong>완전히 무작위로 짝지어요</strong>. n명이면 n! 가지 짝짓기가 모두 같은 확률이에요. 4명이면 24가지, 10명이면 3,628,800가지예요.</p>
     <p>그다음 정해진 짝대로 도착하도록 가로줄을 놓아요. 이웃한 두 줄을 바꾸는 가로줄을 순서대로 배치하면 어떤 짝짓기든 사다리로 그릴 수 있어요. 여기에 결과를 바꾸지 않는 가로줄을 섞어 넣어 사다리가 자연스럽게 보이게 해요.</p>
     <p>처음에는 가로줄을 가려 두어서 미리 길을 따라가 볼 수 없어요. 이름을 누르면 그 사람의 길만 그려지고, 전체 결과 보기를 누르면 모두 공개돼요.</p>
-    <h3>입력값 설명</h3><dl class="din"><div><dt>인원</dt><dd>2~10명이에요. 참가자 수와 결과 칸 수는 언제나 같아요.</dd></div><div><dt>이름 · 결과</dt><dd>이름과 "꽝", "커피", 금액 같은 결과를 각 칸에 적어요.</dd></div><div><dt>예시 버튼</dt><dd>당첨 1개, 순서 정하기, 금액 나누기 같은 예시를 불러올 수 있어요.</dd></div></dl>
-    <h3>실제 숫자로 따라 해 보기</h3>
+    <h3>이름과 결과 칸 채우기</h3><dl class="din"><div><dt>인원</dt><dd>2~10명이에요. 참가자 수와 결과 칸 수는 언제나 같아요.</dd></div><div><dt>이름 · 결과</dt><dd>이름과 "꽝", "커피", 금액 같은 결과를 각 칸에 적어요.</dd></div><div><dt>예시 버튼</dt><dd>당첨 1개, 순서 정하기, 금액 나누기 같은 예시를 불러올 수 있어요.</dd></div></dl>
+    <h3>커피 내기와 간식비 나누기</h3>
     <div class="dex"><b>예시 1. 5명 커피 내기, 당첨 1칸</b><ol><li>당첨 확률 = 1/5 = 20%</li><li>어느 자리를 골라도 같음</li></ol><p class="dres">누가 걸려도 할 말이 없는 구조예요.</p></div>
     <div class="dex"><b>예시 2. 4명 간식비 20,000원 나누기</b><ol><li>결과 칸: 8,000 / 6,000 / 4,000 / 2,000원</li><li>합계 20,000원</li></ol><p class="dres">누가 어느 칸에 가든 합계가 맞아 정산이 바로 끝나요.</p></div>
     <div class="dex"><b>예시 3. 종이 사다리가 치우치는 이유</b><ol><li>3명, 가로줄 1개만 그리면</li><li>두 사람만 자리를 바꾸고 한 사람은 바로 아래로</li></ol><p class="dres">가로줄이 적을수록 출발 위치가 결과를 좌우해요. 이 사다리는 짝을 먼저 정해 이런 치우침이 없어요.</p></div>
-    <h3>상황별로 이렇게 써요</h3><div class="dtbl"><table><thead><tr><th>쓰임</th><th>결과 칸 예시</th><th>인원</th></tr></thead><tbody><tr><td>커피·간식 내기</td><td>당첨 1 + 꽝</td><td>3~10명</td></tr><tr><td>청소 구역</td><td>거실, 주방, 화장실…</td><td>구역 수만큼</td></tr><tr><td>발표 순서</td><td>1번~n번</td><td>팀원 수</td></tr><tr><td>금액 나누기</td><td>합계가 맞는 금액</td><td>인원 수</td></tr><tr><td>역할 배정</td><td>사회, 기록, 발표</td><td>역할 수</td></tr></tbody></table></div>
-    <h3>흔한 실수와 주의할 점</h3><ul class="dlist"><li>결과 칸 수를 인원보다 적게 생각하면 빈 칸이 생겨요. 남는 칸은 "꽝"이나 "면제"로 채우세요.</li><li>이름을 누르기 전에 결과 칸을 바꾸면 사다리가 새로 만들어져요. 확인을 시작한 뒤에는 고치지 마세요.</li><li>단톡방에 결과를 공유할 때는 결과 복사를 쓰면 누가 무엇에 도착했는지 한 번에 정리돼요.</li></ul>
-    <h3>근거와 공식 출처</h3><ul class="dsrc"><li><a href="https://developer.mozilla.org/ko/docs/Web/API/Crypto/getRandomValues" target="_blank" rel="noopener">MDN Web Docs · Crypto.getRandomValues()</a> · 브라우저 보안 난수의 동작 방식</li><li><a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener">W3C Web Cryptography API</a> · 보안 난수 생성 표준 문서</li></ul>
-    <p class="dchk">2026년 12월에 손안의도구 운영자가 위 공식 자료와 계산 결과를 다시 확인해 정리했어요. 법령이나 기준이 바뀌면 이 페이지도 함께 고쳐요.</p>
+    <h3>이럴 때 사다리를 타요</h3><div class="dtbl"><table><thead><tr><th>쓰임</th><th>결과 칸 예시</th><th>인원</th></tr></thead><tbody><tr><td>커피·간식 내기</td><td>당첨 1 + 꽝</td><td>3~10명</td></tr><tr><td>청소 구역</td><td>거실, 주방, 화장실…</td><td>구역 수만큼</td></tr><tr><td>발표 순서</td><td>1번~n번</td><td>팀원 수</td></tr><tr><td>금액 나누기</td><td>합계가 맞는 금액</td><td>인원 수</td></tr><tr><td>역할 배정</td><td>사회, 기록, 발표</td><td>역할 수</td></tr></tbody></table></div>
+    <h3>빈 칸과 다시 타기에서 생기는 문제</h3><ul class="dlist"><li>결과 칸 수를 인원보다 적게 생각하면 빈 칸이 생겨요. 남는 칸은 "꽝"이나 "면제"로 채우세요.</li><li>이름을 누르기 전에 결과 칸을 바꾸면 사다리가 새로 만들어져요. 확인을 시작한 뒤에는 고치지 마세요.</li><li>단톡방에 결과를 공유할 때는 결과 복사를 쓰면 누가 무엇에 도착했는지 한 번에 정리돼요.</li></ul>
+    <h3>사다리 생성에 쓰는 난수</h3><ul class="dsrc"><li><a href="https://developer.mozilla.org/ko/docs/Web/API/Crypto/getRandomValues" target="_blank" rel="noopener">MDN Web Docs · Crypto.getRandomValues()</a> · 브라우저 보안 난수의 동작 방식</li><li><a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener">W3C Web Cryptography API</a> · 보안 난수 생성 표준 문서</li></ul>
+    <p class="dchk">2026년 12월에 손안의도구 운영자가 사다리 설명이 실제 동작과 맞는지 다시 확인했어요.</p>
     <div class="rel"><b>함께 보면 좋은 도구와 글</b><a href="/party/roulette/">룰렛 돌리기 →</a><a href="/party/lots/">제비뽑기 →</a><a href="/blog/fair-draw/">공정한 추첨 방법 →</a><a href="/party/team/">팀 나누기 →</a></div>
     </div>
     <!-- deep:end -->

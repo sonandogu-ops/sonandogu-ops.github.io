@@ -451,19 +451,19 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
     <div class="deep">
     <h2>적금 이자가 생각보다 적은 이유</h2>
     <p class="dlead">연 4% 적금에 1년 동안 1,200만 원을 넣어도 이자는 48만 원이 아니라 26만 원이에요. 적금과 예금의 이자 계산 방식을 알면 이 차이가 자연스럽게 이해돼요.</p>
-    <h3>계산 원리</h3>
+    <h3>적금 이자가 반쯤만 붙는 이유</h3>
     <p><strong>예금</strong>은 처음에 넣은 돈 전체가 기간 내내 이자를 받아요. 단리 이자 = 원금 × 연 이율 × 개월 ÷ 12예요.</p>
     <p><strong>적금</strong>은 매달 넣은 돈이 남은 기간만큼만 이자를 받아요. 첫 달 넣은 돈은 12개월, 마지막 달 넣은 돈은 1개월 치 이자예요. 그래서 단리 이자 = 월 납입액 × 월 이율 × n(n+1) ÷ 2가 되고, 같은 금리 예금의 절반 남짓이 돼요.</p>
     <p>이자에는 <strong>이자소득세 14%와 지방소득세 1.4%</strong>, 합쳐 15.4%가 붙어요. 각각 10원 미만은 버려요. 세금우대(9.5%)나 비과세 상품이면 세금이 줄거나 없어요.</p>
-    <h3>입력값 설명</h3><dl class="din"><div><dt>상품 종류</dt><dd>매달 넣는 적금인지, 처음에 한 번 넣는 예금인지 골라요.</dd></div><div><dt>금액 · 기간</dt><dd>적금은 월 납입액, 예금은 맡기는 금액과 개월 수예요.</dd></div><div><dt>연 이율 · 이자 방식</dt><dd>은행이 안내한 연 금리와 단리·월복리 여부예요. 대부분 적금은 단리예요.</dd></div><div><dt>과세 방식</dt><dd>일반과세, 세금우대, 비과세 중에서 골라요.</dd></div></dl>
-    <h3>실제 숫자로 따라 해 보기</h3>
+    <h3>적금과 예금 넣기</h3><dl class="din"><div><dt>상품 종류</dt><dd>매달 넣는 적금인지, 처음에 한 번 넣는 예금인지 골라요.</dd></div><div><dt>금액 · 기간</dt><dd>적금은 월 납입액, 예금은 맡기는 금액과 개월 수예요.</dd></div><div><dt>연 이율 · 이자 방식</dt><dd>은행이 안내한 연 금리와 단리·월복리 여부예요. 대부분 적금은 단리예요.</dd></div><div><dt>과세 방식</dt><dd>일반과세, 세금우대, 비과세 중에서 골라요.</dd></div></dl>
+    <h3>월 100만 원 적금과 1,000만 원 예금</h3>
     <div class="dex"><b>예시 1. 적금 월 100만 원, 12개월, 연 4% 단리</b><ol><li>월 이율 = 4% ÷ 12 ≈ 0.333%</li><li>이자 = 1,000,000 × 0.04 ÷ 12 × 12 × 13 ÷ 2 = 260,000원</li><li>세금 = 36,400 + 3,640 = 40,040원</li></ol><p class="dres">세후 이자 219,960원, 만기에 12,219,960원을 받아요. 원금 전체를 1년 맡긴 것으로 치면 체감 금리는 약 2.17%예요.</p></div>
     <div class="dex"><b>예시 2. 예금 1,000만 원, 12개월, 연 3.5%</b><ol><li>이자 = 10,000,000 × 3.5% = 350,000원</li><li>세금 = 49,000 + 4,900 = 53,900원</li></ol><p class="dres">세후 296,100원으로 만기 10,296,100원이에요.</p></div>
     <div class="dex"><b>예시 3. 적금 월 50만 원, 24개월, 연 4% 월복리</b><ol><li>원금 1,200만 원</li><li>이자 513,015원, 세금 79,000원</li></ol><p class="dres">세후 434,015원이에요. 비과세라면 예시 1의 이자 26만 원을 그대로 받아요.</p></div>
-    <h3>상황별로 이렇게 써요</h3><div class="dtbl"><table><thead><tr><th>목표</th><th>추천 계산</th><th>팁</th></tr></thead><tbody><tr><td>비상금 모으기</td><td>적금 6~12개월</td><td>자동이체 날짜를 월급날 다음 날로</td></tr><tr><td>목돈 굴리기</td><td>예금</td><td>만기를 나눠 여러 개로</td></tr><tr><td>적금 vs 예금 비교</td><td>같은 금리로 두 번 계산</td><td>적금은 체감 금리 확인</td></tr><tr><td>청년 우대 상품</td><td>비과세·우대금리 반영</td><td>가입 조건 확인</td></tr><tr><td>대출 상환 vs 저축</td><td>대출 이자와 비교</td><td>대출 금리가 높으면 상환 먼저</td></tr></tbody></table></div>
-    <h3>흔한 실수와 주의할 점</h3><ul class="dlist"><li>광고 금리가 "최고 연 6%"라면 우대 조건을 모두 채웠을 때 금리예요. 기본 금리로도 한 번 계산해 보세요.</li><li>적금 이자를 예금처럼 원금 × 금리로 계산하면 실제보다 두 배 가까이 크게 잡혀요.</li><li>중도 해지하면 약정 금리보다 훨씬 낮은 중도해지 이율이 적용돼요.</li><li>세금우대·비과세는 한도와 가입 자격이 있어요. 상품 설명서에서 확인하세요.</li></ul>
-    <h3>근거와 공식 출처</h3><ul class="dsrc"><li><a href="https://fine.fss.or.kr/fine/main/contents.do?menuNo=900485" target="_blank" rel="noopener">금융감독원 파인 금융상품한눈에</a> · 예·적금 금리 비교</li><li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 제129조</a> · 이자소득 원천징수 세율 14%</li><li><a href="https://portal.kfb.or.kr/compare/receiving_deposit_3.php" target="_blank" rel="noopener">은행연합회 예금금리 비교</a> · 예금 금리 공시</li></ul>
-    <p class="dchk">2026년 12월에 손안의도구 운영자가 위 공식 자료와 계산 결과를 다시 확인해 정리했어요. 법령이나 기준이 바뀌면 이 페이지도 함께 고쳐요.</p>
+    <h3>모으기·굴리기·비교하기</h3><div class="dtbl"><table><thead><tr><th>목표</th><th>추천 계산</th><th>팁</th></tr></thead><tbody><tr><td>비상금 모으기</td><td>적금 6~12개월</td><td>자동이체 날짜를 월급날 다음 날로</td></tr><tr><td>목돈 굴리기</td><td>예금</td><td>만기를 나눠 여러 개로</td></tr><tr><td>적금 vs 예금 비교</td><td>같은 금리로 두 번 계산</td><td>적금은 체감 금리 확인</td></tr><tr><td>청년 우대 상품</td><td>비과세·우대금리 반영</td><td>가입 조건 확인</td></tr><tr><td>대출 상환 vs 저축</td><td>대출 이자와 비교</td><td>대출 금리가 높으면 상환 먼저</td></tr></tbody></table></div>
+    <h3>광고 금리만 믿으면</h3><ul class="dlist"><li>광고 금리가 "최고 연 6%"라면 우대 조건을 모두 채웠을 때 금리예요. 기본 금리로도 한 번 계산해 보세요.</li><li>적금 이자를 예금처럼 원금 × 금리로 계산하면 실제보다 두 배 가까이 크게 잡혀요.</li><li>중도 해지하면 약정 금리보다 훨씬 낮은 중도해지 이율이 적용돼요.</li><li>세금우대·비과세는 한도와 가입 자격이 있어요. 상품 설명서에서 확인하세요.</li></ul>
+    <h3>이자소득세 근거</h3><ul class="dsrc"><li><a href="https://fine.fss.or.kr/fine/main/contents.do?menuNo=900485" target="_blank" rel="noopener">금융감독원 파인 금융상품한눈에</a> · 예·적금 금리 비교</li><li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 제129조</a> · 이자소득 원천징수 세율 14%</li><li><a href="https://portal.kfb.or.kr/compare/receiving_deposit_3.php" target="_blank" rel="noopener">은행연합회 예금금리 비교</a> · 예금 금리 공시</li></ul>
+    <p class="dchk">2026년 12월에 손안의도구 운영자가 이자소득세율과 예시 만기 수령액을 다시 계산해 봤어요. 실제 금리는 상품마다 달라서 가입 전에 은행 안내를 확인해 주세요.</p>
     <div class="rel"><b>함께 보면 좋은 도구와 글</b><a href="/loan/">대출 이자 계산기 →</a><a href="/percent/">퍼센트 계산기 →</a><a href="/blog/savings-interest/">적금 이자 계산법 →</a><a href="/salary/">연봉 실수령액 계산기 →</a></div>
     </div>
     <!-- deep:end -->

@@ -471,19 +471,19 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
     <div class="deep">
     <h2>마니또 짝이 정해지는 방식</h2>
     <p class="dlead">마니또는 모두가 한 사람씩 챙기고 한 사람에게 챙김을 받아야 해서, 아무렇게나 뽑으면 자기 이름이 걸리거나 둘이 서로 짝이 되는 일이 생겨요. 이 도구는 그런 경우를 피해서 짝을 정해요.</p>
-    <h3>계산 원리</h3>
+    <h3>자기 이름이 안 걸리게 짝을 정하는 법</h3>
     <p>참가자를 보안 난수로 섞은 뒤 <strong>한 줄로 이어 원을 만들어요</strong>. 1번은 2번의 마니또, 2번은 3번의 마니또… 마지막 사람은 1번의 마니또가 돼요. 이렇게 하면 자기 자신이 걸리는 일이 없고, 모두가 정확히 한 명을 맡아요.</p>
     <p>"서로 안 걸리게"에 적은 짝(예: 커플, 같은 부서)은 원을 만들 때 이웃하지 않도록 다시 섞어요. 조건을 만족하는 배치를 찾을 때까지 반복하고, 조건이 너무 많아 불가능하면 알려드려요.</p>
     <p>결과는 한 사람씩 자기 이름을 눌러 확인해요. 확인한 결과는 다시 가려지니, 폰 하나를 돌려 가며 써도 다른 사람 결과가 보이지 않아요.</p>
-    <h3>입력값 설명</h3><dl class="din"><div><dt>참가자 이름</dt><dd>3명 이상이 필요해요. 줄바꿈이나 쉼표로 구분해요.</dd></div><div><dt>서로 안 걸리게</dt><dd>같이 뽑히면 안 되는 두 사람을 짝으로 적어요.</dd></div><div><dt>선물 예산 · 교환일 · 한마디</dt><dd>함께 적어 두면 각자 결과를 확인할 때 같이 보여서 안내를 따로 돌릴 필요가 없어요.</dd></div></dl>
-    <h3>실제 숫자로 따라 해 보기</h3>
+    <h3>이름과 피할 짝 넣기</h3><dl class="din"><div><dt>참가자 이름</dt><dd>3명 이상이 필요해요. 줄바꿈이나 쉼표로 구분해요.</dd></div><div><dt>서로 안 걸리게</dt><dd>같이 뽑히면 안 되는 두 사람을 짝으로 적어요.</dd></div><div><dt>선물 예산 · 교환일 · 한마디</dt><dd>함께 적어 두면 각자 결과를 확인할 때 같이 보여서 안내를 따로 돌릴 필요가 없어요.</dd></div></dl>
+    <h3>5명 송년회와 커플 피하기</h3>
     <div class="dex"><b>예시 1. 5명 송년회</b><ol><li>섞인 순서: 다은 → 민호 → 지수 → 현우 → 서연</li><li>다은은 민호의, 서연은 다은의 마니또</li></ol><p class="dres">모두 한 명씩 챙기고 한 명에게 챙김을 받아요.</p></div>
     <div class="dex"><b>예시 2. 커플 한 쌍을 서로 피하게</b><ol><li>"민호-지수"를 서로 안 걸리게에 입력</li><li>두 사람이 원에서 이웃하지 않을 때까지 다시 섞기</li></ol><p class="dres">민호가 지수를, 지수가 민호를 맡는 일이 생기지 않아요.</p></div>
     <div class="dex"><b>예시 3. 종이 제비로 뽑으면 생기는 일</b><ol><li>5명이 자기 이름을 넣고 뽑을 때 아무도 자기 이름을 안 뽑을 확률 = 44/120</li><li>약 36.7%</li></ol><p class="dres">나머지 63% 정도는 누군가 자기 이름을 뽑아 다시 해야 해요.</p></div>
-    <h3>상황별로 이렇게 써요</h3><div class="dtbl"><table><thead><tr><th>모임</th><th>정하면 좋은 것</th><th>팁</th></tr></thead><tbody><tr><td>연말 송년회</td><td>선물 예산(예: 1~2만 원)</td><td>공개 날짜 미리 공지</td></tr><tr><td>동아리·학과</td><td>미션 3가지</td><td>단톡방 힌트 금지 규칙</td></tr><tr><td>회사 팀</td><td>업무 시간 밖 미션</td><td>부담 없는 선</td></tr><tr><td>온라인 모임</td><td>택배 주소 대신 기프티콘</td><td>결과는 개인 메시지로</td></tr><tr><td>가족 모임</td><td>어린이도 참여</td><td>부모가 결과 전달</td></tr></tbody></table></div>
-    <h3>흔한 실수와 주의할 점</h3><ul class="dlist"><li>결과 화면을 캡처해 단톡방에 올리면 모두의 짝이 드러나요. 각자 자기 결과만 확인하게 해 주세요.</li><li>"서로 안 걸리게" 조건을 너무 많이 넣으면 가능한 배치가 없을 수 있어요. 꼭 필요한 짝만 넣으세요.</li><li>새로고침이나 다시 뽑기를 하면 결과가 바뀌어요. 모두 확인할 때까지 창을 닫지 마세요.</li></ul>
-    <h3>근거와 공식 출처</h3><ul class="dsrc"><li><a href="https://developer.mozilla.org/ko/docs/Web/API/Crypto/getRandomValues" target="_blank" rel="noopener">MDN Web Docs · Crypto.getRandomValues()</a> · 브라우저 보안 난수의 동작 방식</li><li><a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener">W3C Web Cryptography API</a> · 보안 난수 생성 표준 문서</li></ul>
-    <p class="dchk">2026년 12월에 손안의도구 운영자가 위 공식 자료와 계산 결과를 다시 확인해 정리했어요. 법령이나 기준이 바뀌면 이 페이지도 함께 고쳐요.</p>
+    <h3>모임마다 다르게 쓰는 법</h3><div class="dtbl"><table><thead><tr><th>모임</th><th>정하면 좋은 것</th><th>팁</th></tr></thead><tbody><tr><td>연말 송년회</td><td>선물 예산(예: 1~2만 원)</td><td>공개 날짜 미리 공지</td></tr><tr><td>동아리·학과</td><td>미션 3가지</td><td>단톡방 힌트 금지 규칙</td></tr><tr><td>회사 팀</td><td>업무 시간 밖 미션</td><td>부담 없는 선</td></tr><tr><td>온라인 모임</td><td>택배 주소 대신 기프티콘</td><td>결과는 개인 메시지로</td></tr><tr><td>가족 모임</td><td>어린이도 참여</td><td>부모가 결과 전달</td></tr></tbody></table></div>
+    <h3>결과가 새어 나가는 경우</h3><ul class="dlist"><li>결과 화면을 캡처해 단톡방에 올리면 모두의 짝이 드러나요. 각자 자기 결과만 확인하게 해 주세요.</li><li>"서로 안 걸리게" 조건을 너무 많이 넣으면 가능한 배치가 없을 수 있어요. 꼭 필요한 짝만 넣으세요.</li><li>새로고침이나 다시 뽑기를 하면 결과가 바뀌어요. 모두 확인할 때까지 창을 닫지 마세요.</li></ul>
+    <h3>짝을 섞는 난수 자료</h3><ul class="dsrc"><li><a href="https://developer.mozilla.org/ko/docs/Web/API/Crypto/getRandomValues" target="_blank" rel="noopener">MDN Web Docs · Crypto.getRandomValues()</a> · 브라우저 보안 난수의 동작 방식</li><li><a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener">W3C Web Cryptography API</a> · 보안 난수 생성 표준 문서</li></ul>
+    <p class="dchk">2026년 12월에 손안의도구 운영자가 자기 자신과 피할 짝이 걸리지 않게 하는 설명을 실제 동작과 다시 맞춰 봤어요.</p>
     <div class="rel"><b>함께 보면 좋은 도구와 글</b><a href="/party/lots/">제비뽑기 →</a><a href="/party/team/">팀 나누기 →</a><a href="/blog/manito-rules/">마니또 규칙 정하기 →</a><a href="/random/">랜덤 뽑기 →</a></div>
     </div>
     <!-- deep:end -->

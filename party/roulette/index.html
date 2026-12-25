@@ -390,19 +390,19 @@ function endo(p,m){const e=document.getElementById('endo'); if(!e) return; const
     <div class="deep">
     <h2>룰렛 결과는 이렇게 정해져요</h2>
     <p class="dlead">화면의 룰렛은 돌아가는 모습을 보여줄 뿐, 결과는 버튼을 누르는 순간 이미 공평하게 정해져요. 어떤 순서로 결과가 만들어지는지 알면 결과를 두고 다툴 일이 줄어요.</p>
-    <h3>계산 원리</h3>
+    <h3>칸 수가 곧 확률이에요</h3>
     <p>버튼을 누르면 먼저 보안 난수로 <strong>칸 번호 하나</strong>를 골라요. 칸이 n개면 각 칸이 뽑힐 확률은 정확히 1/n이에요. 그다음 바늘이 그 칸 안의 임의 위치에 멈추도록 회전 각도를 계산해 몇 바퀴 돌린 뒤 멈춰요.</p>
     <p>손으로 세게 돌리거나 약하게 돌리는 차이가 없어서, 화면 터치 방식이나 기기 성능이 결과에 영향을 주지 않아요. 애니메이션 길이도 결과와 무관해요.</p>
     <p>같은 항목을 두 번 적으면 칸이 둘이 되어 확률이 2/n이 돼요. 일부러 가중치를 주고 싶을 때 이 방법을 쓰면 돼요.</p>
-    <h3>입력값 설명</h3><dl class="din"><div><dt>항목</dt><dd>줄마다 하나씩 2~16개를 넣어요.</dd></div><div><dt>예시 목록</dt><dd>점심 메뉴, 커피 내기, 숫자 1~6 같은 예시를 불러와 고쳐 쓸 수 있어요.</dd></div><div><dt>빼고 다시</dt><dd>뽑힌 칸을 빼고 바로 다시 돌려 순서를 정해요.</dd></div></dl>
-    <h3>실제 숫자로 따라 해 보기</h3>
+    <h3>항목 넣기</h3><dl class="din"><div><dt>항목</dt><dd>줄마다 하나씩 2~16개를 넣어요.</dd></div><div><dt>예시 목록</dt><dd>점심 메뉴, 커피 내기, 숫자 1~6 같은 예시를 불러와 고쳐 쓸 수 있어요.</dd></div><div><dt>빼고 다시</dt><dd>뽑힌 칸을 빼고 바로 다시 돌려 순서를 정해요.</dd></div></dl>
+    <h3>메뉴 5개와 같은 메뉴 두 칸</h3>
     <div class="dex"><b>예시 1. 점심 메뉴 5개</b><ol><li>각 칸 확률 = 1/5 = 20%</li></ol><p class="dres">어느 메뉴든 똑같이 20%예요.</p></div>
     <div class="dex"><b>예시 2. 짜장면을 두 칸에 적으면 (총 6칸)</b><ol><li>짜장면 확률 = 2/6 ≈ 33.3%</li><li>나머지 메뉴는 각 1/6 ≈ 16.7%</li></ol><p class="dres">좋아하는 쪽에 칸을 더 주면 확률을 조절할 수 있어요.</p></div>
     <div class="dex"><b>예시 3. 4명의 발표 순서 정하기</b><ol><li>첫 판 4칸 → 1번 결정</li><li>"빼고 다시"로 3칸, 2칸</li></ol><p class="dres">세 번 돌리면 1~4번 순서가 모두 정해져요. 마지막 한 명은 자동으로 4번이에요.</p></div>
-    <h3>상황별로 이렇게 써요</h3><div class="dtbl"><table><thead><tr><th>상황</th><th>항목 넣는 법</th><th>추천</th></tr></thead><tbody><tr><td>점심·저녁 메뉴</td><td>싫은 메뉴는 미리 빼기</td><td>3~5개</td></tr><tr><td>커피 내기</td><td>참가자 이름</td><td>결과 복사해 공지</td></tr><tr><td>벌칙 정하기</td><td>가벼운 벌칙 + "통과"</td><td>분위기 맞게</td></tr><tr><td>주사위 대신</td><td>숫자 1~6</td><td>보드게임</td></tr><tr><td>발표·청소 순서</td><td>이름 + 빼고 다시</td><td>순서 전체 결정</td></tr></tbody></table></div>
-    <h3>흔한 실수와 주의할 점</h3><ul class="dlist"><li>결과를 본 뒤에 항목을 바꾸고 다시 돌리면 공정하지 않아요. 항목은 돌리기 전에 모두 합의하세요.</li><li>칸이 많으면 글자가 6자까지만 보여요. 비슷한 이름은 앞부분을 다르게 적어 주세요.</li><li>"빼고 다시"는 칸이 2개 남으면 더 뺄 수 없어요. 마지막 둘은 한 번 더 돌려 정하면 돼요.</li></ul>
-    <h3>근거와 공식 출처</h3><ul class="dsrc"><li><a href="https://developer.mozilla.org/ko/docs/Web/API/Crypto/getRandomValues" target="_blank" rel="noopener">MDN Web Docs · Crypto.getRandomValues()</a> · 브라우저 보안 난수의 동작 방식</li><li><a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener">W3C Web Cryptography API</a> · 보안 난수 생성 표준 문서</li></ul>
-    <p class="dchk">2026년 12월에 손안의도구 운영자가 위 공식 자료와 계산 결과를 다시 확인해 정리했어요. 법령이나 기준이 바뀌면 이 페이지도 함께 고쳐요.</p>
+    <h3>메뉴·내기·벌칙 정할 때</h3><div class="dtbl"><table><thead><tr><th>상황</th><th>항목 넣는 법</th><th>추천</th></tr></thead><tbody><tr><td>점심·저녁 메뉴</td><td>싫은 메뉴는 미리 빼기</td><td>3~5개</td></tr><tr><td>커피 내기</td><td>참가자 이름</td><td>결과 복사해 공지</td></tr><tr><td>벌칙 정하기</td><td>가벼운 벌칙 + "통과"</td><td>분위기 맞게</td></tr><tr><td>주사위 대신</td><td>숫자 1~6</td><td>보드게임</td></tr><tr><td>발표·청소 순서</td><td>이름 + 빼고 다시</td><td>순서 전체 결정</td></tr></tbody></table></div>
+    <h3>돌린 뒤 항목을 바꾸면</h3><ul class="dlist"><li>결과를 본 뒤에 항목을 바꾸고 다시 돌리면 공정하지 않아요. 항목은 돌리기 전에 모두 합의하세요.</li><li>칸이 많으면 글자가 6자까지만 보여요. 비슷한 이름은 앞부분을 다르게 적어 주세요.</li><li>"빼고 다시"는 칸이 2개 남으면 더 뺄 수 없어요. 마지막 둘은 한 번 더 돌려 정하면 돼요.</li></ul>
+    <h3>룰렛이 멈출 칸을 고르는 난수</h3><ul class="dsrc"><li><a href="https://developer.mozilla.org/ko/docs/Web/API/Crypto/getRandomValues" target="_blank" rel="noopener">MDN Web Docs · Crypto.getRandomValues()</a> · 브라우저 보안 난수의 동작 방식</li><li><a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener">W3C Web Cryptography API</a> · 보안 난수 생성 표준 문서</li></ul>
+    <p class="dchk">2026년 12월에 손안의도구 운영자가 룰렛 설명과 실제 동작이 맞는지 확인했어요.</p>
     <div class="rel"><b>함께 보면 좋은 도구와 글</b><a href="/party/team/">팀 나누기 →</a><a href="/party/lots/">제비뽑기 →</a><a href="/random/">랜덤 뽑기 →</a><a href="/blog/random-decision/">결정이 어려울 때 룰렛 쓰기 →</a></div>
     </div>
     <!-- deep:end -->
