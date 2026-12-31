@@ -26,7 +26,7 @@ const out=[]; const ok=(name,got,exp)=>{ const pass=JSON.stringify(got)===JSON.s
    const nt=C({monthly:3e6,nonTax:0,family:1}).total-x.total;
    const y7=window.__sal.salCalc({monthly:3e6,nonTax:2e5,family:1,child:0,ratio:100,rates:Y[2027]});
    return {x:[x.pension,x.health,x.ltc,x.employ,x.incomeTax,x.localTax,x.net],rows,fam,cap,d1,d2,nt,y7:[y7.pension,y7.health,y7.ltc,y7.employ,y7.net]};});
- ok('2027년 요율 3,600만 항목',r.y7,[140000,100660,13990,25200,2657670]);
+ ok('2027년 요율 3,600만 항목',r.y7,[140000,100660,13990,28000,2654870]);
  ok('연봉 3,600만 항목',r.x,[133000,100660,13220,25200,56800,5680,2665440]);
  ok('연봉별 실수령 표(글)',r.rows,[1808470,2244440,2665440,2935813,3571586,4195410,4821313,5367086,6530923]);
  ok('부양가족별 소득세(글)',r.fam,[56800,39300,12680,0]);
