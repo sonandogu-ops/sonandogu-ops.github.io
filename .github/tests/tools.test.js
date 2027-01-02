@@ -106,6 +106,22 @@ const out=[]; const ok=(n,g,e)=>{const p=JSON.stringify(g)===JSON.stringify(e); 
  await p.click('#a'); await p.keyboard.type('2000000'); await p.waitForTimeout(200); ok('3.3% 화면 200만 (2026-12-31 지급)',(await p.textContent('#res')).trim(),'1,934,000원');
  await p.fill('#pd','2027-01-01'); await p.dispatchEvent('#pd','change'); await p.waitForTimeout(200); ok('2.2% 화면 200만 (2027-01-01 지급)',[(await p.textContent('#res')).trim(),(await p.textContent('#rate')).trim()],['1,956,000원','2.2% 적용']);
  await p.context().close();
+ // 3.3% 공유 링크·MY 링크에 지급일(#pd) 담기, 지급일 없는 예전 링크 안내
+ const ftOpen=async(link)=>{ const q=await page(link); await q.waitForTimeout(900); const v=[await q.inputValue('#pd'),(await q.textContent('#rate')).trim(),(await q.textContent('#res')).trim(),(await q.textContent('#rnote')).includes('지급일을 확인')]; await q.context().close(); return v; };
+ for(const [d,rate,res] of [['2026-12-31','3.3% 적용','1,934,000원'],['2027-01-01','2.2% 적용','1,956,000원']]){
+   p=await page('/freelance-tax/',{permissions:['clipboard-read','clipboard-write']}); await p.fill('#pd',d); await p.dispatchEvent('#pd','change'); await p.click('#a'); await p.keyboard.type('2000000'); await p.waitForTimeout(200);
+   await p.click('#copy'); await p.waitForTimeout(300); const txt=await p.evaluate(()=>navigator.clipboard.readText()); const share=(txt.match(/https?:\/\/\S+#[sz]=\S+/)||[''])[0];
+   await p.click('.tmy'); await p.waitForTimeout(200); const my=await p.evaluate(()=>{ try{ return JSON.parse(localStorage.getItem('sd_my_results')||'[]')[0].link; }catch(e){ return ''; } });
+   await p.context().close();
+   ok(`3.3% 공유 링크 지급일 ${d}`,share?await ftOpen(share.replace(/^https?:\/\/[^/]+/,'')):'링크 없음',[d,rate,res,false]);
+   ok(`3.3% MY 링크 지급일 ${d}`,my?await ftOpen(my):'링크 없음',[d,rate,res,false]);
+ }
+ { const old='#s='+Buffer.from(JSON.stringify({k:{'sonandogu-ft-v1':JSON.stringify({mode:'gross',v:{gross:'2,000,000',net:''}})},i:{}})).toString('base64').replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+   const v=await ftOpen('/freelance-tax/'+old); const t=new Date(), today=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+   ok('3.3% 지급일 없는 예전 링크: 오늘 날짜 + 지급일 확인 안내',[v[0],v[3]],[today,true]);
+   const q=await page('/freelance-tax/'+old); await q.waitForTimeout(900); await q.fill('#pd','2026-12-31'); await q.dispatchEvent('#pd','change'); await q.waitForTimeout(200);
+   ok('3.3% 예전 링크에서 지급일을 고르면 안내가 사라짐',[(await q.textContent('#res')).trim(),(await q.textContent('#rnote')).includes('지급일을 확인')],['1,934,000원',false]); await q.context().close(); }
+ { const q=await page('/freelance-tax/'); await q.waitForTimeout(500); ok('3.3% 링크 없이 열면 안내 없음',(await q.textContent('#rnote')).includes('지급일을 확인'),false); await q.context().close(); }
  // 랜덤
  p=await page('/random/');
  r=await p.evaluate(()=>{const R=window.__rd; const cnt=new Array(10).fill(0); for(let i=0;i<100000;i++) cnt[R.rint(10)]++;
