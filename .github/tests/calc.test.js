@@ -53,6 +53,17 @@ const out=[]; const ok=(name,got,exp)=>{ const pass=JSON.stringify(got)===JSON.s
  ok('생일 전날 만 나이',r.a,[25,26,27]); ok('생일 당일',r.b,[26,26,27]);
  ok('2/29생 평년 2/28',r.c,r.c); ok('2/29생 평년 3/1',r.d,r.d); ok('올해 출생',r.e,[0,0,1]);
  out.push('  참고 2/29생: 2/28 → '+JSON.stringify(r.c)+', 3/1 → '+JSON.stringify(r.d));
+ // 실업급여: 2025·2026 유지, 2026.12.31/2027.1.1 경계, 2027 상한 70,568원(단시간 동일)
+ await p.goto(B+'/unemployment/'); r=await p.evaluate(()=>{const C=window.__ue.ueCalc; const k=x=>[x.cap,x.floorDaily,x.daily,x.total];
+   return {y25:k(C({last:'2025-06-30',wages3m:15e6,period:3})), d26:k(C({last:'2026-12-31',wages3m:15e6,period:3,older:true})), d27:k(C({last:'2027-01-01',wages3m:15e6,period:3,older:true})),
+     l26:k(C({last:'2026-12-31',wages3m:9e6,period:2})), l27:k(C({last:'2027-01-01',wages3m:9e6,period:2})), h4:k(C({last:'2027-01-01',wages3m:15e6,period:3,hours:4})), p:C({last:'2027-06-30',wages3m:9e6}).err||null};});
+ ok('실업급여 2025년 상한 66,000원 유지',r.y25,[66000,64192,66000,13860000]);
+ ok('실업급여 마지막 근무일 2026.12.31 → 종전 상한 68,100원',r.d26,[68100,66048,68100,16344000]);
+ ok('실업급여 마지막 근무일 2027.1.1 → 상한 70,568원',r.d27,[70568,68480,70568,16936320]);
+ ok('실업급여 하한 경계 2026.12.31 → 66,048원',r.l26,[68100,66048,66048,11888640]);
+ ok('실업급여 하한 경계 2027.1.1 → 68,480원',r.l27,[70568,68480,68480,12326400]);
+ ok('실업급여 2027 단시간(4시간)도 상한 70,568원',r.h4,[70568,34240,70568,14819280]);
+ ok('실업급여 2027년 미확정 처리 없음',r.p,null);
  // 연휴
  await p.goto(B+'/holiday/'); r=await p.evaluate(()=>{const H=window.__hd; const x=H.hdBiz('2027-01-01','2027-12-31',false); const y=H.hdBiz('2026-01-01','2026-12-31',false); return {x:[x.total,x.biz,x.weekend+x.hol],y:[y.total,y.weekend+y.hol]};});
  ok('2027년 주5일 휴일(글 119일)',r.x,[365,246,119]); ok('2026년 주5일 휴일(글 120일)',r.y,[365,120]);
