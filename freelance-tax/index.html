@@ -192,7 +192,8 @@ footer .fl a:hover{color:var(--ink)}
 <script>try{if(localStorage.getItem("sonandogu-sidebar-off")==="1")document.documentElement.classList.add("sb-off")}catch(e){}</script>
 <meta name="google-adsense-account" content="ca-pub-1007904420767851">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1007904420767851" crossorigin="anonymous"></script>
-<script src="/assets/toolbar.js?v=6" data-keys="sonandogu-ft-v1" data-anchor="copy"></script>
+<script>window.__ftShared=/^#[sz]=/.test(location.hash);</script>
+<script src="/assets/toolbar.js?v=6" data-keys="sonandogu-ft-v1" data-ids="pd" data-anchor="copy"></script>
 </head>
 <body>
 <script>
@@ -337,7 +338,8 @@ function run(){
   if(!PD.value) PD.value=todayStr();
   const pct=rateFor(PD.value), tot=pct===2?'2.2%':'3.3%', lp=pct===2?'0.2%':'0.3%';
   rateEl.textContent=tot+' 적용';
-  rnote.textContent=pct===2?'2027년 1월 1일 이후 지급분은 2.2%예요. 의료보건 용역, 보험모집인, 방문판매원, 음료 배달판매원은 3.3% 그대로라 지급일을 2026년으로 두고 보세요.':'2026년 12월 31일까지 지급분은 3.3%예요. 2027년 1월 1일부터 받는 돈은 2.2%로 낮아져요(의료보건 용역, 보험모집인, 방문판매원, 음료 배달판매원은 3.3% 유지).';
+  if(pdAsk){ rnote.textContent=`이 링크에는 지급일이 없어서 오늘 날짜로 계산했어요. 보낸 사람이 2026년 12월 31일까지 지급분(3.3%)으로 계산했을 수도 있으니 지급일을 확인해 주세요.`; }
+  else rnote.textContent=pct===2?'2027년 1월 1일 이후 지급분은 2.2%예요. 의료보건 용역, 보험모집인, 방문판매원, 음료 배달판매원은 3.3% 그대로라 지급일을 2026년으로 두고 보세요.':'2026년 12월 31일까지 지급분은 3.3%예요. 2027년 1월 1일부터 받는 돈은 2.2%로 낮아져요(의료보건 용역, 보험모집인, 방문판매원, 음료 배달판매원은 3.3% 유지).';
   const x=toNum(A.value);
   if(x===null||x<=0){ res.className='result empty'; res.textContent='금액을 넣으면 바로 나와요'; cap.textContent=''; brk.hidden=true; fx.textContent='공식이 여기에 표시됩니다'; copy.disabled=true; endo('wave','지급일과 받기로 한 금액만 넣으면 세금을 떼어드릴게요!'); return; }
   const r=st.mode==='gross'?fromGross(x,pct):fromNet(x,pct);
@@ -351,7 +353,10 @@ function run(){
 seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 document.querySelectorAll('.box').forEach(x=>x.addEventListener('click',()=>$(x.dataset.for).focus()));
 A.addEventListener('input',()=>{formatInput(A);run();});
-PD.addEventListener('change',()=>{ if(st.mode==='net') A.placeholder=rateFor(PD.value)===2?'978,000':'967,000'; run(); });
+/* 공유·MY 링크에 지급일(#pd)이 담겨 오면 toolbar가 DOMContentLoaded 때 change를 보내요. 지급일 없는 예전 링크는 확인 안내를 띄워요 */
+let pdAsk=false, pdLinked=false, pdReady=false;
+document.addEventListener('DOMContentLoaded',()=>{ pdReady=true; if(window.__ftShared&&!pdLinked){ pdAsk=true; run(); } });
+PD.addEventListener('change',()=>{ if(!pdReady) pdLinked=true; else pdAsk=false; if(st.mode==='net') A.placeholder=rateFor(PD.value)===2?'978,000':'967,000'; run(); });
 copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copy.dataset.v);say('복사했어요');}catch(e){say('복사하지 못했어요');}});
 ['gross','net'].forEach(k=>st.v[k]=String(st.v[k]||'').replace(/[^0-9,]/g,'').slice(0,17));
 {const m=st.mode; A.value=st.v[m]; setMode(m);}
